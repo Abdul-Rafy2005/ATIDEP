@@ -40,7 +40,7 @@ export interface TechniqueItem {
 export interface RunItem {
   folder: string;
   date: string;
-  set: number;
+  set: number | string;
   prompt: string;
   models: string[];
   strict_pass: number;

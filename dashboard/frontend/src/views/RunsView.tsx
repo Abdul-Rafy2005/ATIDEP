@@ -71,7 +71,7 @@ export const RunsView = ({ onNavigateTab, initialFolder, searchFilter = '' }: Ru
     const dir = sortDir === 'asc' ? 1 : -1;
     switch (sortKey) {
       case 'folder': return a.folder.localeCompare(b.folder) * dir;
-      case 'set': return (a.set - b.set) * dir;
+      case 'set': return String(a.set).localeCompare(String(b.set), undefined, { numeric: true }) * dir;
       case 'prompt': return a.prompt.localeCompare(b.prompt) * dir;
       case 'strict': return (a.strict_pass - b.strict_pass) * dir;
       case 'single': return (a.single_pass - b.single_pass) * dir;
@@ -131,6 +131,9 @@ export const RunsView = ({ onNavigateTab, initialFolder, searchFilter = '' }: Ru
                     <option value="all">All Sets</option>
                     <option value="1">Set 1</option>
                     <option value="3">Set 3</option>
+                    <option value="registry">Registry</option>
+                    <option value="file">File creation</option>
+                    <option value="network">Network</option>
                   </select>
                 </div>
                 <div className="relative">
