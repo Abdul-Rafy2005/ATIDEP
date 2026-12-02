@@ -97,11 +97,10 @@ This SRS specifies the functional and non-functional requirements of ATIDEP (Aut
 | MoSCoW | Priority scheme: Must, Should, Could, Won't (this release) |
 
 ### 1.4 Document Conventions
-- Font: Arial; 12 pt for headings, 10 pt for body text. Section numbering is automatic and hierarchical.
+- Font: Arial. Body text is 10 pt. Headings are 16, 13 and 11 pt for levels 1, 2 and 3. Section numbers are part of the heading text (1, 1.1, 1.1.1).
 - Requirement IDs: FR-### for functional requirements, NFR-### for non-functional requirements, UC-<ROLE>-## for use cases (roles: DE = Detection Engineer, SOC = SOC Manager, RES = Researcher), BR-## for business rules, TC-## for test cases.
 - Priority follows MoSCoW: Must have, Should have, Could have, Won't have (this release).
-- Requirement wording: "shall" = mandatory; "should" = desirable. Every requirement is a single, testable statement.
-- File paths and function names are written in monospace, for example `validator/runner.py:rule_to_sql()`.
+- Requirement wording: "shall" = mandatory; "should" = desirable. Every requirement is testable. Three requirements (FR-001, FR-029, FR-035) also state what the system does when the normal case does not apply, in a second sentence.
 - Every reported result states: model, quantisation, prompt version, set, gate, temperature, repeats and date.
 
 ---
@@ -109,15 +108,15 @@ This SRS specifies the functional and non-functional requirements of ATIDEP (Aut
 ## 2. Overall Description
 
 ### 2.1 Project Background
-Detection engineering is the work of turning cyber threat intelligence into detection rules that can run in security monitoring tools such as a SIEM. It is central to how a Security Operations Centre works. The MITRE ATT&CK framework [2] catalogues attacker techniques and keeps growing, but writing, testing and deploying a rule for each technique is still mostly manual.
+Detection engineering is the work of turning cyber threat intelligence into detection rules that can run in security monitoring tools such as a SIEM. It is central to how a Security Operations Centre works. The MITRE ATT&CK framework [1] catalogues attacker techniques and keeps growing, but writing, testing and deploying a rule for each technique is still mostly manual.
 
-Industry reports describe the size of the gap. The CardinalOps 2025 report [1] states that on average 79% of ATT&CK techniques have no detection coverage in enterprise SIEMs and that about 13% of deployed rules are broken and never fire. The Anvilogic and SANS 2025 report [3] describes a new rule taking over a week to write, test and deploy.
+Industry reports describe the size of the gap. The CardinalOps 2025 report [2] states that on average 79% of ATT&CK techniques have no detection coverage in enterprise SIEMs and that about 13% of deployed rules are broken and never fire. The Anvilogic and SANS 2025 report [3] describes a new rule taking over a week to write, test and deploy.
 
 Recent work applies NLP and LLMs to parts of this workflow. ThreatPilot [4] extracts ATT&CK TTPs from CTI reports. LLMCloudHunter [5] generates Sigma rules from cloud-focused CTI. RuleGenie [6] finds redundant Sigma rules. CTI-REALM [7] benchmarks agents on detection rule generation. None of these tests a generated rule on attack and benign logs before it is used. LLM output that is not checked can be wrong in ways that are hard to see, so ATIDEP puts an automated test (the gate) between the model and deployment.
 
 ### 2.2 Problem Statement
 - P1. Turning a CTI report into a tested, deployable detection rule is manual and slow.
-- P2. Generated or hand-written rules are deployed without functional testing, so broken rules (about 13% industry-wide [1]) reach production.
+- P2. Generated or hand-written rules are deployed without functional testing, so broken rules (about 13% industry-wide [2]) reach production.
 - P3. A rule that matches only the exact example it was written from looks correct but misses the same attack with small changes (over-narrow rules). Simple checks (syntax, one example) do not catch this.
 - P4. Teams have no single, open, low-cost view of which ATT&CK techniques have a working rule.
 - P5. Teams lack a simple way to decide which uncovered techniques to work on first.
@@ -247,7 +246,7 @@ Caption: "Figure 1: Context diagram showing the system and its external entities
 - MITRE ATT&CK TAXII 2.1 server: public and free; availability not guaranteed. Requests time out after 60 seconds (connector) or 30 seconds (prioritisation default). Local data is used if it fails.
 - pySigma 2.0.1 and its backends: SQLite 2.1.0, Splunk 3.0.1, Microsoft 365 Defender 0.3.2.
 - Local ATT&CK lookup file data/attack_lookup.json (706 techniques), built from the MITRE STIX 2.1 bundle.
-- SigmaHQ reference rules (36, 12 per set) used for sanity tests of the synthetic logs.
+- SigmaHQ reference rules (44 in use: 12 for Set 1, 12 for Set 2, 20 for Set 3) used for sanity tests of the synthetic logs. The Set 3 folder also holds 2 unused rule files left from techniques that were replaced during the Set 3 review.
 
 ### 2.12 Business Rules
 
@@ -265,7 +264,7 @@ Caption: "Figure 1: Context diagram showing the system and its external entities
 ### 2.13 Legal, Ethical and Regulatory Requirements
 - Privacy: ATIDEP processes no personal data. Threat report text and synthetic events stay on the local machine because the LLM runs locally.
 - No real malware: all logs are harmless text strings. The malware sandbox is out of scope for FYP-I.
-- Licensing: all components are open source. qwen2.5-coder 7B and 14B are released under the Apache 2.0 licence. SigmaHQ reference rules are used under the SigmaHQ Detection Rule License (DRL) 1.1, with their original author fields kept. ATT&CK content is used under MITRE's terms of use, with attribution [2].
+- Licensing: all components are open source. SigmaHQ reference rules are used with their original author fields kept. Each model and library licence is the one published by its project. ATT&CK content is used under MITRE's terms of use, with attribution [2].
 - Responsible AI: LLM output is never trusted directly. Every generated rule must pass the gate, and the system reports failures instead of hiding them.
 - Research integrity: test sets, prompts and scoring code are frozen with SHA-256 hashes before the final test, and the final test was run once.
 - Institutional policy: the reports must pass the FAST similarity check before submission.
@@ -280,7 +279,6 @@ The context diagram is Figure 1 in Section 2.3.
 - Header bar: search, Ollama status indicator, and light/dark theme toggle. Dark theme is the default.
 - Verdicts use the same coloured badge and text label in every view (PASS, TOO_NARROW, NOISY, MISSED_SHOWN, SYNTAX_ERROR), so colour is never the only signal.
 - Errors: API errors return a JSON body with an "error" field; the view shows the message instead of failing silently. Each non-PASS gate result shows a one-line reason (for example "Catches shown attack line but misses hidden evasion variant").
-- Layout works from phone width to wide desktop.
 - Command-line interface: demo/demo.py, demo/gate_demo.py, llm/run_experiment.py, llm/run_registry_experiment.py, coverage/build_coverage.py and tools/check_frozen.py print plain-text step-by-step output.
 - Detailed screen layouts are in the SDS.
 
@@ -822,7 +820,7 @@ Caption for the tables in this section: "Table 2: Non-functional requirements".
 |---|---|---|---|
 | NFR-016 | Every gate verdict shall be shown with a text label and a one-line reason, not by colour alone. | Inspection of the Gate Validator and Pipeline views; test_gate_api_* in test_dashboard.py check the returned verdict and reason. | Must |
 | NFR-017 | The Pipeline view shall offer sample threat report scenarios so a new user can run it without writing text. | Inspection of the Pipeline view. | Should |
-| NFR-018 | The dashboard shall offer light and dark themes and work at phone width without horizontal page scrolling. | Manual check in the browser. | Could |
+| NFR-018 | The dashboard shall offer light and dark themes. | Manual check in the browser. | Could |
 | NFR-019 | The interface language shall be English. | Inspection. | Must |
 
 ### 5.6 Maintainability, Portability and Scalability
@@ -898,83 +896,83 @@ Approval: the supervisor accepts the system when the criteria below are met at t
 ---
 
 ## 9. Requirements Traceability Matrix
-Design references point to sections of docs/SDS_README.md. Test case IDs are defined in Appendix A. Status values: Tested = implemented and covered by an automated test; Implemented = built and checked by inspection or demo, no automated test; Measured = checked by a recorded measurement; Planned = not yet verified.
+Design references are the section numbers of the SDS (docs/ATIDEP_SDS.docx). Test case IDs are defined in Appendix A. Status values: Tested = implemented and covered by an automated test; Implemented = built and checked by inspection or demo, no automated test; Measured = checked by a recorded measurement; Planned = not yet verified.
 
 | Req. ID | Use case | Design reference (SDS section) | Test case ID | Status | Priority |
 |---|---|---|---|---|---|
-| FR-001 | UC-DE-01 | SDS 3.1.1, 4.1 | TC-05, TC-07 | Tested | Must |
-| FR-002 | UC-DE-05 | SDS 3.1.2 | TC-17 | Tested | Should |
-| FR-003 | UC-DE-05 | SDS 3.1.3, 4.2 | TC-18 | Tested | Should |
-| FR-004 | UC-DE-05 | SDS 3.1.3 | TC-18 | Tested | Should |
-| FR-005 | UC-DE-05 | SDS 3.1.2 | TC-17 | Tested | Should |
-| FR-006 | UC-DE-04 | SDS 3.6, 4.5 | TC-10 | Tested | Could |
-| FR-007 | UC-DE-04 | SDS 3.6 | TC-10 | Tested | Could |
-| FR-008 | UC-DE-01, UC-DE-04 | SDS 3.6, 3.8.1 | TC-10 | Tested | Could |
-| FR-009 | UC-DE-01, UC-RES-01 | SDS 3.2.2, 3.2.4 | TC-07, TC-20 | Tested | Must |
-| FR-010 | UC-DE-01, UC-RES-01 | SDS 3.2.1, 3.3.1 | TC-11, TC-12 | Tested | Must |
-| FR-011 | UC-DE-01, UC-RES-01 | SDS 3.2.1, 7.3 | TC-14, TC-15, TC-16 | Tested | Must |
-| FR-012 | UC-RES-01 | SDS 3.2.4 | TC-20 | Tested | Should |
-| FR-013 | UC-DE-02 | SDS 3.3.1 | TC-08, TC-13 | Tested | Must |
-| FR-014 | UC-DE-02 | SDS 3.3.2, 3.3.3 | TC-13, TC-23 | Tested | Must |
-| FR-015 | UC-DE-02 | SDS 3.3.2 | TC-02, TC-13, TC-21 | Tested | Must |
-| FR-016 | UC-DE-01, UC-DE-02 | SDS 3.3.2 | TC-06, TC-13 | Tested | Must |
-| FR-017 | UC-DE-02, UC-RES-01 | SDS 3.3.2 | TC-21 | Tested | Must |
-| FR-018 | UC-DE-02, UC-RES-01 | SDS 3.3.1, 5.2 | TC-11 | Tested | Should |
-| FR-019 | UC-DE-02, UC-RES-01 | SDS 3.3.1, 5.2 | TC-11 | Tested | Should |
-| FR-020 | UC-DE-02, UC-RES-01 | SDS 3.3.3 | TC-11, TC-12 | Tested | Should |
-| FR-021 | UC-DE-02, UC-RES-01 | SDS 3.3.2 | TC-11, TC-12 | Tested | Should |
-| FR-022 | UC-DE-03 | SDS 3.5, 4.4 | TC-19 | Tested | Should |
-| FR-023 | UC-DE-03 | SDS 3.5, 4.4 | TC-19 | Tested | Should |
-| FR-024 | UC-DE-03 | SDS 3.5, 3.8.1 | TC-05, TC-19 | Tested | Should |
-| FR-025 | UC-SOC-01 | SDS 3.4 | TC-04 | Tested | Must |
-| FR-026 | UC-SOC-01 | SDS 3.4 | TC-04, TC-01 | Tested | Must |
-| FR-027 | UC-SOC-01 | SDS 3.4 | TC-04 | Tested | Must |
-| FR-028 | UC-SOC-02 | SDS 3.7 | TC-09 | Tested | Could |
-| FR-029 | UC-SOC-02 | SDS 3.7 | TC-09 | Tested | Could |
-| FR-030 | UC-SOC-02 | SDS 3.7, 3.8.1 | TC-09 | Tested | Could |
-| FR-031 | UC-SOC-01 | SDS 3.8.1 | TC-05 | Tested | Must |
-| FR-032 | UC-SOC-01 | SDS 3.8.3 | TC-05 | Tested (API); view by demo | Should |
-| FR-033 | UC-SOC-01 | SDS 3.8.3 | TC-05 | Tested (API); view by demo | Must |
-| FR-034 | UC-SOC-03 | SDS 3.8.3 | TC-05 | Tested (API); view by demo | Should |
-| FR-035 | UC-DE-02 | SDS 3.8.3, 6.1 | TC-05 | Tested (API); view by demo | Must |
-| FR-036 | UC-DE-01, UC-DE-05 | SDS 3.8.3, 4.1, 4.2 | TC-05, TC-18 | Tested (API); view by demo | Should |
-| FR-037 | UC-SOC-02 | SDS 3.8.3 | TC-09 | Tested (API); view by demo | Could |
-| FR-038 | UC-RES-01 | SDS 3.2.4, 4.3 | TC-20 | Tested | Must |
-| FR-039 | UC-RES-01, UC-SOC-03 | SDS 3.2.4, 5.1 | Inspection (20 run folders in results/runs/) | Implemented | Must |
-| FR-040 | UC-RES-01, UC-SOC-03 | SDS 3.2.4 | TC-20 (options reach the request); recording by inspection | Tested in part | Must |
-| FR-041 | UC-RES-02 | SDS 3.2.4, 7.4 | TC-22 | Tested | Must |
-| NFR-001 | UC-RES-01 | SDS 3.2.2 | Run CSV timing | Measured | Must |
-| NFR-002 | UC-DE-02 | SDS 7.1 | Run timing | Measured | Must |
-| NFR-003 | UC-SOC-01 | SDS 3.8 | - | Planned | Should |
-| NFR-004 | UC-DE-02 | SDS 3.3.2 | TC-13, TC-21 | Tested | Must |
-| NFR-005 | - | SDS 8 | Inspection | Implemented | Must |
-| NFR-006 | UC-RES-01 | SDS 5.1 | TC-06 | Tested | Must |
-| NFR-007 | UC-RES-03 | SDS 7.3 | TC-03 | Tested | Must |
-| NFR-008 | UC-RES-03 | SDS 7.3 | TC-03 | Tested | Must |
-| NFR-009 | UC-RES-02 | SDS 7.4 | TC-22 | Tested | Must |
-| NFR-010 | UC-DE-01 | SDS 7.2, 8 | Inspection | Implemented | Must |
-| NFR-011 | - | SDS 8 | Inspection | Implemented | Should |
-| NFR-012 | UC-DE-02 | SDS 3.3.1 | TC-13 | Tested | Must |
-| NFR-013 | UC-RES-01 | SDS 3.2.2 | Run comparison | Measured | Should |
-| NFR-014 | UC-DE-05, UC-SOC-02 | SDS 1.2, 3.1.3, 3.7 | TC-09, TC-17, TC-18 | Tested | Must |
-| NFR-015 | All | SDS 6.1 | TC-05 | Tested | Should |
-| NFR-016 | UC-DE-02 | SDS 6.1 | TC-05 | Tested | Must |
-| NFR-017 | UC-DE-01 | SDS 3.8.3 | Demo | Implemented | Should |
-| NFR-018 | All | SDS 3.8.3 | Demo | Implemented | Could |
-| NFR-019 | All | - | Inspection | Implemented | Must |
-| NFR-020 | - | SDS 10.3 | All TC | Tested | Must |
-| NFR-021 | - | SDS 2.2 | All TC | Tested | Should |
-| NFR-022 | - | SDS 10.1 | Installation | Implemented | Must |
-| NFR-023 | - | SDS 7.2 | Inspection | Implemented | Must |
-| NFR-024 | - | SDS 3.3.1 | TC-11, TC-12 | Tested | Should |
-| NFR-025 | UC-SOC-02 | SDS 3.7 | TC-01, TC-09 | Tested | Should |
+| FR-001 | UC-DE-01 | SDS 5.4.1 | TC-05, TC-07 | Tested | Must |
+| FR-002 | UC-DE-05 | SDS 5.4.4 | TC-17 | Tested | Should |
+| FR-003 | UC-DE-05 | SDS 5.4.4 | TC-18 | Tested | Should |
+| FR-004 | UC-DE-05 | SDS 5.4.4 | TC-18 | Tested | Should |
+| FR-005 | UC-DE-05 | SDS 5.4.4 | TC-17 | Tested | Should |
+| FR-006 | UC-DE-04 | SDS 5.4.8 | TC-10 | Tested | Could |
+| FR-007 | UC-DE-04 | SDS 5.4.8 | TC-10 | Tested | Could |
+| FR-008 | UC-DE-01, UC-DE-04 | SDS 5.4.8, 5.5.2 | TC-10 | Tested | Could |
+| FR-009 | UC-DE-01, UC-RES-01 | SDS 5.4.2 | TC-07, TC-20 | Tested | Must |
+| FR-010 | UC-DE-01, UC-RES-01 | SDS 5.4.2, 5.4.6 | TC-11, TC-12 | Tested | Must |
+| FR-011 | UC-DE-01, UC-RES-01 | SDS 5.4.2 | TC-14, TC-15, TC-16 | Tested | Must |
+| FR-012 | UC-RES-01 | SDS 5.4.2 | TC-20 | Tested | Should |
+| FR-013 | UC-DE-02 | SDS 5.4.3 | TC-08, TC-13 | Tested | Must |
+| FR-014 | UC-DE-02 | SDS 5.4.3, 5.4.5 | TC-13, TC-23 | Tested | Must |
+| FR-015 | UC-DE-02 | SDS 5.4.3 | TC-02, TC-13, TC-21 | Tested | Must |
+| FR-016 | UC-DE-01, UC-DE-02 | SDS 5.4.3 | TC-06, TC-13 | Tested | Must |
+| FR-017 | UC-DE-02, UC-RES-01 | SDS 5.4.3 | TC-21 | Tested | Must |
+| FR-018 | UC-DE-02, UC-RES-01 | SDS 5.4.6 | TC-11 | Tested | Should |
+| FR-019 | UC-DE-02, UC-RES-01 | SDS 5.4.6 | TC-11 | Tested | Should |
+| FR-020 | UC-DE-02, UC-RES-01 | SDS 5.4.5, 5.4.6 | TC-11, TC-12 | Tested | Should |
+| FR-021 | UC-DE-02, UC-RES-01 | SDS 5.4.6 | TC-11, TC-12 | Tested | Should |
+| FR-022 | UC-DE-03 | SDS 5.4.7 | TC-19 | Tested | Should |
+| FR-023 | UC-DE-03 | SDS 5.4.7 | TC-19 | Tested | Should |
+| FR-024 | UC-DE-03 | SDS 5.4.7, 5.5.2 | TC-05, TC-19 | Tested | Should |
+| FR-025 | UC-SOC-01 | SDS 5.4.10 | TC-04 | Tested | Must |
+| FR-026 | UC-SOC-01 | SDS 5.4.10, 5.1.2 | TC-04, TC-01 | Tested | Must |
+| FR-027 | UC-SOC-01 | SDS 5.4.10 | TC-04 | Tested | Must |
+| FR-028 | UC-SOC-02 | SDS 5.4.9 | TC-09 | Tested | Could |
+| FR-029 | UC-SOC-02 | SDS 5.4.9 | TC-09 | Tested | Could |
+| FR-030 | UC-SOC-02 | SDS 5.4.9, 5.5.2 | TC-09 | Tested | Could |
+| FR-031 | UC-SOC-01 | SDS 3.1, 5.5.2 | TC-05 | Tested | Must |
+| FR-032 | UC-SOC-01 | SDS 5.5.1 | TC-05 | Tested (API); view by demo | Should |
+| FR-033 | UC-SOC-01 | SDS 5.5.1 | TC-05 | Tested (API); view by demo | Must |
+| FR-034 | UC-SOC-03 | SDS 5.5.1 | TC-05 | Tested (API); view by demo | Should |
+| FR-035 | UC-DE-02 | SDS 5.5.1, 5.5.2 | TC-05 | Tested (API); view by demo | Must |
+| FR-036 | UC-DE-01, UC-DE-05 | SDS 5.5.1, 5.3.2 | TC-05, TC-18 | Tested (API); view by demo | Should |
+| FR-037 | UC-SOC-02 | SDS 5.5.1 | TC-09 | Tested (API); view by demo | Could |
+| FR-038 | UC-RES-01 | SDS 5.3.2, 5.4.2 | TC-20 | Tested | Must |
+| FR-039 | UC-RES-01, UC-SOC-03 | SDS 5.1.2 | Inspection (20 run folders in results/runs/) | Implemented | Must |
+| FR-040 | UC-RES-01, UC-SOC-03 | SDS 5.1.2 | TC-20 (options reach the request); recording by inspection | Tested in part | Must |
+| FR-041 | UC-RES-02 | SDS 5.3.3, 5.6 | TC-22 | Tested | Must |
+| NFR-001 | UC-RES-01 | SDS 5.4.2 | Run CSV timing | Measured | Must |
+| NFR-002 | UC-DE-02 | SDS 5.4.3 | Run timing | Measured | Must |
+| NFR-003 | UC-SOC-01 | SDS 5.5.1 | - | Planned | Should |
+| NFR-004 | UC-DE-02 | SDS 5.4.3, 5.6 | TC-13, TC-21 | Tested | Must |
+| NFR-005 | - | SDS 5.6 | Inspection | Implemented | Must |
+| NFR-006 | UC-RES-01 | SDS 5.1.2, 5.6 | TC-06 | Tested | Must |
+| NFR-007 | UC-RES-03 | SDS 5.6 | TC-03 | Tested | Must |
+| NFR-008 | UC-RES-03 | SDS 5.6 | TC-03 | Tested | Must |
+| NFR-009 | UC-RES-02 | SDS 5.3.3, 5.6 | TC-22 | Tested | Must |
+| NFR-010 | UC-DE-01 | SDS 3.3, 5.6 | Inspection | Implemented | Must |
+| NFR-011 | - | SDS 3.3, 5.6 | Inspection | Implemented | Should |
+| NFR-012 | UC-DE-02 | SDS 5.4.3 | TC-13 | Tested | Must |
+| NFR-013 | UC-RES-01 | SDS 5.4.2 | Run comparison | Measured | Should |
+| NFR-014 | UC-DE-05, UC-SOC-02 | SDS 5.4.4, 5.4.9 | TC-09, TC-17, TC-18 | Tested | Must |
+| NFR-015 | All | SDS 5.5.2, 5.6 | TC-05 | Tested | Should |
+| NFR-016 | UC-DE-02 | SDS 5.5.1 | TC-05 | Tested | Must |
+| NFR-017 | UC-DE-01 | SDS 5.5.1 | Demo | Implemented | Should |
+| NFR-018 | All | SDS 5.5.1 | Demo | Implemented | Could |
+| NFR-019 | All | SDS 5.5.1 | Inspection | Implemented | Must |
+| NFR-020 | - | SDS 7 | All TC | Tested | Must |
+| NFR-021 | - | SDS 3.1, 3.2 | All TC | Tested | Should |
+| NFR-022 | - | SDS 3.3, 3.4 | Installation | Implemented | Must |
+| NFR-023 | - | SDS 3.4 | Inspection | Implemented | Must |
+| NFR-024 | - | SDS 5.4.6 | TC-11, TC-12 | Tested | Should |
+| NFR-025 | UC-SOC-02 | SDS 5.4.9 | TC-01, TC-09 | Tested | Should |
 
 ---
 
 ## References
-[1] CardinalOps, "State of SIEM Detection Risk," 5th Annual Report, Jun. 2025. [Online]. Available: https://cardinalops.com/wp-content/uploads/2025/06/25-CardinalOps-2025-State-of-SIEM-Report.pdf
+[1] The MITRE Corporation, "MITRE ATT&CK." [Online]. Available: https://attack.mitre.org/
 
-[2] The MITRE Corporation, "MITRE ATT&CK." [Online]. Available: https://attack.mitre.org/
+[2] CardinalOps, "State of SIEM Detection Risk," 5th Annual Report, Jun. 2025. [Online]. Available: https://cardinalops.com/wp-content/uploads/2025/06/25-CardinalOps-2025-State-of-SIEM-Report.pdf
 
 [3] Anvilogic and SANS Institute, "2025 State of Detection Engineering Report," Feb. 2025. [Online]. Available: https://www.anvilogic.com/report/state-of-detection-engineering
 
@@ -988,7 +986,7 @@ Design references point to sections of docs/SDS_README.md. Test case IDs are def
 
 [8] IEEE Std 830-1998, IEEE Recommended Practice for Software Requirements Specifications.
 
-References [1] and [3] to [7] are taken from the approved project proposal (ATIDEP_FYP1_Proposal.md). [2] and [8] are standard sources. Accessed dates for [1], [2] and [3]: [TO FILL].
+References [2] to [7] are taken from the approved project proposal (ATIDEP_FYP1_Proposal.md). [1] and [8] are standard sources. Accessed dates for [1], [2] and [3]: [TO FILL].
 
 ---
 
@@ -1107,4 +1105,4 @@ These multi-logsource numbers are first-prompt baselines. They show that the gat
 
 Research question evidence:
 - RQ1 (can a local LLM write correct Sigma rules?): Set 3 results above.
-- RQ2 (does automated validation reduce broken rules?): under prompt v1, 37.5% of rules from qwen2.5-coder:7b that a single gate approved failed the hidden variant on Set 3; the strict gate rejected them. With the frozen prompts this gap fell below 5%. On Set 2 (prompt v1), a single gate would have approved 10, 9 and 6 of 12 rules for qwen2.5-coder:7b, qwen2.5-coder:14b and mistral-rules; the strict gate approved 2, 2 and 0.
+- RQ2 (does automated validation reduce broken rules?): under prompt v1, 37.5% of rules from qwen2.5-coder:7b that a single gate approved failed the hidden variant on Set 3; the strict gate rejected them. With the frozen prompts this gap fell to 5% or less. On Set 2 (prompt v1), a single gate would have approved 10, 9 and 6 of 12 rules for qwen2.5-coder:7b, qwen2.5-coder:14b and mistral-rules; the strict gate approved 2, 2 and 0.

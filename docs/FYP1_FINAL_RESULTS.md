@@ -100,7 +100,7 @@ A gate that checks only the shown attack log and a benign log lets narrow rules 
 | 7b v3a (primary) | 59 | 58 | 1 | 1.7% |
 | 14b v3b (primary) | 60 | 57 | 3 | 5.0% |
 
-Under the baseline prompt, more than one in three rules approved by a single-log gate for the 7b model were actually broken (would miss hidden attack variants). The improved prompts reduced this gap to under 5%.
+Under the baseline prompt, more than one in three rules approved by a single-log gate for the 7b model were actually broken (would miss hidden attack variants). The improved prompts reduced this gap to 5% or less.
 
 This is the evidence for RQ2: automated validation on hidden variants catches narrow rules that a single-log test would miss.
 

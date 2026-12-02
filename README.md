@@ -18,7 +18,7 @@ The system takes unstructured threat descriptions, uses a local LLM to draft Sig
 | qwen2.5-coder:14b, prompt v1 | Baseline | 47/60 (78.3%) | 16/20 |
 | qwen2.5-coder:7b, prompt v1 | Baseline | 35/60 (58.3%) | 11/20 |
 
-Prompt engineering improved the primary model (14b) from 78.3% to 95.0% strict pass rate, and the comparison model (7b) from 58.3% to 96.7%. Under baseline prompt v1, 37.5% of single-gate-approved rules for the 7b model failed on hidden variants. The improved prompts reduced that gap to under 5%.
+Prompt engineering improved the primary model (14b) from 78.3% to 95.0% strict pass rate, and the comparison model (7b) from 58.3% to 96.7%. Under baseline prompt v1, 37.5% of single-gate-approved rules for the 7b model failed on hidden variants. The improved prompts reduced that gap to 5% or less.
 
 Full results: [docs/FYP1_LLM_testing_report.md](docs/FYP1_LLM_testing_report.md) and [results/FINAL_set3_report.md](results/FINAL_set3_report.md).
 

@@ -676,3 +676,17 @@ Antigravity started on 2026-11-06
   | Validator script and gate demo | run as before | PASS |
   | Frontend tsc, eslint, build | 0 errors, 0 lint problems, built | PASS |
 - WARN lines: AGENTS.md code map still lists download_rules.py, download_rules_set2.py and llm/rescore_saved.py. AGENTS.md was not edited. To get the old downloaders back: git checkout HEAD -- download_rules.py download_rules_set2.py download_rules_set3.py
+
+### 2026-12-02: Task 31 - Final report source file (docs/FYP_REPORT_README.md)
+- Status: DONE
+- Files created or changed: docs/FYP_REPORT_README.md (new, about 970 lines, follows docs/Final_Report_Template.docx chapter by chapter), docs/SRS_README.md (fixed reference rule count: 44 in use, not 36)
+- Contents: cover, approval and declaration data, abstract draft (247 words), abbreviations, Chapters 1 to 8 as draft text and tables, figure and table plan (13 figures, 27 tables, Mermaid sources F1 to F7 and F13), references [1] to [10] in citation order, appendix plan, and Section Z (items to fill, claims to verify, conflicts with older documents).
+- Self-check: no em dashes; abstract within 150 to 250 words; citations [1] to [10] used in order; table and figure numbers complete; test counts add up to 252; all numbers taken from FYP1_FINAL_RESULTS, FINAL_set3_report, coverage, FROZEN, set3_use_log or measured on 2 December 2026.
+- WARN lines: 23 [TO FILL] and 6 [TO VERIFY] items remain (dates, contributions of two team members, AI-assistance disclosure, literature search method, reference access dates, a few proposal claims). The .docx itself was not built. Not committed.
+
+### 2026-12-02: Task 32 - Regenerate the SDS (docs/ATIDEP_SDS.docx)
+- Status: DONE
+- Files: docs/SDS_README.md (rewritten, source of the SDS), docs/ATIDEP_SDS.docx (regenerated), docs/ATIDEP_SDS_old.docx (backup of the Claude web version), docs/SRS_README.md and docs/ATIDEP_SRS.docx (only the traceability "Design reference" column, now pointing at the new SDS sections; 66 cells).
+- Why: the old SDS traced to SRS 1.0 and the pre-26-November code (old IDs and use cases, 5 views, 110 tests, 36 rules, three-tier extraction, invented T1615 example and run folder, wrong coverage.csv and set3_use_log columns, 13 endpoints, TBD versions).
+- Built by script (python-docx). 24 diagrams are drawn from text (Mermaid) and 6 are screenshots of the six dashboard views. Checks: XML valid, no em dashes, 41 FR and 25 NFR in the traceability table, no stale terms, diagrams checked for syntax errors and clipping.
+- WARN lines: [TO FILL] Project Code and the FAST logo remain. Authors and dates (05 December 2026) are carried over from the previous SDS; confirm with the supervisor. Wireframes were replaced by screenshots. Not committed.
