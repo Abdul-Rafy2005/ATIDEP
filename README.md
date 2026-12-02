@@ -135,7 +135,7 @@ python dashboard/app.py
 - **Coverage Matrix:** Interactive tactic-grouped matrix across 44 techniques with ATT&CK official names.
 - **Experiment Runs:** Sortable table of all recorded runs with strict/single pass metrics.
 - **Gate Validator:** Live interactive Sigma rule validator against synthetic logs.
-- **Pipeline Studio:** End-to-end extraction, drafting, and validation pipeline interface with STIX/TAXII structured ingestion and IOC extraction.
+- **Pipeline Studio:** End-to-end extraction, drafting, and validation pipeline interface with STIX/TAXII structured ingestion and IOC extraction. The rule is drafted by the frozen model through Ollama. If Ollama is not running, the stored SigmaHQ reference rule is shown and labelled as such. Text that names no supported program gets no rule.
 - **Priority Backlog:** Threat-informed technique ranking by active threat group usage, with coverage gap analysis.
 
 ---
@@ -145,7 +145,7 @@ python dashboard/app.py
 All tests run locally without requiring live GPU inference.
 
 ```powershell
-# Run the full pytest suite (226 tests)
+# Run the full pytest suite (252 tests)
 python -m pytest tests/ -v
 
 # Run the validator scripts (SigmaHQ reference rules against synthetic logs)
@@ -261,7 +261,9 @@ C:\ATIDEP/
 │   ├── set1_prompt_round3.md # Round 3 prompt comparison on Set 1
 │   ├── set1_failure_modes.md # Set 1 failure mode breakdown
 │   └── set3_use_log.csv      # Audit log of Set 3 executions
-├── tests/                    # Automated regression test suite (226 tests)
+├── tests/                    # Automated regression test suite (252 tests)
+│   ├── conftest.py           # Turns off model calls in the dashboard pipeline during tests
+│   ├── test_gap_fixes.py     # Dashboard pipeline, API input checks, coverage consistency (26 tests)
 │   ├── test_attack_lookup.py # ATT&CK STIX lookup module tests (12 tests)
 │   ├── test_taxii_connector.py # TAXII connector tests, offline (4 tests)
 │   ├── test_taxii_ingest.py  # TAXII ingestion tests, offline (7 tests)
@@ -294,6 +296,7 @@ C:\ATIDEP/
 │   └── test_set3_real_rules.py # Set 3 reference rules against attack logs
 ├── tools/                    # Operational and verification utilities
 │   ├── check_frozen.py       # Verifies SHA-256 hashes against FROZEN.md
+│   ├── export_dashboard_snapshot.py  # Rewrites the dashboard's offline snapshot data (used only when the API is down)
 │   ├── lock_set3.py          # Hashes and locks Set 3 techniques and rules
 │   └── rescore_all.py        # Rescores saved rule files using scoring.py
 ├── AGENTS.md                 # Core project context, guidelines, and history

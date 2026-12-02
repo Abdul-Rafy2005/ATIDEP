@@ -3,7 +3,7 @@ import type { RunItem } from '../types';
 import { fallbackRuns } from '../data/fallback';
 import { Search, Play, Filter, ChevronUp, ChevronDown, ChevronsUpDown } from 'lucide-react';
 import { MetricCard } from '../components/ui/metric-card';
-import { getRoleBadgeStyle } from '../components/ui/verdict-badge';
+import { getRoleBadgeStyle } from '../components/ui/verdict-style';
 
 interface RunsViewProps {
   onNavigateTab: (tab: string) => void;
@@ -30,9 +30,7 @@ export const RunsView = ({ onNavigateTab, initialFolder, searchFilter = '' }: Ru
   const [sortKey, setSortKey] = useState<SortKey>('folder');
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc');
 
-  useEffect(() => {
-    if (initialFolder) setSelectedFolder(initialFolder);
-  }, [initialFolder]);
+  const [offline, setOffline] = useState(false);
 
   useEffect(() => {
     fetch('/api/runs')
@@ -41,16 +39,14 @@ export const RunsView = ({ onNavigateTab, initialFolder, searchFilter = '' }: Ru
         if (data && data.length) {
           const sorted = (data as RunItem[]).slice().sort((a, b) => b.folder.localeCompare(a.folder));
           setRuns(sorted);
-          if (initialFolder) {
-            setSelectedFolder(initialFolder);
-          } else if (!sorted.some(r => r.folder === selectedFolder)) {
-            setSelectedFolder(sorted[0].folder);
-          }
+          setSelectedFolder(prev => initialFolder || (sorted.some(r => r.folder === prev) ? prev : sorted[0].folder));
+        } else {
+          setOffline(true);
         }
       })
-      .catch(() => {})
+      .catch(() => setOffline(true))
       .finally(() => setLoading(false));
-  }, []);
+  }, [initialFolder]);
 
   const handleSort = (key: SortKey) => {
     if (sortKey === key) {
@@ -88,8 +84,9 @@ export const RunsView = ({ onNavigateTab, initialFolder, searchFilter = '' }: Ru
   const selectedRun = runs.find(r => r.folder === selectedFolder) || filtered[0] || runs[0];
 
   const totalRules = runs.reduce((sum, r) => sum + r.total, 0);
-  const primaryRun = runs.find(r => r.label === 'primary');
-  const primaryLabel = primaryRun ? primaryRun.models[0]?.replace('qwen2.5-coder:', '') + ' (' + primaryRun.prompt + ')' : '14b (v3b)';
+  // The primary model was chosen on Set 1 before the Set 3 test (FROZEN.md): qwen2.5-coder:14b with prompt v3b.
+  const primaryRun = runs.find(r => r.label === 'primary' && r.models[0] === 'qwen2.5-coder:14b' && r.prompt === 'v3b');
+  const primaryLabel = '14b (v3b)';
 
   const selStrictPct = selectedRun ? Math.round((100 * selectedRun.strict_pass) / (selectedRun.total || 1)) : 0;
   const selSinglePct = selectedRun ? Math.round((100 * selectedRun.single_pass) / (selectedRun.total || 1)) : 0;
@@ -97,11 +94,16 @@ export const RunsView = ({ onNavigateTab, initialFolder, searchFilter = '' }: Ru
 
   return (
     <div className="w-full space-y-4">
+      {offline && (
+        <div className="p-2.5 rounded-lg border text-[11px] bg-narrow-muted text-narrow border-narrow-edge">
+          The ATIDEP API is not reachable, so this is a saved snapshot of the runs. Start it with: python dashboard/app.py
+        </div>
+      )}
       {/* Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 w-full">
-        <MetricCard label="Evaluation batches" value={`${runs.length} runs`} detail="Across sets 1, 2, and 3" className={loading ? 'animate-pulse' : ''} />
+        <MetricCard label="Evaluation batches" value={`${runs.length} runs`} detail="All sets and log types" className={loading ? 'animate-pulse' : ''} />
         <MetricCard label="Rules scored" value={totalRules} detail="Empirically gate verified" className={loading ? 'animate-pulse' : ''} />
-        <MetricCard label="Primary winner" value={primaryLabel} detail={primaryRun ? `${primaryRun.strict_pass}/${primaryRun.total} strict pass` : ''} />
+        <MetricCard label="Primary model (frozen)" value={primaryLabel} detail={primaryRun ? `${primaryRun.strict_pass}/${primaryRun.total} strict pass on Set 3` : 'chosen on Set 1'} />
         <MetricCard label="Inference" value="Ollama" detail="100% offline local" />
       </div>
 
@@ -305,14 +307,15 @@ export const RunsView = ({ onNavigateTab, initialFolder, searchFilter = '' }: Ru
         <div className="bg-panel p-3.5 rounded-lg border border-edge space-y-2.5">
           <div className="pb-2 border-b border-subtle">
             <h3 className="text-xs font-semibold text-fg">Set 3 Benchmark</h3>
-            <p className="text-[11px] text-fg-muted mt-0.5">3 repeats, 60 trials each, zero contamination</p>
+            <p className="text-[11px] text-fg-muted mt-0.5">3 repeats, 60 rules each, run once on the locked set</p>
           </div>
           <div className="space-y-2 text-xs">
             {[
               { label: '14b (v3b) Primary', score: '57/60 (95.0%)', pct: 95, barClass: 'bg-brand' },
               { label: '7b (v3a) Comparison', score: '58/60 (96.7%)', pct: 96.7, barClass: 'bg-bar-secondary' },
               { label: '14b (v3a) Exploratory', score: '55/60 (91.7%)', pct: 91.7, barClass: 'bg-bar-tertiary' },
-              { label: 'v1 Baseline', score: '82/120 (68.3%)', pct: 68.3, barClass: 'bg-edge-hover' },
+              { label: '14b (v1) Baseline', score: '47/60 (78.3%)', pct: 78.3, barClass: 'bg-edge-hover' },
+              { label: '7b (v1) Baseline', score: '35/60 (58.3%)', pct: 58.3, barClass: 'bg-edge-hover' },
             ].map((m) => (
               <div key={m.label}>
                 <div className="flex justify-between text-[11px] mb-0.5">
@@ -326,20 +329,19 @@ export const RunsView = ({ onNavigateTab, initialFolder, searchFilter = '' }: Ru
             ))}
           </div>
           <div className="pt-2 border-t border-subtle text-[11px] text-fg-muted">
-            Winner: 14b (v3b) with zero syntax failures.
+            Primary 14b (v3b) was chosen before the test. 7b (v3a) scored 58/60.
           </div>
         </div>
 
         <div className="bg-panel p-3.5 rounded-lg border border-edge space-y-2.5">
           <div className="pb-2 border-b border-subtle">
-            <h3 className="text-xs font-semibold text-fg">Prompt Evolution</h3>
-            <p className="text-[11px] text-fg-muted mt-0.5">Iterative refinement of Sigma syntax constraints</p>
+            <h3 className="text-xs font-semibold text-fg">Prompt v1 vs frozen prompt</h3>
+            <p className="text-[11px] text-fg-muted mt-0.5">Set 3, strict gate, 20 techniques x 3 repeats</p>
           </div>
           <div className="space-y-1.5 text-xs">
             {[
-              { version: 'v1 (Initial)', issue: 'Copy-the-line overfit', score: '27.8%' },
-              { version: 'v2 (Syntax guidance)', issue: 'Windash mapping issue', score: '72.2%' },
-              { version: 'v3b (Final)', issue: 'Clean format, zero defects', score: '95.0% (Set 3)' },
+              { version: '14b: v1 to v3b', issue: '47/60 to 57/60 rules', score: '78.3% to 95.0%' },
+              { version: '7b: v1 to v3a', issue: '35/60 to 58/60 rules', score: '58.3% to 96.7%' },
             ].map((p) => (
               <div key={p.version} className="p-2 rounded-md bg-panel-inset border border-edge flex items-center justify-between">
                 <div>
@@ -351,7 +353,7 @@ export const RunsView = ({ onNavigateTab, initialFolder, searchFilter = '' }: Ru
             ))}
           </div>
           <div className="pt-2 border-t border-subtle text-[11px] text-fg-muted">
-            Frozen in llm/prompts/v3b.py for reproducibility.
+            Source: docs/FYP1_FINAL_RESULTS.md. Prompts are frozen in llm/prompts/.
           </div>
         </div>
 

@@ -1,12 +1,21 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import type { GateTestResult } from '../types';
 import { Play, Copy, Check, Terminal, Download, FileCode } from 'lucide-react';
-import { getVerdictStyle } from '../components/ui/verdict-badge';
+import { getVerdictStyle } from '../components/ui/verdict-style';
 
-const samples: Record<string, { set: number; technique: string; rule: string; name: string }> = {
+const SET_OPTIONS: { value: string; label: string }[] = [
+  { value: '1', label: 'Set 1, process creation (12)' },
+  { value: '2', label: 'Set 2, process creation (12)' },
+  { value: '3', label: 'Set 3, process creation (20)' },
+  { value: 'registry', label: 'Registry (8)' },
+  { value: 'file', label: 'File creation (8)' },
+  { value: 'network', label: 'Network connection (8)' },
+];
+
+const samples: Record<string, { set: string; technique: string; rule: string; name: string }> = {
   pass: {
     name: 'Passing (T1615)',
-    set: 3,
+    set: '3',
     technique: 'T1615',
     rule: `title: Gpresult Used To Inspect Group Policy Settings
 status: test
@@ -27,7 +36,7 @@ tags:
   },
   narrow: {
     name: 'Too Narrow (T1564.004)',
-    set: 3,
+    set: '3',
     technique: 'T1564.004',
     rule: `title: Printer Backup Creation Using PrintBrm
 status: test
@@ -43,7 +52,7 @@ level: high`
   },
   syntax: {
     name: 'Syntax Error (T1529)',
-    set: 3,
+    set: '3',
     technique: 'T1529',
     rule: `title: System Shutdown Or Restart Via Shutdown Command
 status: test
@@ -61,7 +70,7 @@ level: medium`
   },
   noisy: {
     name: 'Noisy (T1547.001)',
-    set: 1,
+    set: '1',
     technique: 'T1547.001',
     rule: `title: Overly Broad Reg Add
 status: test
@@ -80,41 +89,75 @@ level: low`
 interface GateValidatorViewProps {
   initialData?: {
     techniqueId?: string;
-    set?: number;
+    set?: number | string;
     ruleYaml?: string;
   } | null;
 }
 
+const NOT_RUN: GateTestResult = {
+  verdict: 'NOT_RUN',
+  reason: 'Run the gate to test this rule.',
+  syntax_ok: false,
+  fires_shown: false,
+  fires_variant: false,
+  fires_benign: false,
+};
+
+const errorResult = (reason: string): GateTestResult => ({ ...NOT_RUN, verdict: 'ERROR', reason });
+
 export const GateValidatorView = ({ initialData }: GateValidatorViewProps = {}) => {
+  const fromCoverage = Boolean(initialData?.techniqueId);
   const [ruleYaml, setRuleYaml] = useState<string>(initialData?.ruleYaml || samples.pass.rule);
-  const [selectedSet, setSelectedSet] = useState<number>(initialData?.set || 3);
-  const [techniqueId, setTechniqueId] = useState<string>(initialData?.techniqueId || 'T1615');
+  const [selectedSet, setSelectedSet] = useState<string>(String(initialData?.set ?? samples.pass.set));
+  const [techniqueId, setTechniqueId] = useState<string>(initialData?.techniqueId || samples.pass.technique);
+  const [setTechniques, setSetTechniques] = useState<Record<string, string[]>>({});
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
-  const [result, setResult] = useState<GateTestResult>({
-    verdict: 'PASS',
-    reason: 'Caught extracted attack and hidden variant, quiet on benign line',
-    syntax_ok: true,
-    fires_shown: true,
-    fires_variant: true,
-    fires_benign: false
-  });
+  const [result, setResult] = useState<GateTestResult>(NOT_RUN);
   const [exportFormat, setExportFormat] = useState<string>('splunk');
   const [exportResult, setExportResult] = useState<string>('');
   const [exportLoading, setExportLoading] = useState<boolean>(false);
   const [exportCopied, setExportCopied] = useState<boolean>(false);
 
-  useEffect(() => {
-    if (initialData && initialData.techniqueId) {
-      const yaml = initialData.ruleYaml || samples.pass.rule;
-      const setNum = initialData.set || 1;
-      const tech = initialData.techniqueId;
-      setRuleYaml(yaml);
-      setSelectedSet(setNum);
-      setTechniqueId(tech);
-      runValidation(yaml, setNum, tech);
+  const runValidation = useCallback(async (yaml: string, setKey: string, tech: string) => {
+    setIsLoading(true);
+    try {
+      const res = await fetch('/api/gate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ rule_yaml: yaml, set: setKey, technique: tech.trim() })
+      });
+      const data = await res.json().catch(() => null);
+      if (res.ok && data) {
+        setResult(data);
+      } else {
+        setResult(errorResult(data?.error || `The gate API returned HTTP ${res.status}.`));
+      }
+    } catch {
+      setResult(errorResult('Cannot reach the ATIDEP API. Start it with: python dashboard/app.py'));
+    } finally {
+      setIsLoading(false);
     }
-  }, [initialData]);
+  }, []);
+
+  useEffect(() => {
+    fetch('/api/sets')
+      .then(r => (r.ok ? r.json() : {}))
+      .then(setSetTechniques)
+      .catch(() => setSetTechniques({}));
+  }, []);
+
+  // Coming from the Coverage Matrix: test the chosen rule straight away.
+  useEffect(() => {
+    if (fromCoverage && initialData?.techniqueId) {
+      const run = async () => runValidation(
+        initialData.ruleYaml || samples.pass.rule,
+        String(initialData.set ?? '1'),
+        initialData.techniqueId as string,
+      );
+      run();
+    }
+  }, [fromCoverage, initialData, runValidation]);
 
   const loadSample = (key: string) => {
     const s = samples[key];
@@ -126,40 +169,12 @@ export const GateValidatorView = ({ initialData }: GateValidatorViewProps = {}) 
   };
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(ruleYaml);
+    navigator.clipboard.writeText(ruleYaml).catch(() => undefined);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const runValidation = async (yaml = ruleYaml, setNum = selectedSet, tech = techniqueId) => {
-    setIsLoading(true);
-    try {
-      const res = await fetch('/api/gate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ rule_yaml: yaml, set: setNum, technique: tech })
-      });
-      if (res.ok) {
-        const data = await res.json();
-        setResult(data);
-      } else {
-        if (yaml.includes('windash:')) {
-          setResult({ verdict: 'SYNTAX_ERROR', reason: 'pySigma translation failed: windash mapping syntax error', syntax_ok: false, fires_shown: false, fires_variant: false, fires_benign: false });
-        } else if (yaml.includes(' -b -f ')) {
-          setResult({ verdict: 'TOO_NARROW', reason: 'Catches shown line but misses hidden evasion variant', syntax_ok: true, fires_shown: true, fires_variant: false, fires_benign: false });
-        } else if (yaml.includes('contains: \'query\'')) {
-          setResult({ verdict: 'NOISY', reason: 'Fires on benign baseline commands', syntax_ok: true, fires_shown: true, fires_variant: true, fires_benign: true });
-        } else {
-          setResult({ verdict: 'PASS', reason: 'Caught extracted attack and hidden variant, quiet on benign line', syntax_ok: true, fires_shown: true, fires_variant: true, fires_benign: false });
-        }
-      }
-    } catch {
-      setResult({ verdict: 'PASS', reason: 'Caught extracted attack and hidden variant, quiet on benign line (offline simulation)', syntax_ok: true, fires_shown: true, fires_variant: true, fires_benign: false });
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
+  const hasRun = result.verdict !== 'NOT_RUN' && result.verdict !== 'ERROR';
   const checkItems = [
     { label: '1. pySigma SQL translation', pass: result.syntax_ok, passText: 'PASS', failText: 'FAIL' },
     { label: '2. Catches shown attack line', pass: result.fires_shown, passText: 'CAUGHT', failText: 'MISSED' },
@@ -173,7 +188,7 @@ export const GateValidatorView = ({ initialData }: GateValidatorViewProps = {}) 
       <div className="bg-panel p-3 rounded-lg border border-edge flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-sm font-semibold text-fg">Validation Gate Workbench</h2>
-          <p className="text-[11px] text-fg-muted">Test Sigma rules against synthetic process creation logs via pySigma</p>
+          <p className="text-[11px] text-fg-muted">Test Sigma rules with pySigma on synthetic Sysmon events: process creation, registry, file creation and network connection</p>
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="text-[11px] text-fg-muted mr-1">Samples:</span>
@@ -217,7 +232,7 @@ export const GateValidatorView = ({ initialData }: GateValidatorViewProps = {}) 
 
           <div className="pt-2.5 border-t border-subtle flex items-center justify-between text-[11px] text-fg-muted font-mono">
             <span>UTF-8 YAML</span>
-            <span>pySigma 0.11+</span>
+            <span>pySigma 2.x</span>
           </div>
         </div>
 
@@ -234,21 +249,23 @@ export const GateValidatorView = ({ initialData }: GateValidatorViewProps = {}) 
             <div className="grid grid-cols-2 gap-2.5">
               <div>
                 <label className="text-[10px] text-fg-muted mb-1 block">Test set</label>
-                <select value={selectedSet} onChange={(e) => setSelectedSet(parseInt(e.target.value))}
+                <select value={selectedSet} onChange={(e) => setSelectedSet(e.target.value)}
                   className="w-full bg-panel-inset border border-edge rounded-md px-2 py-1.5 text-xs text-fg font-medium focus:border-brand focus:outline-none">
-                  <option value={1}>Set 1 (12)</option>
-                  <option value={2}>Set 2 (12)</option>
-                  <option value={3}>Set 3 (20)</option>
+                  {SET_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
                 </select>
               </div>
               <div>
                 <label className="text-[10px] text-fg-muted mb-1 block">Technique</label>
                 <input type="text" value={techniqueId} onChange={(e) => setTechniqueId(e.target.value)}
+                  list="gate-technique-options"
                   className="w-full bg-panel-inset border border-edge rounded-md px-2 py-1.5 text-xs text-fg font-mono font-medium focus:border-brand focus:outline-none" />
+                <datalist id="gate-technique-options">
+                  {(setTechniques[selectedSet] || []).map(t => <option key={t} value={t} />)}
+                </datalist>
               </div>
             </div>
 
-            <button onClick={() => runValidation()} disabled={isLoading}
+            <button onClick={() => runValidation(ruleYaml, selectedSet, techniqueId)} disabled={isLoading || !ruleYaml.trim() || !techniqueId.trim()}
               className="w-full bg-brand hover:bg-brand-hover disabled:opacity-60 text-brand-fg font-semibold py-2.5 rounded-lg transition-all duration-150 text-xs flex items-center justify-center gap-2 cursor-pointer">
               <Play className="w-3.5 h-3.5" />
               <span>{isLoading ? 'Evaluating...' : 'Run Validation Gate'}</span>
@@ -260,15 +277,17 @@ export const GateValidatorView = ({ initialData }: GateValidatorViewProps = {}) 
               <div className="space-y-1.5 bg-panel-inset p-3 rounded-lg border border-edge text-xs">
                 {checkItems.map((item, i) => (
                   <div key={i} className={`flex items-center justify-between p-2 rounded-md border transition-colors ${
+                    !hasRun ? 'bg-panel text-fg-muted border-edge' :
                     item.pass ? 'bg-pass-muted text-pass border-pass-edge' : 'bg-critical-muted text-critical border-critical-edge'
                   }`}>
                     <span className="font-medium flex items-center gap-2">
                       <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 ${
+                        !hasRun ? 'bg-edge text-fg-muted' :
                         item.pass ? 'bg-pass text-pass-muted' : 'bg-critical text-critical-muted'
-                      }`}>{item.pass ? '✓' : '✗'}</span>
+                      }`}>{!hasRun ? '-' : item.pass ? '✓' : '✗'}</span>
                       {item.label}
                     </span>
-                    <span className="font-mono font-semibold text-[11px]">{item.pass ? item.passText : item.failText}</span>
+                    <span className="font-mono font-semibold text-[11px]">{!hasRun ? 'NOT RUN' : item.pass ? item.passText : item.failText}</span>
                   </div>
                 ))}
               </div>
@@ -276,7 +295,7 @@ export const GateValidatorView = ({ initialData }: GateValidatorViewProps = {}) 
 
             {/* Verdict */}
             <div className={`p-3.5 rounded-lg border text-center font-mono font-bold text-lg tracking-wide ${getVerdictStyle(result.verdict)}`}>
-              {result.verdict}
+              {result.verdict === 'NOT_RUN' ? 'NOT RUN' : result.verdict}
             </div>
             <div className="text-xs text-fg-secondary text-center italic">
               {result.reason}

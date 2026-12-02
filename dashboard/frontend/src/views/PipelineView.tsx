@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { PipelineExecutionResult } from '../types';
 import { Copy, Check, Sparkles, Server, RefreshCw, ChevronDown, ChevronUp, Fingerprint } from 'lucide-react';
-import { getVerdictStyle, VerdictBadge } from '../components/ui/verdict-badge';
+import { getVerdictStyle } from '../components/ui/verdict-style';
 
 const samples: Record<number, { title: string; text: string; tid: string; desc: string }> = {
   1: {
@@ -14,7 +14,7 @@ const samples: Record<number, { title: string; text: string; tid: string; desc: 
     title: 'LSASS Credential Dumping',
     tid: 'T1003.001',
     desc: 'procdump.exe -ma lsass.exe lsass.dmp',
-    text: 'During credential access phase, the attacker used procdump.exe with -ma switch against lsass.exe to dump memory to disk.'
+    text: 'During the credential access phase, the attacker ran procdump.exe -ma lsass.exe lsass.dmp to dump LSASS memory to disk.'
   },
   3: {
     title: 'SMB Admin Share Movement',
@@ -99,11 +99,15 @@ export const PipelineView = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ group: groupName }),
       });
-      if (res.ok) {
-        const data = await res.json();
+      const data = await res.json().catch(() => null);
+      if (res.ok && data) {
         setTaxiiIngestResult(data);
+      } else {
+        setTaxiiRefreshMsg(`Ingest failed: ${data?.error || `HTTP ${res.status}`}`);
       }
-    } catch { /* handled by empty result */ }
+    } catch {
+      setTaxiiRefreshMsg('Ingest failed: cannot reach the ATIDEP API');
+    }
     finally { setTaxiiIngestLoading(false); }
   };
 
@@ -118,43 +122,18 @@ export const PipelineView = () => {
       } else {
         setTaxiiRefreshMsg(`Failed: ${data.error}`);
       }
-    } catch (e) {
+    } catch {
       setTaxiiRefreshMsg('Could not reach TAXII server');
     } finally {
       setTaxiiRefreshing(false);
     }
   };
-  const [pipelineData, setPipelineData] = useState<PipelineExecutionResult>({
-    technique_id: 'T1547.001',
-    technique_name: 'Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder',
-    process_image: '\\reg.exe',
-    extracted_command: 'reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Updater /d C:\\Users\\student\\x.exe',
-    rule_yaml: `title: Persistence via Run Keys
-status: test
-logsource:
-    category: process_creation
-    product: windows
-detection:
-    selection:
-        Image|endswith: '\\reg.exe'
-        CommandLine|contains|all:
-            - 'add'
-            - '\\CurrentVersion\\Run'
-    condition: selection
-level: high
-tags:
-    - attack.persistence
-    - attack.t1547.001`,
-    verdict: 'PASS',
-    verdict_explanation: 'Caught extracted attack and hidden variant, quiet on benign command line.',
-    extract_time: 0.02,
-    gen_time: 0.04,
-    model: 'qwen2.5-coder:14b (v3b)',
-    iocs: { ipv4: [], domains: [], urls: [], hashes: [] }
-  });
+  const [pipelineData, setPipelineData] = useState<PipelineExecutionResult | null>(null);
+  const [pipelineError, setPipelineError] = useState<string>('');
 
   const handleCopyRule = () => {
-    navigator.clipboard.writeText(pipelineData.rule_yaml);
+    if (!pipelineData?.rule_yaml) return;
+    navigator.clipboard.writeText(pipelineData.rule_yaml).catch(() => undefined);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -162,85 +141,31 @@ tags:
   const runPipeline = async () => {
     if (!reportText.trim()) return;
     setIsLoading(true);
-
+    setPipelineError('');
     try {
       const res = await fetch('/api/pipeline/run', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text: reportText })
       });
-      if (res.ok) {
-        const data = await res.json();
+      const data = await res.json().catch(() => null);
+      if (res.ok && data) {
         setPipelineData(data);
       } else {
-        if (reportText.includes('procdump')) {
-          setPipelineData({
-            technique_id: 'T1003.001',
-            technique_name: 'OS Credential Dumping: LSASS Memory',
-            process_image: '\\procdump.exe',
-            extracted_command: 'procdump.exe -ma lsass.exe lsass.dmp',
-            rule_yaml: `title: LSASS Memory Dump Via ProcDump
-status: test
-logsource:
-    category: process_creation
-    product: windows
-detection:
-    selection:
-        Image|endswith:
-            - '\\procdump.exe'
-            - '\\procdump64.exe'
-        CommandLine|contains|all:
-            - '-ma'
-            - 'lsass'
-    condition: selection
-level: critical
-tags:
-    - attack.credential_access
-    - attack.t1003.001`,
-            verdict: 'PASS',
-            verdict_explanation: 'Caught memory dump and 64-bit variant, quiet on non-LSASS targets.',
-            extract_time: 0.02,
-            gen_time: 0.04,
-            model: 'qwen2.5-coder:14b (v3b)'
-          });
-        } else if (reportText.includes('net.exe use')) {
-          setPipelineData({
-            technique_id: 'T1021.002',
-            technique_name: 'Remote Services: SMB/Windows Admin Shares',
-            process_image: '\\net.exe',
-            extracted_command: 'net.exe use \\\\10.0.0.5\\C$ /user:admin Passw0rd',
-            rule_yaml: `title: Suspicious Net Use Command For Remote Share Mounting
-status: test
-logsource:
-    category: process_creation
-    product: windows
-detection:
-    selection:
-        Image|endswith:
-            - '\\net.exe'
-            - '\\net1.exe'
-        CommandLine|contains|all:
-            - 'use'
-            - '\\\\\\\\'
-    condition: selection
-level: medium
-tags:
-    - attack.lateral_movement
-    - attack.t1021.002`,
-            verdict: 'PASS',
-            verdict_explanation: 'Caught remote share mounting and net1 variant, quiet on local shares.',
-            extract_time: 0.02,
-            gen_time: 0.04,
-            model: 'qwen2.5-coder:14b (v3b)'
-          });
-        }
+        setPipelineData(null);
+        setPipelineError(data?.error || `The pipeline API returned HTTP ${res.status}.`);
       }
     } catch {
-      // Offline simulation fallback
+      setPipelineData(null);
+      setPipelineError('Cannot reach the ATIDEP API. Start it with: python dashboard/app.py');
     } finally {
       setIsLoading(false);
     }
   };
+
+  const sourceLabel = (src?: string) =>
+    src === 'llm' ? 'Drafted by local model' :
+    src === 'sigmahq_reference' ? 'SigmaHQ reference rule (no model used)' : 'No rule';
 
   const stages = [
     { num: 1, title: 'Threat Ingestion', detail: 'Raw report narrative' },
@@ -255,9 +180,10 @@ tags:
       <div className="bg-panel p-3 rounded-lg border border-edge">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 text-xs">
           {stages.map((s, i) => {
-            const done = !isLoading && pipelineData.verdict !== '';
+            const done = !isLoading && pipelineData !== null;
+            const foundTechnique = pipelineData?.status !== 'no_technique';
             const active = isLoading ? (i === 1 || i === 2) : false;
-            const completed = done || i === 0;
+            const completed = i === 0 || (done && (foundTechnique || i === 1));
             return (
               <div key={i} className={`flex items-center gap-2.5 p-2.5 rounded-lg border transition-all duration-200 ${
                 active ? 'bg-brand-muted border-brand-edge text-fg animate-pulse' :
@@ -316,13 +242,25 @@ tags:
               <span>{isLoading ? 'Running pipeline...' : 'Execute Pipeline'}</span>
             </button>
             <div className="text-[10px] text-fg-muted text-center">
-              Ollama Extractor | Qwen 14b (v3b) Generator | pySigma Gate
+              Program-name matching | Frozen model and prompt via Ollama | pySigma gate
             </div>
           </div>
         </div>
 
         {/* Output */}
-        <div className="lg:col-span-7 space-y-3 flex flex-col justify-between">
+        <div className="lg:col-span-7 space-y-3 flex flex-col">
+          {pipelineError && (
+            <div className="p-3.5 rounded-lg border text-xs bg-critical-muted text-critical border-critical-edge">
+              <div className="font-semibold">Pipeline failed</div>
+              <div className="mt-1">{pipelineError}</div>
+            </div>
+          )}
+          {!pipelineData && !pipelineError && (
+            <div className="flex-1 flex items-center justify-center p-6 rounded-lg border border-dashed border-edge text-xs text-fg-muted text-center">
+              {isLoading ? 'Running the pipeline. Drafting with the local model can take 10 to 60 seconds.' : 'Choose a sample or paste a report, then press Execute Pipeline.'}
+            </div>
+          )}
+          {pipelineData && (<>
           {/* Extraction */}
           <div className="bg-panel p-3.5 rounded-lg border border-edge">
             <div className="flex items-center justify-between pb-2 mb-2 border-b border-subtle">
@@ -332,6 +270,12 @@ tags:
               </div>
               <span className="text-[11px] text-fg-muted">{pipelineData.extract_time}s</span>
             </div>
+            {pipelineData.status === 'no_technique' ? (
+              <div className="p-2.5 rounded-md border text-xs bg-narrow-muted text-narrow border-narrow-edge">
+                <div className="font-semibold">No supported technique found</div>
+                <div className="text-[11px] mt-1 opacity-90">{pipelineData.verdict_explanation}</div>
+              </div>
+            ) : (
             <div className="space-y-1 p-2.5 rounded-md bg-panel-inset border border-edge text-xs font-mono">
               <div>
                 <span className="text-fg-muted font-sans">Technique:</span>{' '}
@@ -346,6 +290,7 @@ tags:
                 <span className="text-fg font-medium select-all break-all">{pipelineData.extracted_command}</span>
               </div>
             </div>
+            )}
           </div>
 
           {/* IOC Extraction */}
@@ -400,15 +345,21 @@ tags:
             </div>
           )}
 
+          {pipelineData.status !== 'no_technique' && (<>
           {/* Generated rule */}
           <div className="bg-panel p-3.5 rounded-lg border border-edge">
             <div className="flex items-center justify-between pb-2 mb-2 border-b border-subtle">
               <div className="flex items-center gap-2">
                 <span className="w-5 h-5 rounded-full bg-brand text-brand-fg text-[11px] flex items-center justify-center font-bold">3</span>
-                <h3 className="text-xs font-semibold text-fg">Generated Sigma Rule</h3>
+                <h3 className="text-xs font-semibold text-fg">
+                  {pipelineData.rule_source === 'llm' ? 'Generated Sigma Rule' : 'Sigma Rule'}
+                </h3>
+                <span className={`text-[10px] px-1.5 py-0.5 rounded border font-medium ${
+                  pipelineData.rule_source === 'llm' ? 'bg-brand-muted text-brand border-brand-edge' : 'bg-narrow-muted text-narrow border-narrow-edge'
+                }`}>{sourceLabel(pipelineData.rule_source)}</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <span className="text-[11px] text-fg-muted">{pipelineData.model}</span>
+                <span className="text-[11px] text-fg-muted">{pipelineData.model}{pipelineData.gen_time ? ` | ${pipelineData.gen_time}s` : ''}</span>
                 <button onClick={handleCopyRule}
                   className="px-2 py-0.5 rounded-md bg-panel-inset hover:bg-panel-hover border border-edge text-[10px] font-medium text-fg-secondary flex items-center gap-1 cursor-pointer">
                   {copied ? <Check className="w-3 h-3 text-pass" /> : <Copy className="w-3 h-3" />}
@@ -437,6 +388,8 @@ tags:
               <div className="text-[11px] mt-1 opacity-80">{pipelineData.verdict_explanation}</div>
             </div>
           </div>
+          </>)}
+          </>)}
         </div>
       </div>
 
@@ -563,7 +516,9 @@ tags:
                             {t.set ? <span className="text-[10px] px-1 rounded bg-panel-inset border border-edge text-fg-muted font-mono">S{t.set}</span> : <span className="text-fg-muted">-</span>}
                           </td>
                           <td className="px-2.5 py-1.5 text-center">
-                            <VerdictBadge verdict={t.supported ? 'PASS' : 'NOT_TESTED'} className="text-[9px]" />
+                            <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-semibold border ${
+                              t.supported ? 'bg-brand-muted text-brand border-brand-edge' : 'bg-panel-inset text-fg-muted border-edge'
+                            }`}>{t.supported ? 'HAS LOGS' : 'NO LOGS'}</span>
                           </td>
                         </tr>
                       ))}
@@ -585,8 +540,8 @@ tags:
       {/* Architecture cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3 w-full">
         {[
-          { stage: 'TTP Extraction', title: 'Threat ingestion', desc: 'Extracts MITRE ATT&CK technique IDs, binary images, and arguments from raw CTI text. Structured ingestion via STIX/TAXII maps threat groups to techniques.' },
-          { stage: 'LLM Rule Generation', title: 'Sigma drafting', desc: 'Local Qwen 14b (v3b) drafts valid pySigma syntax with generalized detection logic.' },
+          { stage: 'TTP Extraction', title: 'Threat ingestion', desc: 'Finds one of the 44 supported programs (for example whoami.exe) in the report and takes its command line. Text with no supported program gets no rule. STIX/TAXII maps threat groups to techniques.' },
+          { stage: 'LLM Rule Generation', title: 'Sigma drafting', desc: 'The frozen model and prompt from FROZEN.md (qwen2.5-coder:14b, prompt v3b) draft the rule through local Ollama. If Ollama is not running, the stored SigmaHQ reference rule is shown and labelled.' },
           { stage: 'Multi-Point Validation', title: 'Synthetic log test', desc: 'Translates Sigma to SQLite, runs against shown attacks, hidden variants, and benign baselines.' },
         ].map((c) => (
           <div key={c.stage} className="bg-panel p-3.5 rounded-lg border border-edge">

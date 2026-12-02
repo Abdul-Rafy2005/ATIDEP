@@ -23,6 +23,8 @@ interface BacklogData {
 }
 
 type FilterMode = 'all' | 'uncovered' | 'in_pipeline';
+// 'priority' keeps the server's order: uncovered pipeline techniques first, then by group count.
+type SortField = 'priority' | 'group_count' | 'id' | 'name';
 
 export const PriorityBacklogView = () => {
   const [data, setData] = useState<BacklogData | null>(null);
@@ -31,12 +33,10 @@ export const PriorityBacklogView = () => {
   const [filter, setFilter] = useState<FilterMode>('all');
   const [search, setSearch] = useState('');
   const [expandedRow, setExpandedRow] = useState<string | null>(null);
-  const [sortField, setSortField] = useState<'group_count' | 'id' | 'name'>('group_count');
+  const [sortField, setSortField] = useState<SortField>('priority');
   const [sortAsc, setSortAsc] = useState(false);
 
   useEffect(() => {
-    setLoading(true);
-    setError(null);
     fetch('/api/priority-backlog?limit=0')
       .then(res => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -69,19 +69,20 @@ export const PriorityBacklogView = () => {
       );
     }
 
+    if (sortField === 'priority') return rows;
     const copy = [...rows];
     copy.sort((a, b) => {
-      let cmp = 0;
-      if (sortField === 'group_count') cmp = a.group_count - b.group_count;
-      else if (sortField === 'id') cmp = a.id.localeCompare(b.id);
-      else cmp = a.name.localeCompare(b.name);
+      const cmp =
+        sortField === 'group_count' ? a.group_count - b.group_count :
+        sortField === 'id' ? a.id.localeCompare(b.id) :
+        a.name.localeCompare(b.name);
       return sortAsc ? cmp : -cmp;
     });
     return copy;
   }, [data, filter, search, sortField, sortAsc]);
 
-  const handleSort = (field: 'group_count' | 'id' | 'name') => {
-    if (sortField === field) {
+  const handleSort = (field: SortField) => {
+    if (sortField === field && field !== 'priority') {
       setSortAsc(!sortAsc);
     } else {
       setSortField(field);
@@ -89,8 +90,8 @@ export const PriorityBacklogView = () => {
     }
   };
 
-  const SortIcon = ({ field }: { field: string }) => {
-    if (sortField !== field) return null;
+  const sortIcon = (field: SortField) => {
+    if (sortField !== field || field === 'priority') return null;
     return sortAsc
       ? <ChevronUp className="w-3 h-3 inline ml-0.5" />
       : <ChevronDown className="w-3 h-3 inline ml-0.5" />;
@@ -128,8 +129,13 @@ export const PriorityBacklogView = () => {
             Threat-Informed Priority Backlog
           </h2>
           <p className="text-[11px] text-fg-muted mt-0.5">
-            Techniques ranked by how many active threat groups use them (MITRE ATT&CK via TAXII 2.1)
+            Uncovered pipeline techniques first, then by how many threat groups use them (MITRE ATT&CK via TAXII 2.1)
           </p>
+          {data.source !== 'taxii' && (
+            <p className="text-[11px] text-warn mt-1">
+              The MITRE TAXII server could not be reached, so group counts are 0. Pipeline and coverage status are still correct.
+            </p>
+          )}
         </div>
         <div className="flex items-center gap-2">
           <span className={`text-[10px] px-2 py-0.5 rounded-md border font-medium ${
@@ -202,25 +208,31 @@ export const PriorityBacklogView = () => {
           <table className="w-full text-xs">
             <thead>
               <tr className="bg-panel-inset border-b border-edge text-fg-muted">
-                <th className="px-3 py-2 text-left font-semibold w-8">#</th>
+                <th
+                  className={`px-3 py-2 text-left font-semibold w-8 cursor-pointer select-none ${sortField === 'priority' ? 'text-brand' : ''}`}
+                  onClick={() => handleSort('priority')}
+                  title="Priority order: uncovered pipeline techniques first, then by group count"
+                >
+                  #
+                </th>
                 <th
                   className="px-3 py-2 text-left font-semibold cursor-pointer select-none"
                   onClick={() => handleSort('id')}
                 >
-                  Technique <SortIcon field="id" />
+                  Technique {sortIcon('id')}
                 </th>
                 <th
                   className="px-3 py-2 text-left font-semibold cursor-pointer select-none"
                   onClick={() => handleSort('name')}
                 >
-                  Name <SortIcon field="name" />
+                  Name {sortIcon('name')}
                 </th>
                 <th className="px-3 py-2 text-left font-semibold">Tactics</th>
                 <th
                   className="px-3 py-2 text-center font-semibold cursor-pointer select-none"
                   onClick={() => handleSort('group_count')}
                 >
-                  Groups <SortIcon field="group_count" />
+                  Groups {sortIcon('group_count')}
                 </th>
                 <th className="px-3 py-2 text-center font-semibold w-24">Threat Level</th>
                 <th className="px-3 py-2 text-center font-semibold">Pipeline</th>

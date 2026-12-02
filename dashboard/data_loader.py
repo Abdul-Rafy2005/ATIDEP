@@ -106,8 +106,54 @@ def _technique_set(tid):
     return sets
 
 
+_rescore_cache = {}
+
+
+def _rescore_results(folder, set_num, results):
+    """Re-score each saved first-try rule with the current gate (llm/scoring.py).
+
+    Set 1 runs saved before the 2026-11-10 strict-gate fix stored PASS for
+    rules that miss the hidden variant, so stored verdicts are not trusted.
+    The stored value is kept as stored_verdict. Rows whose rule file is
+    missing keep their stored values. Results are cached per folder.
+    """
+    results_path = os.path.join(RUNS_DIR, folder, "results.csv")
+    key = (folder, os.path.getmtime(results_path))
+    if key in _rescore_cache:
+        return _rescore_cache[key]
+    from llm.scoring import score_rule
+    rescored = []
+    for row in results:
+        row = dict(row)
+        row["stored_verdict"] = row.get("verdict", "")
+        model_dir = row.get("model", "").replace(":", "_").replace("/", "_")
+        tech, rep = row.get("technique", ""), row.get("repeat", "1")
+        base = os.path.join(RUNS_DIR, folder, "rules_first", model_dir)
+        path = os.path.join(base, f"{tech}_repeat{rep}.yml")
+        if not os.path.isfile(path):
+            path = os.path.join(base, f"{tech}.yml")
+        if os.path.isfile(path):
+            try:
+                with open(path, encoding="utf-8") as f:
+                    res = score_rule(set_num, tech, f.read())
+                row["verdict"] = res.verdict
+                row["strict_pass"] = str(res.strict_pass)
+                row["single_pass"] = str(res.single_pass)
+            except Exception:
+                pass
+        rescored.append(row)
+    _rescore_cache[key] = rescored
+    return rescored
+
+
+def official_covered():
+    """Technique IDs the ATT&CK coverage template (coverage/coverage.csv) marks as covered."""
+    from export.prioritisation import _covered_techniques
+    return _covered_techniques(COVERAGE_CSV)
+
+
 def load_runs():
-    """Load all experiment runs from results/runs/."""
+    """Load all experiment runs from results/runs/, with verdicts re-scored by the current gate."""
     runs = []
     if not os.path.isdir(RUNS_DIR):
         return runs
@@ -127,6 +173,7 @@ def load_runs():
             reader = csv.DictReader(f)
             for row in reader:
                 results.append(row)
+        results = _rescore_results(folder, settings.get("set", 0), results)
         # Compute summary stats
         total = len(results)
         strict_pass = sum(1 for r in results if r.get("strict_pass") == "True")
@@ -237,13 +284,20 @@ def load_techniques():
                 "single_pass": row.get("single_pass") == "True",
             }
 
-    # Compute best verdict per technique
-    verdict_priority = {"PASS": 0, "TOO_NARROW": 1, "NOISY": 2, "MISSED_SHOWN": 3, "SYNTAX_ERROR": 4, "NOT_TESTED": 5}
+    # Best verdict per technique. PASS means covered in the official coverage
+    # template: one configuration passed the strict gate in every repeat.
+    # Otherwise it is the best non-PASS verdict seen in any run.
+    covered = official_covered()
+    verdict_priority = {"TOO_NARROW": 1, "NOISY": 2, "MISSED_SHOWN": 3, "SYNTAX_ERROR": 4, "NOT_TESTED": 5}
     for tid, tech in techniques.items():
+        tech["partial_pass"] = any(c["verdict"] == "PASS" for c in tech["configs"].values()) and tid not in covered
+        if tid in covered:
+            tech["best_verdict"] = "PASS"
+            continue
         best = "NOT_TESTED"
         for cfg in tech["configs"].values():
             v = cfg["verdict"]
-            if verdict_priority.get(v, 5) < verdict_priority.get(best, 5):
+            if v in verdict_priority and verdict_priority[v] < verdict_priority[best]:
                 best = v
         tech["best_verdict"] = best
 
@@ -257,8 +311,9 @@ def load_tactic_coverage():
     for tid, tech in techniques.items():
         for tactic in tech["tactics"]:
             if tactic not in tactic_stats:
-                tactic_stats[tactic] = {"total": 0, "covered": 0}
+                tactic_stats[tactic] = {"total": 0, "covered": 0, "techniques": []}
             tactic_stats[tactic]["total"] += 1
+            tactic_stats[tactic]["techniques"].append(tid)
             if tech["best_verdict"] == "PASS":
                 tactic_stats[tactic]["covered"] += 1
 
@@ -273,6 +328,7 @@ def load_tactic_coverage():
             "total": stats["total"],
             "covered": stats["covered"],
             "coverage_pct": pct,
+            "techniques": sorted(stats["techniques"]),
         })
     return result
 
@@ -345,7 +401,40 @@ def load_technique_detail(technique_id):
             pass
 
     tech["events"] = events
+    tech["best_rule"] = _best_rule(technique_id, tech)
     return tech
+
+
+FROZEN_CONFIGS = {("qwen2.5-coder:14b", "v3b"), ("qwen2.5-coder:7b", "v3a")}
+REFERENCE_DIRS = {1: "sigmahq_rules", 2: "sigmahq_rules_set2", 3: "sigmahq_rules_set3"}
+
+
+def _best_rule(technique_id, tech):
+    """The rule to show for a technique: a saved model rule (strict PASS first,
+    frozen configurations first, then the latest run), or the SigmaHQ reference rule."""
+    order = {"PASS": 0, "TOO_NARROW": 1, "NOISY": 2, "MISSED_SHOWN": 3, "SYNTAX_ERROR": 4}
+    configs = sorted(tech["configs"].values(), key=lambda c: c["run_folder"], reverse=True)
+    configs.sort(key=lambda c: (order.get(c["verdict"], 5), (c["model"], c["prompt"]) not in FROZEN_CONFIGS))
+    for cfg in configs:
+        text = load_rule_text(cfg["run_folder"], cfg["model"], technique_id, cfg["repeat"])
+        if text:
+            return {"source": "model", "rule_text": text, "verdict": cfg["verdict"], "model": cfg["model"],
+                    "prompt": cfg["prompt"], "set": cfg["set"], "run_folder": cfg["run_folder"],
+                    "repeat": cfg["repeat"]}
+    ref_file = ""
+    if os.path.isfile(COVERAGE_CSV):
+        with open(COVERAGE_CSV, encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                if row["technique_id"] == technique_id:
+                    ref_file = row.get("reference_rule_file", "")
+                    break
+    for set_num in tech.get("sets", []):
+        path = os.path.join(ROOT, "data", REFERENCE_DIRS.get(set_num, ""), ref_file)
+        if ref_file and os.path.isfile(path):
+            with open(path, encoding="utf-8") as f:
+                return {"source": "sigmahq_reference", "rule_text": f.read(), "verdict": tech.get("ref_status", ""),
+                        "model": "", "prompt": "", "set": set_num, "run_folder": "", "repeat": 0}
+    return None
 
 
 def load_prompt_comparison():

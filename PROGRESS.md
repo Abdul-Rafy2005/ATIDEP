@@ -561,3 +561,118 @@ Antigravity started on 2026-11-06
   | Frozen hash check passes | check_frozen.py returns 0 | PASS |
   | Full test suite | 226 passed, 0 failed | PASS |
 - WARN lines: none
+
+### 2026-12-01: Task 25 - Update docs/SRS_README.md to current state
+- Status: DONE
+- Files changed: docs/SRS_README.md
+- What changed: scope now includes multi-logsource (FR-28 to FR-31), rule export (FR-32 to FR-34), IOC extraction (FR-35 to FR-37), prioritisation (FR-38 to FR-40), Priority Backlog view (FR-23b); 17 API endpoints; abbreviations IOC, SPL, KQL, Sysmon; multi-logsource baseline results; test count 226; traceability matrix extended. All cited test names checked against tests/.
+- WARN lines: docs/SDS_README.md is still out of date (says 110 tests, process creation only, lists export/IOC/prioritisation as FYP-2). The finished SRS .docx (v1.0) was written from the old README, so its FR list does not include FR-28 to FR-40.
+
+### 2026-12-01: Task 26 - Update docs/SDS_README.md to current state
+- Status: DONE
+- Files changed: docs/SDS_README.md
+- What changed:
+  - Design philosophy: added multi-logsource bullet
+  - Presentation layer: 5 views to 6 (added PriorityBacklogView)
+  - Application layer: 17 REST endpoints, mentions export and IOC
+  - Data layer: 68 technique definitions (44 process creation + 24 multi-logsource)
+  - Validation gate (section 3.3.1): four Sysmon log types with field schemas, auto-detection via _fields_for_event()
+  - New sections: 3.5 Rule Export Module, 3.6 IOC Extraction Module, 3.7 Prioritisation Module
+  - Dashboard section renumbered to 3.8 with PriorityBacklogView in frontend tree
+  - New data flow diagrams: 4.4 Rule Export Pipeline, 4.5 IOC Extraction Pipeline
+  - In-memory storage (section 5.2): four table schemas (process creation, registry, file creation, network connection)
+  - Section 7.1: removed "our only log type", now says four Sysmon log types
+  - Section 9: split into 9.1 Completed in FYP-1 (multi-logsource, export, IOC, prioritisation) and 9.2 Remaining Limitations
+  - Section 10.1: added pysigma-backend-splunk and pysigma-backend-microsoft365defender to pip install
+  - Section 10.3: 110 tests to 226 tests
+- Self-check:
+  | EXPECTED | ACTUAL | RESULT |
+  | Full test suite | 226 passed, 0 failed | PASS |
+  | SDS mentions 4 log types | process creation, registry, file creation, network connection | PASS |
+  | SDS mentions 226 tests | Section 10.3 says 226 | PASS |
+  | SDS lists 6 frontend views | 6 views including PriorityBacklogView | PASS |
+  | SDS lists export, IOC, prioritisation modules | Sections 3.5, 3.6, 3.7 | PASS |
+- WARN lines: The finished SRS .docx (v1.0) was written from the old README, so its FR list does not include FR-28 to FR-40. The SDS .docx (if one exists) also needs regeneration.
+
+### 2026-12-01: Task 27 - Restructure docs/SRS_README.md to the FAST FYP-I SRS template
+- Status: DONE
+- Files changed: docs/SRS_README.md (rewritten in template order), docs/SDS_README.md (corrections), PROGRESS.md
+- What changed in SRS_README: every template section filled in order (cover, history, distribution, sign-off, sections 1 to 9, references, appendices). IDs renumbered to FR-001..FR-041 and NFR-001..NFR-025 (old to new map in Appendix C). 11 use cases with main and alternate scenarios, Mermaid source for the context and use case diagrams, 8 business rules, acceptance criteria, traceability matrix with SDS sections and TC IDs, test case catalogue (TC-01..TC-23), open issues. References taken from the approved proposal plus MITRE ATT&CK and IEEE 830.
+- Corrections found while checking the code:
+  - The dashboard Pipeline view does not call the LLM (pipeline_service.py uses a stored SigmaHQ rule or a template). Only demo/demo.py and the experiment runners use Ollama. SRS and SDS now say this.
+  - SDS prioritisation section was wrong (timeout 30 not 60, source "local_only", 3-bucket sort, fallback keeps all techniques). Fixed.
+  - SDS IOC section was wrong (order, skipped IP prefixes, TLD list, results not sorted, hashes typed). Fixed.
+  - Test files: 23, not 22. Fixed in SRS and SDS.
+- Self-check:
+  | EXPECTED | ACTUAL | RESULT |
+  | Every FR and NFR in matrix | 41 FR + 25 NFR, all present | PASS |
+  | Cited test names exist | all found in tests/ | PASS |
+  | TC counts sum to 226 | 226 | PASS |
+  | No em dashes in SRS or SDS | 0 | PASS |
+  | Full test suite | 226 passed | PASS |
+- WARN lines:
+  - dashboard/pipeline_service.py run_pipeline() sets verdict "PASS" when score_rule raises an exception (lines 204-206). Not fixed (not asked). Listed as SRS Appendix B issue 2.
+  - FR-039 (run folder saved) has no automated test; marked Implemented, not Tested.
+  - NFR-003 (dashboard load under 3 s) not measured; marked Planned.
+  - [TO FILL] values needed from the team: project code, submission date, v1.0 date, reference access dates.
+  - Ollama installed is 0.40.18; FROZEN.md records 0.40.7 for the experiment runs. Both stated in the SRS.
+
+### 2026-12-01: Task 28 - Build SRS Word document (docs/ATIDEP_SRS.docx)
+- Status: DONE
+- Files created: docs/ATIDEP_SRS.docx (built from docs/SRS_README.md in FAST template layout: A4, Arial, cover page without header/footer, running header and page-number footer, TOC field, Table 1 and Table 2 captions, Figures 1 and 2)
+- Tools used: python-docx 1.2.0 (already installed); diagrams drawn as SVG and rendered with headless Edge. Nothing installed. Build script and diagram sources kept in the session scratchpad only.
+- Self-check:
+  | EXPECTED | ACTUAL | RESULT |
+  | XML parts valid against OOXML schema | document, styles, settings, header, footer OK | PASS |
+  | Template section order and numbering | 14 H1 in order, H2 1.1 to 5.6 | PASS |
+  | All FR-001..041 and NFR-001..025 present | all present | PASS |
+  | Figures embedded | 2 | PASS |
+  | No markdown leftovers or em dashes | none | PASS |
+  | Full test suite | 226 passed | PASS |
+- WARN lines:
+  - Page layout not checked visually: no Word or LibreOffice on this PC. Open in Word, accept the field update prompt so the TOC fills in, then check page breaks.
+  - 10 [TO FILL] spots left for the team (highlighted yellow), including the FAST-NUCES logo on the cover.
+
+### 2026-12-02: Task 29 - Gap fixing pass on the existing code (no new features)
+- Status: DONE
+- How it was tested: all pytest tests; frozen hash check; the four validator scripts; the gate demo; a smoke test of every Flask endpoint with good and bad input; the extraction on all 44 attack lines in 3 sentence layouts plus negative texts; a live run through qwen2.5-coder:14b; every saved rule (868) re-scored; frontend type-check, lint and build; headless-browser screenshots of all six views.
+- Gaps found and fixed:
+  - dashboard/pipeline_service.py: now drafts with the frozen model and prompt from FROZEN.md through Ollama (it used to show a stored reference rule while the screen said "Qwen 14b (v3b)"). Falls back to the stored SigmaHQ reference rule only if Ollama or the model is missing, and labels it (rule_source). The reference rule is found through results/techniques*.csv (the old tag search could pick the wrong rule). Text with no supported program gets "no technique found" (it used to default to T1547.001 and show PASS). A scoring error gives verdict ERROR (it used to give PASS). Extraction rewritten: tells `net use`, `net.exe stop` and `netsh` apart and stops the command line at the end of the sentence. Checked on 132 embedded attack lines, all correct.
+  - dashboard/app.py: every POST endpoint returned an HTML 500 or 415 on a non-JSON body or a wrong value type; now JSON 400. /api/gate returned 500 for a technique not in the set, an unknown set, or a field from another log type; now 400 or 422 with a message. /api/gate and /api/sets now cover registry, file and network. TAXII groups and the priority backlog are cached for 1 hour (MITRE answered repeated calls with HTTP 429). Export of a broken rule is 400, not 500.
+  - dashboard/data_loader.py and export/prioritisation.py: runs from before the 2026-11-10 strict-gate fix showed PASS for rules that miss the hidden variant (Overview said 32 covered). All saved first-try rules are re-scored with the current gate. "Covered" follows coverage/coverage.csv everywhere (29 of 44); the Overview, Coverage Matrix and Priority Backlog used 32, 32 and 27 or 29 in different places.
+  - Dashboard screens: Coverage Matrix showed a rule invented from the event text, now shows the saved rule with model, prompt, set and verdict (or the SigmaHQ reference rule). Gate Validator hid errors behind invented results (always PASS when the API was down); now shows "not run" and real error messages, and offers all six sets. Pipeline view had two invented fallback results, removed. Overview radar used a hard-coded list with made-up "adversary" values, now uses /api/tactics. Overview bars showed "14b (v1) 82/120" (both models added), now 47/60 and 35/60. "Prompt Evolution" 27.8% and 72.2% were in no results file, replaced with the measured Set 3 numbers. "Primary winner 7b" corrected to the frozen primary 14b (v3b). Recent runs showed the oldest runs. The header chip "Ollama 14b" was always green, now a neutral label. Header title for Priority Backlog added. Offline snapshot data regenerated with tools/export_dashboard_snapshot.py. Lint problems 18 to 0.
+  - demo/demo.py: gate verdict order is now MISSED_SHOWN, NOISY, TOO_NARROW, the same as the real gate (it checked TOO_NARROW before NOISY).
+  - docs: SRS_README, SDS_README and README updated; ATIDEP_SRS.docx rebuilt (the old text said the dashboard did not call the model).
+- Files created: tests/test_gap_fixes.py (26 tests), tests/conftest.py, tools/export_dashboard_snapshot.py, dashboard/frontend/src/components/ui/verdict-style.ts
+- Self-check:
+  | EXPECTED | ACTUAL | RESULT |
+  | Full pytest suite | 252 passed (226 before plus 26 new) | PASS |
+  | Frozen hashes | all 12 match (runner.py, scoring.py and prompts untouched) | PASS |
+  | Validator scripts (4) | all good | PASS |
+  | Live pipeline run (14b, v3b) | llm source, PASS, about 14 s | PASS |
+  | Re-scored runs | 868 rules, 0 errors; 8 old Set 1 runs changed PASS to TOO_NARROW | PASS |
+  | Frontend tsc, eslint, build | 0 errors, 0 lint problems, built | PASS |
+  | Coverage numbers agree | Overview, matrix and backlog all 29 of 44 | PASS |
+- WARN lines:
+  - The buttons were not clicked in a browser. Headless screenshots showed every view rendering with real data, and the API paths behind the buttons are covered by tests, but a person still needs to click through Execute Pipeline, Run Validation Gate and Test in Gate.
+  - The dashboard pipeline needs Ollama and the 14b model; the first call after idle can take longer than 14 s.
+  - MITRE TAXII returns HTTP 429 on repeated calls, so /api/taxii/status can show Offline right after other TAXII calls. The cache covers groups and the backlog, not status.
+  - Not changed (per rules): prompts, gate, scoring and test data. NFR-003 (dashboard load time) is still unmeasured. Registry, file and network baselines are unchanged and still low (file 0/8, network 1/8). FR-039 (run folder saved) still has no automated test.
+
+### 2026-12-02: Task 30 - Remove files that are no longer used
+- Status: DONE
+- Removed (all tracked files are recoverable with git checkout from the last commit):
+  - download_rules.py, download_rules_set2.py, download_rules_set3.py (downloaded SigmaHQ rules and logs; the data is already in data/ and results/techniques*.csv)
+  - llm/probe_modifiers.py, llm/inspect_failures.py, llm/rescore_archive.py, llm/rescore_saved.py, llm/variance_report.py, llm/compare_prompt_runs.py (one-off analysis scripts; nothing imported or tested them; tools/rescore_all.py does the re-scoring)
+  - .github/copilot-instructions.md (old Copilot notes, outdated)
+  - components.json at the repo root (identical copy of dashboard/frontend/components.json)
+  - dashboard/frontend: README.md (Vite template text), src/assets/*, public/icons.svg, components/ui/button.tsx, skeleton.tsx, spotlight.tsx, lib/utils.ts (none imported)
+  - 39 tracked __pycache__ files untracked from git (already in .gitignore); .pytest_cache deleted
+- Kept on purpose: results/ (research evidence), SRS.docx and "mitre attack coverage.jpeg" at the repo root (may be the team's own files), FYP-I_SRS_Template.docx.pdf, SET3_REVIEW.md, .agent/rules/atidep.md, data/enterprise-attack.json (53 MB) and data/enterprise-attack-taxii.json (2.9 MB, git-ignored, only needed to rebuild data/attack_lookup.json), llm/build_results_summary.py, tools/ scripts.
+- Self-check:
+  | EXPECTED | ACTUAL | RESULT |
+  | Full pytest suite | 252 passed | PASS |
+  | Frozen hashes | all 12 match | PASS |
+  | Validator script and gate demo | run as before | PASS |
+  | Frontend tsc, eslint, build | 0 errors, 0 lint problems, built | PASS |
+- WARN lines: AGENTS.md code map still lists download_rules.py, download_rules_set2.py and llm/rescore_saved.py. AGENTS.md was not edited. To get the old downloaders back: git checkout HEAD -- download_rules.py download_rules_set2.py download_rules_set3.py

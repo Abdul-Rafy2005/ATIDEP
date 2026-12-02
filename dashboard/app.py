@@ -6,6 +6,7 @@ Open: http://127.0.0.1:5000
 import json
 import os
 import sys
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
@@ -29,6 +30,80 @@ app = Flask(
     template_folder=os.path.join(os.path.dirname(__file__), "templates"),
     static_folder=os.path.join(os.path.dirname(__file__), "static"),
 )
+
+# TAXII downloads take minutes and MITRE rate-limits repeated calls (HTTP 429),
+# so successful TAXII-based results are kept in memory for this long.
+TAXII_CACHE_SECONDS = 3600
+_taxii_cache = {}
+
+
+def _cached(key, compute, keep):
+    """Return a cached value if it is fresh, otherwise compute it; cache it only if keep(value)."""
+    hit = _taxii_cache.get(key)
+    if hit and time.time() - hit[0] < TAXII_CACHE_SECONDS:
+        return hit[1]
+    value = compute()
+    if keep(value):
+        _taxii_cache[key] = (time.time(), value)
+    return value
+
+
+def _json_body():
+    """The request's JSON object, or None if the body is missing, not JSON, or not an object."""
+    data = request.get_json(silent=True)
+    return data if isinstance(data, dict) else None
+
+
+def _text_field(data, *keys):
+    """First of the given keys whose value is a string; '' if none."""
+    for key in keys:
+        value = data.get(key)
+        if isinstance(value, str):
+            return value
+    return ""
+
+
+def _gate_sets():
+    """Technique tables for every set the gate can test, keyed by the set id the API accepts."""
+    from generator.generate import TECHNIQUES as T1
+    from generator.techniques_set2 import TECHNIQUES2 as T2
+    from generator.techniques_set3 import TECHNIQUES3 as T3
+    from generator.techniques_registry import TECHNIQUES_REGISTRY
+    from generator.techniques_file_create import TECHNIQUES_FILE
+    from generator.techniques_network import TECHNIQUES_NETWORK
+    return {"1": T1, "2": T2, "3": T3, "registry": TECHNIQUES_REGISTRY,
+            "file": TECHNIQUES_FILE, "network": TECHNIQUES_NETWORK}
+
+
+def _event_summary(event):
+    if "CommandLine" in event:
+        return event.get("CommandLine", "")
+    if "TargetObject" in event:
+        return f"{event.get('TargetObject', '')} = {event.get('Details', '')}"
+    if "TargetFilename" in event:
+        return event.get("TargetFilename", "")
+    if "DestinationIp" in event:
+        host = event.get("DestinationHostname") or event.get("DestinationIp", "")
+        return f"{host}:{event.get('DestinationPort', '')}"
+    return ""
+
+
+def _gate_events(set_key, technique):
+    from generator.generate import make_triple as mt1
+    from generator.techniques_set2 import make_triple as mt2
+    from generator.techniques_set3 import make_triple3 as mt3
+    from generator.techniques_registry import make_triple_registry
+    from generator.techniques_file_create import make_triple_file
+    from generator.techniques_network import make_triple_network
+    makers = {"1": mt1, "2": mt2, "3": mt3, "registry": make_triple_registry,
+              "file": make_triple_file, "network": make_triple_network}
+    shown, variant, benign = makers[set_key](technique)
+    return {
+        "shown": _event_summary(shown),
+        "variant": _event_summary(variant),
+        "benign": _event_summary(benign),
+        "shown_image": shown.get("Image", ""),
+    }
 
 
 FRONTEND_DIST = os.path.join(os.path.dirname(__file__), "frontend", "dist")
@@ -150,24 +225,25 @@ def api_rule(folder, model, technique, repeat):
 
 @app.route("/api/gate", methods=["POST"])
 def api_gate():
-    data = request.get_json()
-    if not data:
-        return jsonify({"error": "No JSON body"}), 400
-    rule_yaml = data.get("rule_yaml", "")
-    try:
-        set_id = int(data.get("set", 1))
-    except (ValueError, TypeError):
-        set_id = 1
-    technique = (data.get("technique") or "").strip()
-    if not rule_yaml or not technique:
+    data = _json_body()
+    if data is None:
+        return jsonify({"error": "Request body must be a JSON object"}), 400
+    rule_yaml = _text_field(data, "rule_yaml")
+    technique = _text_field(data, "technique").strip()
+    if not rule_yaml.strip() or not technique:
         return jsonify({"error": "Missing rule_yaml or technique"}), 400
+    set_key = str(data.get("set", 1)).strip().lower()
+    sets = _gate_sets()
+    if set_key not in sets:
+        return jsonify({"error": f"Unknown set '{set_key}'. Use one of: {', '.join(sets)}"}), 400
+    if technique not in sets[set_key]:
+        return jsonify({"error": f"Technique {technique} is not in set {set_key}. "
+                                 f"Techniques in this set: {', '.join(sorted(sets[set_key]))}"}), 400
+    set_id = int(set_key) if set_key.isdigit() else set_key
     try:
         from llm.scoring import score_rule
         res = score_rule(set_id, technique, rule_yaml)
-        # Load test events
-        from dashboard.data_loader import load_technique_detail
-        detail = load_technique_detail(technique)
-        events = detail.get("events", {}).get(str(set_id), {}) if detail else {}
+        events = _gate_events(set_key, technique)
 
         reason = res.error
         if not reason:
@@ -195,6 +271,11 @@ def api_gate():
             "events": events,
         })
     except Exception as e:
+        if "no such column" in str(e):
+            field = str(e).split("no such column:")[-1].strip()
+            msg = (f"The rule uses the field '{field}', which set {set_key} events do not have. "
+                   f"Check that the rule's logsource matches this set's log type.")
+            return jsonify({"error": msg, "reason": msg}), 422
         return jsonify({"error": str(e), "reason": f"Evaluation error: {str(e)}"}), 500
 
 
@@ -202,10 +283,10 @@ def api_gate():
 @app.route("/api/pipeline/run", methods=["POST"])
 def api_pipeline():
     """Run the CTI-to-Detection pipeline on input threat report."""
-    data = request.get_json()
-    if not data:
-        return jsonify({"error": "No JSON body"}), 400
-    report_text = data.get("text") or data.get("report_text") or ""
+    data = _json_body()
+    if data is None:
+        return jsonify({"error": "Request body must be a JSON object"}), 400
+    report_text = _text_field(data, "text", "report_text")
     if not report_text.strip():
         return jsonify({"error": "Missing report text"}), 400
     try:
@@ -218,15 +299,8 @@ def api_pipeline():
 
 @app.route("/api/sets")
 def api_sets():
-    """Return available sets and their technique lists."""
-    from generator.generate import TECHNIQUES as T1
-    from generator.techniques_set2 import TECHNIQUES2 as T2
-    from generator.techniques_set3 import TECHNIQUES3 as T3
-    return jsonify({
-        "1": sorted(T1.keys()),
-        "2": sorted(T2.keys()),
-        "3": sorted(T3.keys()),
-    })
+    """Return every set the gate can test and its technique list."""
+    return jsonify({key: sorted(table) for key, table in _gate_sets().items()})
 
 
 # ---- TAXII ingestion endpoints ----
@@ -247,7 +321,7 @@ def api_taxii_groups():
     """List threat groups and how many of their techniques we can cover."""
     try:
         from data.taxii_ingest import ingest_all_groups
-        groups = ingest_all_groups(timeout=30)
+        groups = _cached("groups", lambda: ingest_all_groups(timeout=30), lambda v: v is not None)
         if groups is None:
             return jsonify({"error": "TAXII server unreachable"}), 503
         return jsonify(groups)
@@ -262,12 +336,13 @@ def api_taxii_ingest():
     Request body: {"group": "APT29"}
     Returns the group's techniques filtered to what our pipeline supports.
     """
-    data = request.get_json()
-    if not data or not data.get("group"):
+    data = _json_body()
+    group = _text_field(data, "group").strip() if data else ""
+    if not group:
         return jsonify({"error": "Missing 'group' in request body"}), 400
     try:
         from data.taxii_ingest import ingest_by_group
-        result = ingest_by_group(data["group"], timeout=30)
+        result = ingest_by_group(group, timeout=30)
         return jsonify(result)
     except Exception as e:
         return jsonify({"error": str(e)}), 500
@@ -302,24 +377,23 @@ def api_export():
     Request body: {"rule_yaml": "...", "format": "splunk"}
     Optional: {"format": "all"} returns all formats at once.
     """
-    data = request.get_json()
-    if not data:
-        return jsonify({"error": "No JSON body"}), 400
-    rule_yaml = data.get("rule_yaml", "")
-    fmt = data.get("format", "splunk")
+    data = _json_body()
+    if data is None:
+        return jsonify({"error": "Request body must be a JSON object"}), 400
+    rule_yaml = _text_field(data, "rule_yaml")
+    fmt = _text_field(data, "format") or "splunk"
     if not rule_yaml.strip():
         return jsonify({"error": "Missing rule_yaml"}), 400
+    from export.rule_export import convert, convert_all, FORMATS
+    if fmt != "all" and fmt not in FORMATS:
+        return jsonify({"error": f"Unknown format: {fmt}. Supported: {', '.join(FORMATS)}"}), 400
     try:
-        from export.rule_export import convert, convert_all, FORMATS
         if fmt == "all":
-            results = convert_all(rule_yaml)
-            return jsonify({"formats": results})
-        if fmt not in FORMATS:
-            return jsonify({"error": f"Unknown format: {fmt}. Supported: {', '.join(FORMATS)}"}), 400
-        converted = convert(rule_yaml, fmt)
-        return jsonify({"format": fmt, "result": converted})
+            return jsonify({"formats": convert_all(rule_yaml)})
+        return jsonify({"format": fmt, "result": convert(rule_yaml, fmt)})
     except Exception as e:
-        return jsonify({"error": str(e)}), 500
+        # A rule that pySigma cannot read or convert is a problem with the input.
+        return jsonify({"error": f"Could not convert the rule: {str(e)[:300]}"}), 400
 
 
 @app.route("/api/export/formats")
@@ -338,12 +412,13 @@ def api_ioc_extract():
     Request body: {"text": "..."}
     Returns: {"ipv4": [...], "domains": [...], "urls": [...], "hashes": [...]}
     """
-    data = request.get_json()
-    if not data or not data.get("text", "").strip():
+    data = _json_body()
+    text = _text_field(data, "text") if data else ""
+    if not text.strip():
         return jsonify({"error": "Missing text"}), 400
     try:
         from export.ioc_extract import extract_iocs, has_iocs
-        iocs = extract_iocs(data["text"])
+        iocs = extract_iocs(text)
         iocs["has_iocs"] = has_iocs(iocs)
         return jsonify(iocs)
     except Exception as e:
@@ -362,9 +437,11 @@ def api_priority_backlog():
     """
     try:
         from export.prioritisation import build_priority_backlog
-        result = build_priority_backlog(timeout=15)
+        full = _cached("backlog", lambda: build_priority_backlog(timeout=15),
+                       lambda v: v.get("source") == "taxii")
     except Exception as e:
         return jsonify({"error": str(e)}), 500
+    result = dict(full)
 
     filt = request.args.get("filter", "all")
     try:

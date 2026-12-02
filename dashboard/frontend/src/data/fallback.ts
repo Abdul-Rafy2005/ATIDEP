@@ -4,11 +4,11 @@ import allRunsJson from './all_runs.json';
 
 export const fallbackOverview: OverviewMetrics = {
   total_techniques: 44,
-  covered: 32,
-  coverage_pct: 72.7,
-  total_rules_tested: 804,
-  recent_run: "20261111_1518_set3_v3b",
-  recent_run_score: "54/60"
+  covered: 29,
+  coverage_pct: 65.9,
+  total_rules_tested: 868,
+  recent_run: "20261126_1208_network_network_v1",
+  recent_run_score: "2/16"
 };
 
 export const fallbackTactics: TacticCoverage[] = [

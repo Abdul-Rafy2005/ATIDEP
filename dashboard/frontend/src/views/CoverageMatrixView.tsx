@@ -3,7 +3,8 @@ import type { TechniqueItem } from '../types';
 import { fallbackTechniques } from '../data/fallback';
 import { ExternalLink, Play, Search, Copy, Check, Terminal } from 'lucide-react';
 import { MetricCard } from '../components/ui/metric-card';
-import { VerdictBadge, getVerdictAccent } from '../components/ui/verdict-badge';
+import { VerdictBadge } from '../components/ui/verdict-badge';
+import { getVerdictAccent } from '../components/ui/verdict-style';
 
 interface CoverageMatrixViewProps {
   onNavigateTab: (tab: string) => void;
@@ -26,6 +27,8 @@ export const CoverageMatrixView = ({ onNavigateTab, onTestInGate, searchFilter =
   const [selectedId, setSelectedId] = useState<string>('T1059.001');
   const [copiedRule, setCopiedRule] = useState<boolean>(false);
   const [loading, setLoading] = useState(true);
+  const [offline, setOffline] = useState(false);
+  const [detail, setDetail] = useState<TechniqueItem | null>(null);
 
   useEffect(() => {
     fetch('/api/techniques')
@@ -33,16 +36,34 @@ export const CoverageMatrixView = ({ onNavigateTab, onTestInGate, searchFilter =
       .then(data => {
         if (data && data.length) {
           setTechniques(data);
-          if (!data.some((t: TechniqueItem) => t.id === selectedId)) {
-            setSelectedId(data[0].id);
-          }
+          setSelectedId(prev => data.some((t: TechniqueItem) => t.id === prev) ? prev : data[0].id);
+        } else {
+          setOffline(true);
         }
       })
-      .catch(() => {})
+      .catch(() => setOffline(true))
       .finally(() => setLoading(false));
   }, []);
 
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`/api/technique/${encodeURIComponent(selectedId)}`)
+      .then(res => res.ok ? res.json() : null)
+      .then(d => { if (!cancelled) setDetail(d); })
+      .catch(() => { if (!cancelled) setDetail(null); });
+    return () => { cancelled = true; };
+  }, [selectedId]);
+
   const selectedTech = techniques.find(t => t.id === selectedId) || techniques[0] || fallbackTechniques[0];
+  const currentDetail = detail && detail.id === selectedTech.id ? detail : null;
+  const events = currentDetail?.events || selectedTech.events;
+  const bestRule = currentDetail?.best_rule || null;
+  const ruleText = bestRule?.rule_text || '';
+  const ruleLabel = !currentDetail ? (offline ? 'API not reachable, no rule loaded' : 'Loading rule...')
+    : !bestRule ? 'No saved rule for this technique'
+    : bestRule.source === 'model'
+      ? `${bestRule.model}, prompt ${bestRule.prompt}, Set ${bestRule.set}, repeat ${bestRule.repeat}: ${bestRule.verdict}`
+      : `SigmaHQ reference rule (Set ${bestRule.set}), no model rule saved`;
 
   const filtered = techniques.filter(t => {
     if (selectedSet !== 'all' && !t.sets.includes(parseInt(selectedSet))) return false;
@@ -64,32 +85,9 @@ export const CoverageMatrixView = ({ onNavigateTab, onTestInGate, searchFilter =
     });
   });
 
-  const getRulePreview = (tech: TechniqueItem) => {
-    const firstSet = tech.events ? Object.keys(tech.events)[0] : '1';
-    const ev = tech.events ? tech.events[firstSet] : null;
-    const proc = (ev && (ev as any).shown_image) || 'cmd.exe';
-    const cmd = ev ? ev.shown : 'suspicious_command';
-    const rawTitle = tech.title || tech.id;
-    const cleanTitle = rawTitle.replace(/^Suspicious\s+/i, '');
-
-    return `title: Suspicious ${cleanTitle}
-status: test
-logsource:
-    category: process_creation
-    product: windows
-detection:
-    selection:
-        Image|endswith: '${proc.replace(/^[a-zA-Z]:\\.*\\/, '\\')}'
-        CommandLine|contains: '${(cmd || '').split(' ')[1] || 'exec'}'
-    condition: selection
-level: ${tech.best_verdict === 'PASS' ? 'high' : 'medium'}
-tags:
-    - attack.${(tech.tactics[0] || 'execution').toLowerCase().replace(' ', '_')}
-    - attack.${tech.id.toLowerCase()}`;
-  };
-
   const handleCopyRule = (code: string) => {
-    navigator.clipboard.writeText(code);
+    if (!code) return;
+    navigator.clipboard.writeText(code).catch(() => undefined);
     setCopiedRule(true);
     setTimeout(() => setCopiedRule(false), 2000);
   };
@@ -99,12 +97,17 @@ tags:
 
   return (
     <div className="w-full space-y-4">
+      {offline && (
+        <div className="p-2.5 rounded-lg border text-[11px] bg-narrow-muted text-narrow border-narrow-edge">
+          The ATIDEP API is not reachable, so this is a saved snapshot of the coverage. Start it with: python dashboard/app.py
+        </div>
+      )}
       {/* Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 w-full">
         <MetricCard label="Total techniques" value={techniques.length} detail="Across sets 1, 2, and 3" className={loading ? 'animate-pulse' : ''} />
-        <MetricCard label="Strict verified" value={`${passCount} passing`} detail="Zero evasion blindspots" className={loading ? 'animate-pulse' : ''} />
+        <MetricCard label="Strict verified" value={`${passCount} passing`} detail="One configuration passed all repeats" className={loading ? 'animate-pulse' : ''} />
         <MetricCard label="Too narrow" value={narrowCount} detail="Missed hidden variant" className={loading ? 'animate-pulse' : ''} />
-        <MetricCard label="Tactical span" value="14/14" detail="Sysmon Event 1 telemetry" />
+        <MetricCard label="Tactics represented" value={`${new Set(techniques.flatMap(t => t.tactics)).size}/${tacticOrder.length}`} detail="Process creation (Sysmon Event 1)" />
       </div>
 
       {/* Filters */}
@@ -255,10 +258,10 @@ tags:
               </div>
             </div>
 
-            {selectedTech.events && Object.keys(selectedTech.events).length > 0 && (
+            {events && Object.keys(events).length > 0 && (
               <div className="space-y-1.5 text-xs font-mono">
                 <div className="text-[11px] text-fg-muted font-sans">Ground truth test events</div>
-                {Object.entries(selectedTech.events).slice(0, 1).map(([setNum, ev]) => (
+                {Object.entries(events).slice(0, 1).map(([setNum, ev]) => (
                   <div key={setNum} className="space-y-1">
                     <div className="p-2 rounded-md bg-panel-inset border border-edge">
                       <div className="text-[10px] text-fg-muted font-sans mb-0.5">Shown attack</div>
@@ -281,30 +284,32 @@ tags:
               <div className="flex items-center justify-between text-xs">
                 <div className="flex items-center gap-1.5 text-fg-secondary">
                   <Terminal className="w-3.5 h-3.5 text-brand" />
-                  <span className="font-medium">Sigma rule preview</span>
+                  <span className="font-medium">Saved Sigma rule</span>
                 </div>
-                <button onClick={() => handleCopyRule(getRulePreview(selectedTech))}
-                  className="text-[10px] text-fg-muted hover:text-fg flex items-center gap-1 cursor-pointer">
+                <button onClick={() => handleCopyRule(ruleText)} disabled={!ruleText}
+                  className="text-[10px] text-fg-muted hover:text-fg flex items-center gap-1 cursor-pointer disabled:opacity-50">
                   {copiedRule ? <Check className="w-3 h-3 text-pass" /> : <Copy className="w-3 h-3" />}
                   <span>{copiedRule ? 'Copied' : 'Copy'}</span>
                 </button>
               </div>
+              <div className="text-[10px] text-fg-muted">{ruleLabel}</div>
               <pre className="bg-code-bg p-3 rounded-lg text-code-fg text-[11px] font-mono overflow-x-auto select-all leading-relaxed min-h-[260px] border border-code-edge">
-                {getRulePreview(selectedTech)}
+                {ruleText}
               </pre>
             </div>
           </div>
 
           <div className="pt-2.5 border-t border-subtle flex items-center gap-2">
             <button
+              disabled={!ruleText}
               onClick={() => {
                 if (onTestInGate) {
-                  onTestInGate({ techniqueId: selectedTech.id, set: selectedTech.sets[0] || 1, ruleYaml: getRulePreview(selectedTech) });
+                  onTestInGate({ techniqueId: selectedTech.id, set: bestRule?.set || selectedTech.sets[0] || 1, ruleYaml: ruleText });
                 } else {
                   onNavigateTab('gate');
                 }
               }}
-              className="flex-1 py-2 rounded-lg bg-brand hover:bg-brand-hover text-brand-fg text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-all duration-150">
+              className="flex-1 py-2 rounded-lg bg-brand hover:bg-brand-hover disabled:opacity-60 text-brand-fg text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-all duration-150">
               <Play className="w-3.5 h-3.5" />
               <span>Test in Gate</span>
             </button>

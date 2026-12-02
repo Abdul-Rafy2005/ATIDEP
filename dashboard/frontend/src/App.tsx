@@ -19,7 +19,7 @@ function App() {
   const [activeTab, setActiveTab] = useState<string>(getTabFromHash);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedRunFolder, setSelectedRunFolder] = useState<string | null>(null);
-  const [gateInitialData, setGateInitialData] = useState<{ techniqueId: string; set: number; ruleYaml: string } | null>(null);
+  const [gateInitialData, setGateInitialData] = useState<{ techniqueId: string; set: number | string; ruleYaml: string } | null>(null);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     try { return (localStorage.getItem('atidep-theme') as 'dark' | 'light') || 'dark'; }
     catch { return 'dark'; }
@@ -28,7 +28,7 @@ function App() {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     document.documentElement.classList.toggle('dark', theme === 'dark');
-    try { localStorage.setItem('atidep-theme', theme); } catch {}
+    try { localStorage.setItem('atidep-theme', theme); } catch { /* storage blocked: theme still applies for this visit */ }
   }, [theme]);
 
   useEffect(() => {

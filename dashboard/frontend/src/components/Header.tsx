@@ -15,6 +15,7 @@ export const Header = ({ searchQuery, setSearchQuery, activeTab, theme, onToggle
     runs: 'Evaluation Runs',
     gate: 'Gate Validator',
     pipeline: 'Pipeline Studio',
+    priority: 'Priority Backlog',
   };
 
   return (
@@ -41,10 +42,9 @@ export const Header = ({ searchQuery, setSearchQuery, activeTab, theme, onToggle
         >
           {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
         </button>
-        <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-panel-inset border border-edge text-fg-secondary text-[11px]">
-          <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full rounded-full bg-pass opacity-75 animate-ping"></span><span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-pass"></span></span>
-          <span>Ollama</span>
-          <span className="font-medium text-fg font-mono text-[10px]">14b</span>
+        <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-panel-inset border border-edge text-fg-secondary text-[11px]" title="Frozen configuration from FROZEN.md. The Pipeline view shows whether the model was actually used.">
+          <span>Local LLM</span>
+          <span className="font-medium text-fg font-mono text-[10px]">qwen2.5-coder:14b</span>
         </div>
       </div>
     </header>

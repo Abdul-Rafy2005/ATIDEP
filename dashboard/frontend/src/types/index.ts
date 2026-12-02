@@ -14,6 +14,17 @@ export interface TacticCoverage {
   coverage_pct: number;
 }
 
+export interface BestRule {
+  source: 'model' | 'sigmahq_reference';
+  rule_text: string;
+  verdict: string;
+  model: string;
+  prompt: string;
+  set: number;
+  run_folder: string;
+  repeat: number;
+}
+
 export interface TechniqueItem {
   id: string;
   title: string;
@@ -21,7 +32,9 @@ export interface TechniqueItem {
   sets: number[];
   best_verdict: string;
   ref_status?: string;
-  events?: Record<string, { shown?: string; variant?: string; benign?: string }>;
+  partial_pass?: boolean;
+  events?: Record<string, { shown?: string; variant?: string; benign?: string; shown_image?: string }>;
+  best_rule?: BestRule | null;
 }
 
 export interface RunItem {
@@ -50,13 +63,16 @@ export interface RunItem {
   }>;
 }
 
+/** verdict is one of PASS, TOO_NARROW, NOISY, MISSED_SHOWN, SYNTAX_ERROR, or ERROR / NOT_RUN in the UI. */
 export interface GateTestResult {
-  verdict: 'PASS' | 'TOO_NARROW' | 'NOISY' | 'MISSED_SHOWN' | 'SYNTAX_ERROR';
+  verdict: string;
   reason?: string;
+  error?: string | null;
   syntax_ok: boolean;
   fires_shown: boolean;
   fires_variant: boolean;
   fires_benign: boolean;
+  events?: { shown: string; variant: string; benign: string; shown_image: string };
 }
 
 export interface IocHash {
@@ -72,6 +88,9 @@ export interface IocResult {
 }
 
 export interface PipelineExecutionResult {
+  status?: 'ok' | 'no_technique';
+  rule_source?: 'llm' | 'sigmahq_reference' | 'none';
+  set?: number | null;
   technique_id: string;
   technique_name: string;
   process_image: string;

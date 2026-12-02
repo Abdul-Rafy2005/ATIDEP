@@ -203,12 +203,13 @@ def evaluate_gate(rule_text, tech_id, extracted_cmd, tech_info):
     hit_variant = rule_matches(rule_text, variant_event)
     hit_benign = rule_matches(rule_text, benign_event)
 
+    # Same order as the gate's verdicts: MISSED_SHOWN, NOISY, TOO_NARROW.
     if not hit_extracted:
         return "FAIL", "Missed extracted command line", sql
-    if not hit_variant:
-        return "FAIL", "Too narrow: caught extracted line but missed hidden variant", sql
     if hit_benign:
         return "FAIL", "Noisy: fired on harmless benign line", sql
+    if not hit_variant:
+        return "FAIL", "Too narrow: caught extracted line but missed hidden variant", sql
 
     return "PASS", "Caught extracted attack and hidden variant, quiet on benign line", sql
 

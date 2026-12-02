@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import type { OverviewMetrics, RunItem } from '../types';
 import { fallbackOverview, fallbackRuns } from '../data/fallback';
 import { MetricCard } from '../components/ui/metric-card';
-import { getRoleBadgeStyle } from '../components/ui/verdict-badge';
+import { getRoleBadgeStyle } from '../components/ui/verdict-style';
 
 interface OverviewViewProps {
   onNavigateTab: (tab: string) => void;
@@ -13,28 +13,19 @@ interface RadarTacticData {
   id: string;
   name: string;
   coverage: number;
-  adversary: number;
   coveredCount: number;
   totalCount: number;
   techniques: string;
 }
 
-const radarTactics: RadarTacticData[] = [
-  { id: 'TA0043', name: 'Reconnaissance', coverage: 50, adversary: 75, coveredCount: 1, totalCount: 2, techniques: 'T1595, T1592' },
-  { id: 'TA0042', name: 'Resource Development', coverage: 50, adversary: 90, coveredCount: 1, totalCount: 2, techniques: 'T1583, T1584' },
-  { id: 'TA0001', name: 'Initial Access', coverage: 75, adversary: 75, coveredCount: 2, totalCount: 2, techniques: 'T1566, T1190' },
-  { id: 'TA0002', name: 'Execution', coverage: 87.5, adversary: 90, coveredCount: 7, totalCount: 8, techniques: 'T1059.001, T1047, T1053.002, T1202' },
-  { id: 'TA0003', name: 'Persistence', coverage: 66.7, adversary: 15, coveredCount: 8, totalCount: 12, techniques: 'T1547.001, T1053.005, T1136' },
-  { id: 'TA0004', name: 'Privilege Escalation', coverage: 80, adversary: 20, coveredCount: 4, totalCount: 5, techniques: 'T1548, T1134, T1068' },
-  { id: 'TA0005', name: 'Defense Evasion', coverage: 80, adversary: 95, coveredCount: 12, totalCount: 15, techniques: 'T1564.004, T1112, T1218, T1127' },
-  { id: 'TA0006', name: 'Credential Access', coverage: 75, adversary: 90, coveredCount: 3, totalCount: 4, techniques: 'T1003.001, T1003.002, T1110' },
-  { id: 'TA0007', name: 'Discovery', coverage: 100, adversary: 85, coveredCount: 6, totalCount: 6, techniques: 'T1615, T1082, T1049, T1016' },
-  { id: 'TA0008', name: 'Lateral Movement', coverage: 66.7, adversary: 80, coveredCount: 2, totalCount: 3, techniques: 'T1021.002, T1021.006' },
-  { id: 'TA0009', name: 'Collection', coverage: 50, adversary: 10, coveredCount: 1, totalCount: 2, techniques: 'T1113, T1123' },
-  { id: 'TA0011', name: 'Command & Control', coverage: 75, adversary: 85, coveredCount: 3, totalCount: 4, techniques: 'T1071, T1090, T1572' },
-  { id: 'TA0010', name: 'Exfiltration', coverage: 100, adversary: 15, coveredCount: 1, totalCount: 1, techniques: 'T1041' },
-  { id: 'TA0040', name: 'Impact', coverage: 66.7, adversary: 20, coveredCount: 2, totalCount: 3, techniques: 'T1529, T1485, T1490' },
-];
+interface TacticApiRow {
+  tactic_id: string;
+  tactic_name: string;
+  total: number;
+  covered: number;
+  coverage_pct: number;
+  techniques?: string[];
+}
 
 const shortTacticName: Record<string, string> = {
   'TA0043': 'Recon',
@@ -57,17 +48,34 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
   const [metrics, setMetrics] = useState<OverviewMetrics>(fallbackOverview);
   const [runs, setRuns] = useState<RunItem[]>(fallbackRuns);
   const [loading, setLoading] = useState(true);
-  const [selectedTactic, setSelectedTactic] = useState<RadarTacticData>(radarTactics[3]);
+  const [offline, setOffline] = useState(false);
+  const [radarTactics, setRadarTactics] = useState<RadarTacticData[]>([]);
+  const [selectedTacticId, setSelectedTacticId] = useState<string>('');
 
   useEffect(() => {
     Promise.all([
       fetch('/api/overview').then(res => res.ok ? res.json() : null).catch(() => null),
       fetch('/api/runs').then(res => res.ok ? res.json() : null).catch(() => null),
-    ]).then(([overviewData, runsData]) => {
+      fetch('/api/tactics').then(res => res.ok ? res.json() : null).catch(() => null),
+    ]).then(([overviewData, runsData, tacticData]) => {
       if (overviewData) setMetrics(overviewData);
+      else setOffline(true);
       if (runsData?.length) setRuns(runsData);
+      if (Array.isArray(tacticData)) {
+        setRadarTactics((tacticData as TacticApiRow[]).map(t => ({
+          id: t.tactic_id,
+          name: t.tactic_name,
+          coverage: t.coverage_pct,
+          coveredCount: t.covered,
+          totalCount: t.total,
+          techniques: (t.techniques || []).join(', '),
+        })));
+      }
     }).finally(() => setLoading(false));
   }, []);
+
+  const selectedTactic = radarTactics.find(t => t.id === selectedTacticId) || radarTactics[0];
+  const peaks = [...radarTactics].sort((a, b) => b.coverage - a.coverage).slice(0, 2);
 
   const cx = 200;
   const cy = 200;
@@ -91,10 +99,6 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
     .map((t, i) => { const { x, y } = getCoordinates(t.coverage, i); return `${x},${y}`; })
     .join(' ');
 
-  const adversaryPoints = radarTactics
-    .map((t, i) => { const { x, y } = getCoordinates(t.adversary, i); return `${x},${y}`; })
-    .join(' ');
-
   return (
     <div className="w-full space-y-4">
       {/* Project header */}
@@ -105,9 +109,12 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
             Automated Threat-Informed Detection Engineering
           </h1>
           <p className="text-xs text-fg-secondary mt-1.5 leading-relaxed max-w-xl">
-            Local LLM Sigma rule generation with multi-point synthetic log validation.
-            44 techniques across 14 MITRE ATT&CK tactics, evaluated offline on Ollama.
+            Local LLM Sigma rule generation with multi-point synthetic log validation.{' '}
+            {metrics.total_techniques} process creation techniques{radarTactics.length ? ` across ${radarTactics.length} MITRE ATT&CK tactics` : ''}, evaluated locally on Ollama.
           </p>
+          {offline && (
+            <p className="text-[11px] text-warn mt-1.5">The ATIDEP API is not reachable, so these numbers are a saved snapshot. Start it with: python dashboard/app.py</p>
+          )}
           <div className="flex gap-2.5 mt-4">
             <button onClick={() => onNavigateTab('pipeline')}
               className="px-4 py-2 rounded-lg bg-brand hover:bg-brand-hover text-brand-fg text-xs font-semibold transition-all duration-150 cursor-pointer shadow-sm hover:shadow-md">
@@ -124,7 +131,7 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
       {/* KPI metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 w-full">
         <MetricCard label="Techniques tracked" value={metrics.total_techniques} detail="Across sets 1, 2, and 3" className={loading ? 'animate-pulse' : ''} />
-        <MetricCard label="Strict verified" value={metrics.covered} detail="Passed shown + variant" className={loading ? 'animate-pulse' : ''} />
+        <MetricCard label="Strict verified" value={metrics.covered} detail="One configuration passed all repeats" className={loading ? 'animate-pulse' : ''} />
         <MetricCard label="Coverage rate" value={`${metrics.coverage_pct}%`} detail="Of tracked techniques" className={loading ? 'animate-pulse' : ''} />
         <MetricCard label="Rules evaluated" value={metrics.total_rules_tested} detail="Local Ollama inference" className={loading ? 'animate-pulse' : ''} />
       </div>
@@ -135,21 +142,15 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
           <div className="flex items-center justify-between pb-2.5 border-b border-subtle">
             <div>
               <h2 className="text-sm font-semibold text-fg">MITRE ATT&CK Tactic Coverage</h2>
-              <p className="text-[11px] text-fg-muted">Rule coverage vs. observed adversary activity</p>
+              <p className="text-[11px] text-fg-muted">Share of each tactic's tracked techniques that are covered (coverage template definition)</p>
             </div>
           </div>
 
-          <div className="flex items-center justify-center gap-5 pt-2.5 pb-1 text-[11px] text-fg-secondary">
-            <div className="flex items-center gap-1.5">
-              <span className="w-3 h-1.5 rounded-sm bg-brand"></span>
-              <span>Coverage</span>
+          {radarTactics.length < 3 || !selectedTactic ? (
+            <div className="py-10 text-center text-xs text-fg-muted">
+              {loading ? 'Loading tactic coverage...' : 'Tactic coverage is not available (API not reachable).'}
             </div>
-            <div className="flex items-center gap-1.5">
-              <span className="w-3 h-1.5 rounded-sm bg-critical"></span>
-              <span>Adversary activity</span>
-            </div>
-          </div>
-
+          ) : (
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
             <div className="md:col-span-7 flex justify-center py-2">
               <svg viewBox="0 0 400 400" className="w-full max-w-[340px] select-none">
@@ -174,14 +175,13 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
                 <text x={cx + 3} y={cy - maxR * 0.75 - 2} fontSize="9" fill="var(--fg-muted)" fontFamily="monospace" textAnchor="start">75%</text>
                 <text x={cx + 3} y={cy - 3} fontSize="9" fill="var(--fg-muted)" fontFamily="monospace" textAnchor="start">0%</text>
 
-                <polygon points={adversaryPoints} fill="var(--critical)" fillOpacity="0.15" stroke="var(--critical)" strokeWidth="1.5" />
                 <polygon points={coveragePoints} fill="var(--brand)" fillOpacity="0.18" stroke="var(--brand)" strokeWidth="1.5" />
 
                 {radarTactics.map((t, i) => {
                   const { x, y } = getCoordinates(t.coverage, i);
                   const isSelected = selectedTactic.id === t.id;
                   return (
-                    <g key={i} onClick={() => setSelectedTactic(t)} className="cursor-pointer">
+                    <g key={i} onClick={() => setSelectedTacticId(t.id)} className="cursor-pointer">
                       <circle cx={x} cy={y}
                         r={isSelected ? 5 : 3.5}
                         fill="var(--brand)"
@@ -199,7 +199,7 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
                       fontFamily="var(--font-sans)"
                       fill={isSelected ? 'var(--brand)' : 'var(--fg-muted)'}
                       textAnchor="middle" dominantBaseline="middle"
-                      onClick={() => setSelectedTactic(t)}
+                      onClick={() => setSelectedTacticId(t.id)}
                       className="cursor-pointer"
                       style={{ transition: 'fill 150ms' }}>
                       {shortTacticName[t.id] || t.id}
@@ -226,26 +226,23 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
                   <span className="text-fg-muted">Techniques</span>
                   <span className="font-mono font-semibold text-fg">{selectedTactic.coveredCount}/{selectedTactic.totalCount}</span>
                 </div>
-                <div className="flex justify-between items-center py-0.5">
-                  <span className="text-fg-muted">Adversary index</span>
-                  <span className="font-mono font-semibold text-critical">{selectedTactic.adversary}%</span>
-                </div>
                 <div className="pt-1">
                   <div className="text-[10px] text-fg-muted mb-1">Techniques</div>
-                  <div className="font-mono text-[11px] text-fg-secondary bg-panel p-2 rounded border border-edge truncate">
+                  <div className="font-mono text-[11px] text-fg-secondary bg-panel p-2 rounded border border-edge break-words">
                     {selectedTactic.techniques}
                   </div>
                 </div>
               </div>
 
               <div className="text-[10px] text-fg-muted">
-                Click any tactic on the radar to inspect.
+                Click any tactic on the radar to inspect. A technique can belong to more than one tactic.
               </div>
             </div>
           </div>
+          )}
 
           <div className="pt-2.5 border-t border-subtle flex items-center justify-between text-[11px] text-fg-muted">
-            <span>Peak: Discovery (100%), Execution (87.5%)</span>
+            <span>{peaks.length ? `Highest: ${peaks.map(p => `${p.name} (${p.coverage}%)`).join(', ')}` : ''}</span>
             <button onClick={() => onNavigateTab('coverage')}
               className="text-brand hover:text-brand-hover font-medium cursor-pointer">
               Open ATT&CK Matrix
@@ -266,7 +263,8 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
                 { label: '14b (v3b)', tag: 'Primary', score: '57/60 (95.0%)', pct: 95, barClass: 'bg-brand' },
                 { label: '7b (v3a)', tag: 'Comparison', score: '58/60 (96.7%)', pct: 96.7, barClass: 'bg-bar-secondary' },
                 { label: '14b (v3a)', tag: 'Exploratory', score: '55/60 (91.7%)', pct: 91.7, barClass: 'bg-bar-tertiary' },
-                { label: '14b (v1)', tag: 'Baseline', score: '82/120 (68.3%)', pct: 68.3, barClass: 'bg-edge-hover' },
+                { label: '14b (v1)', tag: 'Baseline', score: '47/60 (78.3%)', pct: 78.3, barClass: 'bg-edge-hover' },
+                { label: '7b (v1)', tag: 'Baseline', score: '35/60 (58.3%)', pct: 58.3, barClass: 'bg-edge-hover' },
               ].map((m) => (
                 <div key={m.label}>
                   <div className="flex justify-between text-xs mb-1">
@@ -317,14 +315,14 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
                 </tr>
               </thead>
               <tbody className="divide-y divide-subtle">
-                {runs.slice(0, 5).map((r, i) => (
+                {[...runs].sort((a, b) => b.folder.localeCompare(a.folder)).slice(0, 5).map((r, i) => (
                   <tr key={i}
                     onClick={() => { if (onSelectRun) onSelectRun(r.folder); onNavigateTab('runs'); }}
                     className="hover:bg-panel-hover cursor-pointer transition-colors">
                     <td className="py-2 px-3 font-mono font-medium text-fg text-[11px]">{r.folder}</td>
                     <td className="py-2 px-3 text-fg-secondary">Set {r.set}</td>
                     <td className="py-2 px-3 text-brand font-medium">{r.prompt}</td>
-                    <td className="py-2 px-3 text-fg-secondary truncate max-w-[120px]">{r.models[0].replace('qwen2.5-coder:', '')}</td>
+                    <td className="py-2 px-3 text-fg-secondary truncate max-w-[120px]">{r.models.map(m => m.replace('qwen2.5-coder:', '')).join(', ')}</td>
                     <td className="py-2 px-3 font-mono font-medium text-fg">{r.strict_pass}/{r.total}</td>
                     <td className={`py-2 px-3 font-mono ${r.syntax_errors > 0 ? 'text-critical font-semibold' : 'text-fg-muted'}`}>{r.syntax_errors}</td>
                     <td className="py-2 px-3">
@@ -342,23 +340,18 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
         <div className="lg:col-span-4 bg-panel p-4 rounded-lg border border-edge">
           <div className="mb-2.5 pb-2 border-b border-subtle">
             <h2 className="text-sm font-semibold text-fg">Tactic Coverage</h2>
-            <p className="text-[11px] text-fg-muted">Top 5 tactical categories</p>
+            <p className="text-[11px] text-fg-muted">Top 5 tactics by coverage</p>
           </div>
           <div className="space-y-3 text-xs">
-            {[
-              { name: 'Execution', covered: 7, total: 8, pct: 87.5 },
-              { name: 'Defense Evasion', covered: 12, total: 15, pct: 80.0 },
-              { name: 'Discovery', covered: 6, total: 6, pct: 100.0 },
-              { name: 'Persistence', covered: 8, total: 12, pct: 66.7 },
-              { name: 'Privilege Escalation', covered: 4, total: 5, pct: 80.0 },
-            ].map((t) => (
-              <div key={t.name}>
+            {radarTactics.length === 0 && <div className="text-fg-muted">Not available (API not reachable).</div>}
+            {[...radarTactics].sort((a, b) => b.coverage - a.coverage || b.totalCount - a.totalCount).slice(0, 5).map((t) => (
+              <div key={t.id}>
                 <div className="flex justify-between text-fg-secondary mb-1">
                   <span>{t.name}</span>
-                  <span className="font-mono font-medium text-fg">{t.covered}/{t.total} ({t.pct}%)</span>
+                  <span className="font-mono font-medium text-fg">{t.coveredCount}/{t.totalCount} ({t.coverage}%)</span>
                 </div>
                 <div className="w-full bg-panel-inset rounded-full h-1.5 overflow-hidden">
-                  <div className="bg-brand h-1.5 rounded-full" style={{ width: `${t.pct}%` }}></div>
+                  <div className="bg-brand h-1.5 rounded-full" style={{ width: `${t.coverage}%` }}></div>
                 </div>
               </div>
             ))}

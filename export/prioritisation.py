@@ -49,33 +49,30 @@ def _which_set(tid):
     return 3
 
 
-def _covered_techniques():
-    """Return set of technique IDs that have at least one strict-pass rule.
+def _covered_techniques(coverage_csv=None):
+    """Return the technique IDs the ATT&CK coverage template marks as covered.
 
-    Uses the run CSV verdicts directly (fast) instead of re-scoring every
-    rule from disk.
+    Covered has the same meaning as in coverage/COVERAGE.md: at least one
+    configuration passed the strict gate in every repeat ("3/3", or "PASS" for
+    the single-repeat Set 2 baseline). The template re-scores saved rules, so
+    it is used instead of the strict_pass flags stored in old run CSVs.
     """
     import csv
-    runs_dir = os.path.join(ROOT, "results", "runs")
-    if not os.path.isdir(runs_dir):
+    path = coverage_csv or os.path.join(ROOT, "coverage", "coverage.csv")
+    if not os.path.isfile(path):
         return set()
-
     covered = set()
-    for folder in os.listdir(runs_dir):
-        folder_path = os.path.join(runs_dir, folder)
-        if not os.path.isdir(folder_path):
-            continue
-        if os.path.exists(os.path.join(folder_path, "INVALID_PARTIAL.txt")):
-            continue
-        results_path = os.path.join(folder_path, "results.csv")
-        if not os.path.isfile(results_path):
-            continue
-        with open(results_path, encoding="utf-8", newline="") as f:
-            for row in csv.DictReader(f):
-                if row.get("strict_pass") == "True":
-                    tid = row.get("technique", "")
-                    if tid:
-                        covered.add(tid)
+    with open(path, encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            for key, value in row.items():
+                if "|" not in (key or ""):
+                    continue
+                value = (value or "").strip()
+                parts = value.split("/")
+                full = len(parts) == 2 and parts[0].isdigit() and parts[0] == parts[1] and parts[0] != "0"
+                if value == "PASS" or full:
+                    covered.add(row["technique_id"])
+                    break
     return covered
 
 
