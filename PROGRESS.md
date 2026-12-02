@@ -690,3 +690,10 @@ Antigravity started on 2026-11-06
 - Why: the old SDS traced to SRS 1.0 and the pre-26-November code (old IDs and use cases, 5 views, 110 tests, 36 rules, three-tier extraction, invented T1615 example and run folder, wrong coverage.csv and set3_use_log columns, 13 endpoints, TBD versions).
 - Built by script (python-docx). 24 diagrams are drawn from text (Mermaid) and 6 are screenshots of the six dashboard views. Checks: XML valid, no em dashes, 41 FR and 25 NFR in the traceability table, no stale terms, diagrams checked for syntax errors and clipping.
 - WARN lines: [TO FILL] Project Code and the FAST logo remain. Authors and dates (05 December 2026) are carried over from the previous SDS; confirm with the supervisor. Wireframes were replaced by screenshots. Not committed.
+
+### 2026-12-02: Task 33 - Fill the final report template (docs/ATIDEP_FYP-I_Final_Report.docx)
+- Status: DONE
+- Method: the template docs/Final_Report_Template.docx was filled in place (cover, approval, declaration, acknowledgements, abstract, abbreviations, Chapters 1 to 8, references, appendices A to I). Text comes from docs/FYP_REPORT_README.md with writer notes removed; tables and figures are renumbered by order of appearance with SEQ fields so Word can build the lists of figures and tables; appendices are generated from the repository files (Set 3 techniques, FROZEN.md hashes, endpoints, test catalogue, set3_use_log.csv, open issues).
+- Figures: 13 (8 diagrams drawn from text, 3 dashboard screenshots, 2 bar charts) plus 3 appendix screenshots.
+- Checks: XML valid, no leftover template or writer text, no em dashes, abstract 247 words.
+- WARN lines: 13 highlighted [TO FILL] spots remain (literature search method and paper count, supervisor meetings, contributions of two members, AI-assistance statement, FYP-II dates, a few claims to verify). Page layout was not viewed (no Word here). Co-supervisor is N/A, cover month December 2026 and submission date 05 December 2026 are assumptions. Not committed.
