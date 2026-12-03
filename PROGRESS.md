@@ -711,3 +711,10 @@ Antigravity started on 2026-11-06
 - Click-through (real browser, scripts kept outside the repo): 59 checks, 58 pass. The one open check is the Priority group-count button, which shows nothing when MITRE is unreachable (no group data). All three pipeline samples ran and gave a verdict (NOISY, TOO_NARROW, TOO_NARROW, drafted by the local model). Two first-run failures were script mistakes (stale result read), not app bugs. The only console errors were the expected 503s from the TAXII buttons.
 - Tests: 255 passed (pytest). check_frozen: all 12 hashes match.
 - WARN: Priority Backlog does not meet 3 s on a cold cache (needs MITRE, about 3 minutes, then cached one hour). Docs say so. ATIDEP_SRS.docx, ATIDEP_SDS.docx and the report .docx still show 252 tests and "not measured" for NFR-003; edit them by hand or ask for a rebuild.
+
+### 2026-12-03: Task 36 - Saved MITRE group data for the Priority Backlog
+- Status: DONE
+- Files: export/prioritisation.py (saves group data to data/groups_cache.json after each good TAXII fetch; uses it when TAXII fails; new source "saved" and saved_date), dashboard/frontend/src/views/PriorityBacklogView.tsx ("Saved Copy" badge and note; frontend rebuilt), data/groups_cache.json (174 groups, real MITRE data from a live fetch on 3 Dec 2026), tests/test_group_cache.py (3 tests), tests/conftest.py (tests use their own cache path), tests/test_prioritisation.py (fallback test points at a missing cache file), README and docs markdown (258 tests in 26 files, TC-26).
+- Measured in headless Edge with MITRE blocked: Priority Backlog loaded in 2.3 s, "Saved Copy" badge shown, group-count button opens "Groups using ..." details. With live MITRE the first load took 311 s.
+- Tests: 258 passed.
+- WARN: a test first overwrote the saved file with fake data; fixed with ATIDEP_GROUP_CACHE in conftest and the file was refreshed from live MITRE. The .docx files still need the 258 count and TC-26 by hand.

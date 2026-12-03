@@ -15,6 +15,7 @@ interface BacklogEntry {
 
 interface BacklogData {
   source: string;
+  saved_date?: string | null;
   total_attack_techniques: number;
   total_groups: number;
   our_techniques: number;
@@ -131,7 +132,12 @@ export const PriorityBacklogView = () => {
           <p className="text-[11px] text-fg-muted mt-0.5">
             Uncovered pipeline techniques first, then by how many threat groups use them (MITRE ATT&CK via TAXII 2.1)
           </p>
-          {data.source !== 'taxii' && (
+          {data.source === 'saved' && (
+            <p className="text-[11px] text-warn mt-1">
+              The MITRE TAXII server could not be reached. Group counts come from the copy saved on {data.saved_date}.
+            </p>
+          )}
+          {data.source === 'local_only' && (
             <p className="text-[11px] text-warn mt-1">
               The MITRE TAXII server could not be reached, so group counts are 0. Pipeline and coverage status are still correct.
             </p>
@@ -143,7 +149,7 @@ export const PriorityBacklogView = () => {
               ? 'text-pass bg-pass-muted border-pass-edge'
               : 'text-warn bg-warn-muted border-warn-edge'
           }`}>
-            {data.source === 'taxii' ? 'TAXII Live' : 'Local Only'}
+            {data.source === 'taxii' ? 'TAXII Live' : data.source === 'saved' ? 'Saved Copy' : 'Local Only'}
           </span>
         </div>
       </div>

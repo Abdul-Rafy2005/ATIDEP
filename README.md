@@ -145,7 +145,7 @@ python dashboard/app.py
 All tests run locally without requiring live GPU inference.
 
 ```powershell
-# Run the full pytest suite (255 tests)
+# Run the full pytest suite (258 tests)
 python -m pytest tests/ -v
 
 # Run the validator scripts (SigmaHQ reference rules against synthetic logs)
@@ -261,7 +261,7 @@ C:\ATIDEP/
 │   ├── set1_prompt_round3.md # Round 3 prompt comparison on Set 1
 │   ├── set1_failure_modes.md # Set 1 failure mode breakdown
 │   └── set3_use_log.csv      # Audit log of Set 3 executions
-├── tests/                    # Automated regression test suite (255 tests)
+├── tests/                    # Automated regression test suite (258 tests)
 │   ├── conftest.py           # Turns off model calls in the dashboard pipeline during tests
 │   ├── test_gap_fixes.py     # Dashboard pipeline, API input checks, coverage consistency (26 tests)
 │   ├── test_attack_lookup.py # ATT&CK STIX lookup module tests (12 tests)

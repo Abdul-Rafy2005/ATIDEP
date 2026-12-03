@@ -4,7 +4,7 @@ This file is the single source of project facts for the FYP-I Final Report. Its 
 
 Values marked **[TO FILL]** are not known from the repository and must come from the team or the supervisor. Items marked **[TO VERIFY]** are claims taken from the proposal that were not re-checked against the original source.
 
-Facts in this file were checked against the code, the results files and the tests on 2 December 2026 (255 tests passing, all 12 frozen file hashes matching). Where an older document in the repo disagrees, this file is right and the older document is listed in Section Z.
+Facts in this file were checked against the code, the results files and the tests on 2 December 2026 (258 tests passing, all 12 frozen file hashes matching). Where an older document in the repo disagrees, this file is right and the older document is listed in Section Z.
 
 ---
 
@@ -217,7 +217,7 @@ The proposal also lists RQ3 (behavioural profiling of malware) and RQ4 (threat-i
 - An ATT&CK coverage report for the 44 process creation techniques.
 - Prioritisation by threat group usage, rule export to Splunk SPL, Microsoft Defender KQL and SQLite, and IOC extraction from report text.
 - A web dashboard with six views and a command-line demo.
-- Experiment infrastructure: batch runs, frozen files, a locked final test set, 255 automated tests.
+- Experiment infrastructure: batch runs, frozen files, a locked final test set, 258 automated tests.
 
 **Out of scope in FYP-I, with the reason:**
 
@@ -386,7 +386,7 @@ Caption: "Table 2: Technology stack". Versions are the ones installed on 2 Decem
 | Test engine | SQLite (Python standard library), in memory | No server, deterministic, about 4 ms per rule |
 | Threat data | MITRE ATT&CK STIX 2.1 bundle and TAXII 2.1 server [9]; taxii2-client 2.3.0, stix2 3.0.2 | Official, free source of techniques and threat groups |
 | Data format | PyYAML 6.0.3, CSV, JSON, Markdown | Plain files that can be read, compared and kept in git |
-| Testing | pytest 9.2.0 | 255 tests that run without a GPU or Ollama |
+| Testing | pytest 9.2.0 | 258 tests that run without a GPU or Ollama |
 | Version control | git (27 commits, GitHub repository Abdul-Rafy2005/ATIDEP) | History and recovery |
 | Hardware | Dell Precision 3680: Intel Core i7-14700, 32 GB RAM, NVIDIA RTX 4000 Ada Generation 20 GB VRAM, Windows 11 Pro | The lab workstation. The 14B model (9.0 GB) fits in 20 GB VRAM |
 
@@ -460,12 +460,12 @@ Caption: "Table 9: Non-functional requirements (summary)". Status is from the SR
 | NFR-013 | Same model, prompt, seed and temperature give the same rule. | Reliability | Measured: two runs identical |
 | NFR-014 | If TAXII is unreachable, work continues with local data. | Reliability | Tested |
 | NFR-016 | Every verdict has a text label and a one-line reason. | Usability | Tested (API); view by demo |
-| NFR-020 | Automated tests run without a GPU or Ollama. | Maintainability | 255 tests pass |
+| NFR-020 | Automated tests run without a GPU or Ollama. | Maintainability | 258 tests pass |
 | NFR-022 | Runs on Windows 11, Python 3.13, no cloud, paid API or Docker. | Portability | Checked on lab PC |
 | NFR-023 | Open-source components, zero licence cost. | Cost | Inspection |
 | NFR-024 | A new log type needs only a field schema and a technique file. | Maintainability | Shown by adding registry, file, network |
 
-NFR-003 (dashboard loads within 3 s) was timed on 3 December 2026 in headless Edge. First load after a cold start took 13.4 s for the Overview before a start-up warm-up was added. With the warm-up, five views load in under 0.2 s. The Priority Backlog needs the MITRE server (about 3 minutes for the first download, then cached for one hour), so it does not meet 3 s on a cold cache. Say so.
+NFR-003 (dashboard loads within 3 s) was timed on 3 December 2026 in headless Edge. First load after a cold start took 13.4 s for the Overview before a start-up warm-up was added. With the warm-up, five views load in under 0.2 s. The Priority Backlog needs the MITRE server (about 5 minutes for the first live download in the later run). After that, a saved copy of the group data (data/groups_cache.json) lets it load in about 2 s when MITRE is down. Say so.
 
 ### 4.3 Use Case Diagram
 
@@ -675,7 +675,7 @@ Caption: "Table 13: Work completed in FYP-I". Code size on 2 December 2026: abou
 | STIX/TAXII | Techniques, groups and relationships from the MITRE server, with local fallback | data/taxii_*.py; TC-17, TC-18 |
 | Export, IOC, priority | SPL, KQL, SQLite export; IPv4, domain, URL, hash extraction; threat-group ranking | export/; TC-09, TC-10, TC-19 |
 | Dashboard | Flask API (17 endpoints) and React app with six views | dashboard/; TC-05 |
-| Tests | 255 pytest tests in 25 files, plus 4 validator scripts and the frozen hash check | tests/, tools/check_frozen.py |
+| Tests | 258 pytest tests in 26 files, plus 4 validator scripts and the frozen hash check | tests/, tools/check_frozen.py |
 
 Final checks on 2 December 2026: every frontend call was checked against the API (15 calls, 31 checks, all passed); frontend type-check, lint and build clean; a live run through qwen2.5-coder:14b took about 14 s and gave PASS. A gap-fixing pass that day corrected: a dashboard pipeline that did not call the model, made-up fallback screens, three different coverage counts, and API errors that returned HTML. Buttons were not clicked in a real browser. Say so.
 
@@ -773,7 +773,7 @@ The 15 uncovered techniques: 4 in Set 1 (two need alias knowledge: net1.exe, pro
 
 ### 6.3 Test Plan
 
-**Testing done in FYP-I.** Caption: "Table 22: Automated tests that exist now" (255 tests, no GPU needed). Full list in SRS Appendix A.
+**Testing done in FYP-I.** Caption: "Table 22: Automated tests that exist now" (258 tests, no GPU needed). Full list in SRS Appendix A.
 
 | Area | Tests | What they check |
 |---|---|---|
@@ -787,8 +787,9 @@ The 15 uncovered techniques: 4 in Set 1 (two need alias knowledge: net1.exe, pro
 | Dashboard API | 19 | every endpoint, gate, pipeline, export |
 | Command-line demo | 14 | extraction, refusal of unsupported input, gate demo on four rules |
 | Run folder (FR-039, FR-040) | 3 | each run saved in its own folder with rules, CSV, summary and settings |
+| Saved MITRE group data (3 December) | 3 | saved copy used when MITRE is down |
 | Gap fixes (2 December) | 26 | all 44 attack lines found, no-technique result, model fallback, bad input gets JSON 400 or 422, TAXII cache, one coverage number, demo verdict order |
-| Total | 255 | |
+| Total | 258 | |
 
 **Plan for FYP-II.** Caption: "Table 23: Tests planned for FYP-II" (proposed; supervisor to approve; IDs TC-101 onward avoid clashing with TC-01 to TC-24 in the SRS)
 
@@ -965,7 +966,7 @@ Quick reproduce: `python -m pytest tests/ -q`, `python tools/check_frozen.py`, `
 **Claims to verify against sources:** the 79% and the over-one-week figures and which report gives them; the CardinalOps price claim; model licences (Apache 2.0) and the SigmaHQ licence; DetectionForge, MISP and OpenCTI have no citation in the proposal.
 
 **Conflicts between older documents and this file (this file is right):**
-- docs/FYP1_FINAL_RESULTS.md says 99 tests and a dashboard with 5 views. Now 255 tests and 6 views.
+- docs/FYP1_FINAL_RESULTS.md says 99 tests and a dashboard with 5 views. Now 258 tests and 6 views.
 - AGENTS.md code map lists scripts that were removed on 2 December (download_rules.py, download_rules_set2.py, llm/rescore_saved.py).
 - docs/SRS_README.md said 36 reference rules; the correct number is 44 in use (fixed). data/sigmahq_rules_set3 also holds 2 unused files from replaced techniques (aspnet_compiler, chcp).
 - SDS and SRS say the layout works from phone to wide desktop. This was not checked, so the report must not claim it.

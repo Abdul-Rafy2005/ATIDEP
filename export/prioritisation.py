@@ -13,8 +13,10 @@ Usage:
     for row in backlog["backlog"][:10]:
         print(row["id"], row["name"], row["group_count"], row["covered"])
 """
+import json
 import os
 import sys
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
@@ -85,11 +87,33 @@ def _invert_groups(group_map):
     return tech_groups
 
 
+GROUP_CACHE = os.environ.get("ATIDEP_GROUP_CACHE") or os.path.join(ROOT, "data", "groups_cache.json")
+
+
+def _save_group_cache(group_map):
+    """Keep the last good MITRE group data on disk so the backlog works when MITRE is down."""
+    try:
+        with open(GROUP_CACHE, "w", encoding="utf-8") as f:
+            json.dump({"saved": time.strftime("%Y-%m-%d"), "groups": group_map}, f, indent=1, sort_keys=True)
+    except OSError:
+        pass
+
+
+def _load_group_cache():
+    """Return (group_map, date saved) from the saved copy, or (None, None)."""
+    try:
+        with open(GROUP_CACHE, encoding="utf-8") as f:
+            d = json.load(f)
+        return d["groups"], d.get("saved")
+    except (OSError, ValueError, KeyError):
+        return None, None
+
+
 def build_priority_backlog(timeout=30):
     """Build a prioritised backlog of ATT&CK techniques.
 
     Returns a dict with:
-        source: "taxii" or "local_only"
+        source: "taxii", "saved" (last good MITRE data from disk) or "local_only"
         total_attack_techniques: number of techniques in the full ATT&CK catalog
         total_groups: number of threat groups found (0 if local_only)
         our_techniques: 44 (how many we have synthetic logs for)
@@ -118,7 +142,13 @@ def build_priority_backlog(timeout=30):
     except Exception:
         pass
 
-    source = "taxii" if group_map is not None else "local_only"
+    saved_date = None
+    if group_map is not None:
+        _save_group_cache(group_map)
+        source = "taxii"
+    else:
+        group_map, saved_date = _load_group_cache()
+        source = "saved" if group_map is not None else "local_only"
     tech_groups = _invert_groups(group_map) if group_map else {}
     total_groups = len(group_map) if group_map else 0
 
@@ -173,6 +203,7 @@ def build_priority_backlog(timeout=30):
 
     return {
         "source": source,
+        "saved_date": saved_date,
         "total_attack_techniques": len(all_techs),
         "total_groups": total_groups,
         "our_techniques": len(supported),

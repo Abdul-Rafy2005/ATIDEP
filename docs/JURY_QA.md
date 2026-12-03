@@ -50,4 +50,4 @@ Be honest and brief: AI coding assistants were used during development; the team
 **16. What is left for FYP-II?**
 NLP extraction from real reports, more benign events and evasion variants, tuned prompts for registry, file and network events, YARA and Elastic EQL, malware sandbox and LSTM, replay on real attack logs, a user trial, and a new locked final test.
 
-**Numbers to remember:** 44 techniques (12 + 12 + 20), 68 definitions with 4 log types, 60 rules per configuration, 57/60 and 58/60, 47/60 and 35/60, 37.5%, 29/44 covered, 255 tests, 6 views, 17 endpoints.
+**Numbers to remember:** 44 techniques (12 + 12 + 20), 68 definitions with 4 log types, 60 rules per configuration, 57/60 and 58/60, 47/60 and 35/60, 37.5%, 29/44 covered, 258 tests, 6 views, 17 endpoints.

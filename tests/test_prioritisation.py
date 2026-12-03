@@ -55,7 +55,8 @@ class TestBuildPriorityBacklog(unittest.TestCase):
     """All tests patch list_groups to avoid TAXII network calls."""
 
     def _backlog_no_taxii(self):
-        with patch("data.taxii_ingest.list_groups", return_value=None):
+        # also point the saved-group file at a missing path so the real saved copy is not used
+        with patch("data.taxii_ingest.list_groups", return_value=None),              patch("export.prioritisation.GROUP_CACHE", os.path.join(os.path.dirname(__file__), "no_such_groups.json")):
             return build_priority_backlog(timeout=1)
 
     def test_local_fallback(self):
