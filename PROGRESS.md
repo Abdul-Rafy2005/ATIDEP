@@ -703,3 +703,11 @@ Antigravity started on 2026-11-06
 - 13 slides (11 main for about 10 minutes plus 2 backup: architecture, coverage), 16:9, speaker notes with timings on every slide, diagrams and screenshots from the repo, bar charts drawn from the Set 3 numbers. Built with python-pptx (installed with the user's permission).
 - JURY_QA.md: 16 likely questions with short answers, taken from measured facts.
 - WARN lines: slide layout was not viewed in PowerPoint (not available here); check text fit and the pictures. Two claims depend on the team: the roles wording (Q14) and the AI-assistance wording (Q15). The 13% broken-rule figure on slide 2 comes from the proposal's CardinalOps citation and is still to be verified. Not committed.
+
+### 2026-12-03: Task 35 - NFR-003 timing, real-browser click-through, FR-039 test
+- Status: DONE (one limit, see WARN)
+- Files created: tests/test_run_folder.py (3 tests, FR-039 and FR-040). Changed: dashboard/app.py (background warm-up thread at start-up), README.md, docs/SRS_README.md, docs/SDS_README.md, docs/FYP_REPORT_README.md, docs/JURY_QA.md (test count 252 to 255, 24 to 25 files, NFR-003 status, TC-25). The .docx files were not rebuilt.
+- NFR-003 (headless Edge, fresh server): before the change the Overview took 13.4 s on first load (868 rules re-scored); Coverage, Runs, Gate and Pipeline took 0.06 to 0.12 s; Priority Backlog took 183.7 s (live MITRE download). After the warm-up: all five views 0.06 to 0.19 s. If the page is opened before the warm-up ends (about 13 s), the first Overview load still waits.
+- Click-through (real browser, scripts kept outside the repo): 59 checks, 58 pass. The one open check is the Priority group-count button, which shows nothing when MITRE is unreachable (no group data). All three pipeline samples ran and gave a verdict (NOISY, TOO_NARROW, TOO_NARROW, drafted by the local model). Two first-run failures were script mistakes (stale result read), not app bugs. The only console errors were the expected 503s from the TAXII buttons.
+- Tests: 255 passed (pytest). check_frozen: all 12 hashes match.
+- WARN: Priority Backlog does not meet 3 s on a cold cache (needs MITRE, about 3 minutes, then cached one hour). Docs say so. ATIDEP_SRS.docx, ATIDEP_SDS.docx and the report .docx still show 252 tests and "not measured" for NFR-003; edit them by hand or ask for a rebuild.

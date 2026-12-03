@@ -462,7 +462,22 @@ def api_priority_backlog():
     return jsonify(result)
 
 
+def _warm_up():
+    """Re-score the saved runs once at start-up so the first page load is fast (NFR-003)."""
+    try:
+        from dashboard.data_loader import load_overview, load_runs, load_techniques
+        load_runs()
+        load_techniques()
+        load_overview()
+    except Exception as e:
+        print("Warm-up skipped:", e)
+
+
 if __name__ == "__main__":
+    import threading
     print("Starting ATIDEP Dashboard at http://127.0.0.1:5000")
+    # With the debug reloader the server runs in a child process; warm up only there.
+    if os.environ.get("WERKZEUG_RUN_MAIN") == "true":
+        threading.Thread(target=_warm_up, daemon=True).start()
     app.run(host="127.0.0.1", port=5000, debug=True)
 

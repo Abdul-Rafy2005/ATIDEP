@@ -58,7 +58,7 @@ This SRS specifies the functional and non-functional requirements of ATIDEP (Aut
 | Audience | How they use this document |
 |---|---|
 | Supervisor / Co-supervisor | Review and approve the requirements and the Phase 1 scope. |
-| Project team (designer, developer, tester) | Basis for the SDS, the code, and the automated test suite (252 tests). |
+| Project team (designer, developer, tester) | Basis for the SDS, the code, and the automated test suite (255 tests). |
 | Evaluation committee / jury | Assess scope, completeness, and whether each requirement is tested. |
 | Future developers (FYP-II) | Know what exists, what is tested, and what is left out of scope. |
 
@@ -176,7 +176,7 @@ Caption: "Figure 1: Context diagram showing the system and its external entities
 - Threat-informed prioritisation by threat group count (Module 6, partial).
 - React and Flask dashboard with six views, and rule export to SPL, KQL and SQLite (Module 7, partial).
 - IOC extraction from report text.
-- Experiment infrastructure: batch runs, frozen files, Set 3 guard, 252 automated tests.
+- Experiment infrastructure: batch runs, frozen files, Set 3 guard, 255 automated tests.
 
 **Not in scope (FYP-I):**
 - NLP extraction with spaCy NER and fine-tuned BERT, and PDF/HTML parsing: planned for FYP-II; FYP-I uses pattern matching (dashboard) and LLM extraction (CLI demo).
@@ -785,7 +785,7 @@ Caption for the tables in this section: "Table 2: Non-functional requirements".
 |---|---|---|---|
 | NFR-001 | Rule generation shall take at most 10 seconds per rule on the reference PC. | Measured in experiment runs: about 6 seconds per rule for qwen2.5-coder (7b about 62 tokens/s, 14b about 34 tokens/s). Timing is in each run CSV. | Must |
 | NFR-002 | One gate evaluation (three events) shall finish within 1 second. | Measured: 0.02 to 0.05 seconds per rule on the reference PC. | Must |
-| NFR-003 | Each dashboard view shall load within 3 seconds on the reference PC. | Manual timing during the demo. Not yet formally measured. | Should |
+| NFR-003 | Each dashboard view shall load within 3 seconds on the reference PC. | Measured 03/12/26 in headless Edge. Five views load in under 0.2 s after the start-up warm-up. Priority Backlog needs MITRE and is network bound. | Should |
 
 ### 5.2 Safety Requirements
 
@@ -827,7 +827,7 @@ Caption for the tables in this section: "Table 2: Non-functional requirements".
 
 | ID | Requirement | Measure / how verified | Priority |
 |---|---|---|---|
-| NFR-020 | The system shall keep an automated test suite that runs without a GPU or Ollama. | 252 pytest tests across 24 files, all passing (02/12/26). | Must |
+| NFR-020 | The system shall keep an automated test suite that runs without a GPU or Ollama. | 255 pytest tests across 25 files, all passing (02/12/26). | Must |
 | NFR-021 | Each stage (ingestion, generation, validation, coverage, export, IOC, prioritisation) shall be a separate Python module that can run and be tested alone. | Inspection of the folder layout; one test file per module. | Should |
 | NFR-022 | The system shall run on Windows 11 with Python 3.13, with no cloud service, paid API or Docker. | Installation on the reference PC. | Must |
 | NFR-023 | The whole platform shall run on open-source components at zero licensing cost. | Inspection of dependencies (Section 3.3). | Must |
@@ -871,7 +871,7 @@ Caption for the tables in this section: "Table 2: Non-functional requirements".
 ---
 
 ## 8. Acceptance Criteria
-Approval: the supervisor accepts the system when the criteria below are met at the FYP-I evaluation. Test evidence is the pytest output (252 passed) and a live demonstration.
+Approval: the supervisor accepts the system when the criteria below are met at the FYP-I evaluation. Test evidence is the pytest output (255 passed) and a live demonstration.
 
 | Req. ID | Acceptance criterion | Verification method |
 |---|---|---|
@@ -891,7 +891,7 @@ Approval: the supervisor accepts the system when the criteria below are met at t
 | FR-041 | Given no --final flag, when a Set 3 run is requested, then it is refused and no folder or log line is created. | Test (test_set3_guard.py) |
 | NFR-002 | Given any rule, when the gate runs, then it finishes in under 1 second. | Measured timing |
 | NFR-007 | Given unmodified frozen files, when check_frozen.py runs, then it exits with code 0. | Test (test_check_frozen_current_passes) |
-| NFR-020 | Given the repository, when pytest runs, then all 252 tests pass. | Test run |
+| NFR-020 | Given the repository, when pytest runs, then all 255 tests pass. | Test run |
 
 ---
 
@@ -938,12 +938,12 @@ Design references are the section numbers of the SDS (docs/ATIDEP_SDS.docx). Tes
 | FR-036 | UC-DE-01, UC-DE-05 | SDS 5.5.1, 5.3.2 | TC-05, TC-18 | Tested (API); view by demo | Should |
 | FR-037 | UC-SOC-02 | SDS 5.5.1 | TC-09 | Tested (API); view by demo | Could |
 | FR-038 | UC-RES-01 | SDS 5.3.2, 5.4.2 | TC-20 | Tested | Must |
-| FR-039 | UC-RES-01, UC-SOC-03 | SDS 5.1.2 | Inspection (20 run folders in results/runs/) | Implemented | Must |
-| FR-040 | UC-RES-01, UC-SOC-03 | SDS 5.1.2 | TC-20 (options reach the request); recording by inspection | Tested in part | Must |
+| FR-039 | UC-RES-01, UC-SOC-03 | SDS 5.1.2 | TC-25 | Tested | Must |
+| FR-040 | UC-RES-01, UC-SOC-03 | SDS 5.1.2 | TC-20, TC-25 | Tested | Must |
 | FR-041 | UC-RES-02 | SDS 5.3.3, 5.6 | TC-22 | Tested | Must |
 | NFR-001 | UC-RES-01 | SDS 5.4.2 | Run CSV timing | Measured | Must |
 | NFR-002 | UC-DE-02 | SDS 5.4.3 | Run timing | Measured | Must |
-| NFR-003 | UC-SOC-01 | SDS 5.5.1 | - | Planned | Should |
+| NFR-003 | UC-SOC-01 | SDS 5.5.1 | - | Timed 03/12/26 (5 of 6 views) | Should |
 | NFR-004 | UC-DE-02 | SDS 5.4.3, 5.6 | TC-13, TC-21 | Tested | Must |
 | NFR-005 | - | SDS 5.6 | Inspection | Implemented | Must |
 | NFR-006 | UC-RES-01 | SDS 5.1.2, 5.6 | TC-06 | Tested | Must |
@@ -993,7 +993,7 @@ References [2] to [7] are taken from the approved project proposal (ATIDEP_FYP1_
 ## Appendices
 
 ### Appendix A: Test Case Catalogue
-All tests run with `python -m pytest tests/ -v` (252 passed on 02/12/26). Counts are the number of test functions per file.
+All tests run with `python -m pytest tests/ -v` (255 passed on 02/12/26). Counts are the number of test functions per file.
 
 | Test case ID | File | Tests | What it checks |
 |---|---|---|---|
@@ -1021,8 +1021,9 @@ All tests run with `python -m pytest tests/ -v` (252 passed on 02/12/26). Counts
 | TC-22 | tests/test_set3_guard.py | 4 | Set 3 guard refusals |
 | TC-23 | tests/test_set3_sanity.py | 4 | Set 3 has 20 techniques with no overlap; copied rules are TOO_NARROW; variant types; descriptions |
 | TC-24 | tests/test_gap_fixes.py | 26 | Dashboard pipeline extraction and drafting (all 44 attack lines found, no-technique result, scoring error gives ERROR, model fallback is labelled); API input checks (non-JSON bodies, wrong types, technique not in set, field from another log type, all six sets); TAXII cache; coverage numbers agree across dashboard, backlog and template; old runs re-scored; CLI demo verdict order |
+| TC-25 | tests/test_run_folder.py | 3 | Each batch run is saved in its own timestamped folder with rule files, results CSV, summary and settings (FR-039, FR-040; fake model) |
 
-Validator sanity scripts (run separately, not counted in the 252): validator/test_real.py, validator/test_set1_variants.py, validator/test_set2_real_rules.py, validator/test_set3_real_rules.py. They check that real SigmaHQ rules behave as expected on the synthetic events.
+Validator sanity scripts (run separately, not counted in the 255): validator/test_real.py, validator/test_set1_variants.py, validator/test_set2_real_rules.py, validator/test_set3_real_rules.py. They check that real SigmaHQ rules behave as expected on the synthetic events.
 
 ### Appendix B: Open Issues (TBD List)
 
@@ -1030,7 +1031,7 @@ Validator sanity scripts (run separately, not counted in the 252): validator/tes
 |---|---|---|---|
 | 1 | The dashboard Pipeline view finds the technique by matching program names in the text, not with an NLP model. It supports only the 44 process creation techniques. It is not yet tested with a full set of real threat reports. | Abdul Rafy | FYP-II |
 | 2 | File creation and network connection prompts are at baseline (v1) only. Strict pass: file 0/8 for both models, network 1/8 for both (temperature 0, 1 repeat, 26/11/26). | Abdul Rafy | FYP-II |
-| 3 | Dashboard load time (NFR-003) has not been formally measured. | Abdul Rafy | [TO FILL] |
+| 3 | Dashboard load time (NFR-003) was measured on 03/12/26 for five views. Priority Backlog depends on MITRE (about 3 minutes for the first download, then cached for one hour). | Abdul Rafy | [TO FILL] |
 | 4 | Synthetic logs are hand-written, one benign event per technique; some Set 2 variants need knowledge the prompt does not give (T1489, T1090, T1490, T1059). | Muhammad Owais | FYP-II |
 | 5 | MITRE's TAXII server answers repeated requests with HTTP 429. ATIDEP caches TAXII results for 1 hour and falls back to local data, so group counts show 0 until the server answers again. | Abdul Rafy | FYP-II |
 | 6 | Project code, submission date, document v1.0 date and reference access dates. | Abdul Ahad | [TO FILL] |

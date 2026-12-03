@@ -1,6 +1,6 @@
 # ATIDEP Software Design Specification (SDS) - Source
 
-Source file for `docs/ATIDEP_SDS.docx`. Built by a script; edit this file and rebuild. Requirement IDs, use case IDs and test case IDs are those of SRS version 2.0 (`docs/SRS_README.md`). Facts checked against the code on 2 December 2026 (252 tests passing).
+Source file for `docs/ATIDEP_SDS.docx`. Built by a script; edit this file and rebuild. Requirement IDs, use case IDs and test case IDs are those of SRS version 2.0 (`docs/SRS_README.md`). Facts checked against the code on 2 December 2026 (255 tests passing).
 
 ## Cover Page
 
@@ -123,7 +123,7 @@ The goals are ranked; where two conflict, the lower number wins.
 | Reproducibility | 1 | Prompts are frozen files whose SHA-256 hashes are pre-registered in FROZEN.md and checked by tools/check_frozen.py (NFR-007, NFR-008). Runs use a fixed seed and temperature (NFR-013) and write to new timestamped folders that are never rewritten (NFR-006). Set 3 is locked in SET3_LOCK.md and runs only with --final and --reason (NFR-009). |
 | Local-first operation | 2 | Inference goes only to Ollama on localhost:11434. The only outbound connection is HTTPS to the MITRE TAXII server for public ATT&CK data. No report text, rule or log leaves the machine (NFR-010, NFR-022, NFR-023). |
 | Fallback by default | 3 | If the TAXII server fails or times out, ingestion returns the 44 supported techniques with source local_fallback, and the backlog uses local data (FR-004, NFR-014). A lookup refresh that returns fewer than 500 techniques is rejected and the local file is kept (FR-005). In the dashboard pipeline, a missing Ollama or model falls back to the stored SigmaHQ reference rule, labelled as such. |
-| Modularity and testability | 4 | Extraction, generation, validation, coverage, export, IOC extraction and prioritisation are separate Python modules that run and are tested alone. 252 tests in 24 files exercise them without a GPU or Ollama (NFR-020, NFR-021). |
+| Modularity and testability | 4 | Extraction, generation, validation, coverage, export, IOC extraction and prioritisation are separate Python modules that run and are tested alone. 255 tests in 25 files exercise them without a GPU or Ollama (NFR-020, NFR-021). |
 | Deterministic, fast validation | 5 | pySigma converts the rule to SQL and a fresh in-memory SQLite table evaluates it, so the same inputs always give the same verdict (NFR-012), in about 4 ms per rule (re-scoring 868 saved rules took 3.6 s), against the 1 s limit of NFR-002. |
 | Safety of evaluation | 6 | Events are rows of text. Nothing in a report, an event or a rule is executed; a rule can only be turned into a query and run on those rows (NFR-004, NFR-005). A gate error gives verdict ERROR, never PASS. |
 | Usability | 7 | Six views with a fixed sidebar, a live four-check list in the Gate Validator, a text label and a reason with every verdict, and real error messages. Dark mode is the default with a light toggle (NFR-016, NFR-017, NFR-018). |
@@ -256,7 +256,7 @@ Versions are those installed on 2 December 2026.
 | Rule export | pysigma-backend-splunk, pysigma-backend-microsoft365defender | 3.0.1; 0.3.2 | Convert Sigma to SPL and KQL. |
 | CTI access | taxii2-client, stix2 | 2.3.0; 3.0.2 | Standard client for the MITRE TAXII 2.1 server. |
 | Data formats | PyYAML, JSON, CSV | PyYAML 6.0.3 | Sigma rules are YAML; results and coverage are plain files. |
-| Testing | pytest | 9.2.0 | 252 tests in 24 files (NFR-020). |
+| Testing | pytest | 9.2.0 | 255 tests in 25 files (NFR-020). |
 | Front-end runtime | Node.js | 18 or later required (SRS 2.9); 22.20.0 installed | Needed to install packages and build the SPA. |
 
 ## 4. Design Strategy
@@ -969,7 +969,7 @@ All 41 functional and 25 non-functional requirements of the SRS appear in the ta
 
 The design is meant to be tested in pieces. The core functions take plain inputs and give plain outputs: rule_to_sql, rule_matches, score_rule, extract_yaml, extract_technique_and_command, ingest_by_group, extract_iocs and convert can each be called without the dashboard, and the in-memory SQLite table makes every gate evaluation deterministic. A fixed seed and temperature make generation repeatable, which allowed two runs, 20261104_1503 and 20261106_1338, to be compared for NFR-013. The TAXII modules are tested with the server made unreachable.
 
-The automated suite is run with `python -m pytest tests/ -v` and holds 252 tests in 24 files, covering gate logic, scoring for all log types, prompts, the dashboard API, the coverage builder, the demo scripts, TAXII, export, IOC extraction, prioritisation, frozen-file checks and the Set 3 guard (NFR-020). It needs no GPU or Ollama. Three more checks support it: `python tools/check_frozen.py` verifies the frozen hashes; the four scripts in validator/ (run with PYTHONPATH set to the repository, validator and generator folders) check that the real SigmaHQ reference rules fire on the synthetic attack events; and a frontend contract check calls every API endpoint the screens use.
+The automated suite is run with `python -m pytest tests/ -v` and holds 255 tests in 25 files, covering gate logic, scoring for all log types, prompts, the dashboard API, the coverage builder, the demo scripts, TAXII, export, IOC extraction, prioritisation, frozen-file checks and the Set 3 guard (NFR-020). It needs no GPU or Ollama. Three more checks support it: `python tools/check_frozen.py` verifies the frozen hashes; the four scripts in validator/ (run with PYTHONPATH set to the repository, validator and generator folders) check that the real SigmaHQ reference rules fire on the synthetic attack events; and a frontend contract check calls every API endpoint the screens use.
 
 | Level | Approach | Tools and files |
 |---|---|---|
@@ -1000,7 +1000,7 @@ The appendices list the open items of this document and the commands used to bui
 | # | Open issue / TBD item | Where it appears | Owner |
 |---|---|---|---|
 | 1 | Project Code is not assigned; it is highlighted on the cover page. | Cover | Team |
-| 2 | Dashboard load time (NFR-003) has not been timed. | Section 6, 7 | Team |
+| 2 | Dashboard load time (NFR-003) was timed on 03/12/26: five views under 0.2 s after the start-up warm-up; Priority Backlog depends on MITRE and is slow on a cold cache. | Section 6, 7 | Team |
 | 3 | The buttons of the dashboard were not clicked in a real browser; the API calls behind them are tested. | Section 7 | Team |
 | 4 | pipeline_service.py loads the Ollama client and the FROZEN.md reader from demo/demo.py. They should move into llm/. | Section 3.2 | Team |
 | 5 | Prompts for the registry, file and network log types are first-prompt baselines only. | Section 2.4 | Team |
