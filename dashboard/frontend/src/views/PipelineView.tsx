@@ -218,6 +218,7 @@ export const PipelineView = () => {
 
   const sourceLabel = (src?: string) =>
     src === 'llm' ? 'Drafted by local model' :
+    src === 'saved_model' ? 'Stored model rule (not drafted now)' :
     src === 'sigmahq_reference' ? 'SigmaHQ reference rule (no model used)' : 'No rule';
 
   const stages = [

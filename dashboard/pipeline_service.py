@@ -232,6 +232,33 @@ def draft_rule_with_llm(tech_id, tech_info, cmd):
     return rule, f"{model} (prompt {version})"
 
 
+def find_saved_model_rule(tech_id):
+    """Return (rule_text, label) for the rule the frozen model drafted earlier, or None.
+
+    Used when the local model is not reachable (for example a laptop without Ollama).
+    The rule comes from the stored runs in results/runs/. It is chosen by configuration,
+    not by verdict: qwen2.5-coder:14b with prompt v3b first, then qwen2.5-coder:7b with
+    prompt v3a; the latest run folder, lowest repeat number. It is the model's first draft.
+    """
+    try:
+        from dashboard.data_loader import load_techniques, load_rule_text
+        tech = load_techniques().get(tech_id)
+        if not tech:
+            return None
+        for model, prompt in (("qwen2.5-coder:14b", "v3b"), ("qwen2.5-coder:7b", "v3a")):
+            cands = [c for c in tech["configs"].values() if c["model"] == model and c["prompt"] == prompt]
+            if not cands:
+                continue
+            folder = max(c["run_folder"] for c in cands)
+            cfg = min((c for c in cands if c["run_folder"] == folder), key=lambda c: c["repeat"])
+            text = load_rule_text(folder, model, tech_id, cfg["repeat"])
+            if text:
+                return text, f"{model} (prompt {prompt}), stored from run {folder}, repeat {cfg['repeat']}"
+    except Exception:
+        return None
+    return None
+
+
 def _llm_enabled():
     return os.environ.get("ATIDEP_PIPELINE_LLM", "1") != "0"
 
@@ -263,7 +290,14 @@ def run_pipeline(text, use_llm=None):
             rule_yaml, model = draft_rule_with_llm(tech_id, info, cmd)
             source = "llm"
         except Exception as e:
-            note = f"Local model not available ({str(e)[:120]}). Showing the stored SigmaHQ reference rule instead."
+            why = "Ollama is not running or not reachable" if isinstance(e, OSError) else str(e)[:120]
+            note = f"Local model not available ({why}). Showing the stored SigmaHQ reference rule instead."
+            saved = find_saved_model_rule(tech_id)
+            if saved:
+                rule_yaml, model = saved
+                source = "saved_model"
+                note = (f"Local model not available ({why}). Showing the rule the model drafted earlier "
+                        f"(stored result, not drafted now).")
     else:
         note = "Model drafting is turned off. Showing the stored SigmaHQ reference rule."
     if not rule_yaml:

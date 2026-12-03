@@ -39,7 +39,7 @@ Possibly. Public models may include SigmaHQ rules. We list this as a limitation.
 The dashboard finds one of 44 supported programs by name. We tested it on 132 sentences built from the 44 attack lines, all correct, but not on real reports. If no supported program is named it gives no rule. NLP extraction from real reports is FYP-II.
 
 **13. What happens if the model or the internet is down?**
-The gate, coverage and run views do not need the model. The dashboard pipeline then shows the stored SigmaHQ rule and labels it. If the MITRE server is down it uses local data (it also rate-limited us, so results are cached for one hour).
+The gate, coverage and run views do not need the model. The dashboard pipeline then shows the rule the model drafted earlier (the stored result from our runs, 32 of the 44 techniques) and labels it "not drafted now"; for the other 12 it shows the stored SigmaHQ rule and labels that. If the MITRE server is down it uses local data (it also rate-limited us, so results are cached for one hour).
 
 **14. What did each team member do?**
 Abdul Rafy: backend, models, experiments, dashboard. Abdul Ahad: governance and coverage metrics. Muhammad Owais: threat ground truth and the malware sandbox (FYP-II). (Agree this wording with the team before the defence.)

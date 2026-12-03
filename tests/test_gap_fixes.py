@@ -101,12 +101,26 @@ class TestPipelineRun(unittest.TestCase):
             r = ps.run_pipeline("The actor ran whoami.exe /priv.", use_llm=True)
         self.assertEqual((r["rule_source"], r["model"], r["verdict"]), ("llm", "m (prompt v3b)", "PASS"))
 
-    def test_model_unavailable_falls_back_with_a_note(self):
+    def test_model_unavailable_uses_the_stored_model_rule_with_a_note(self):
         with mock.patch.object(ps, "draft_rule_with_llm", side_effect=OSError("refused")):
+            r = ps.run_pipeline("The actor ran whoami.exe /priv.", use_llm=True)
+        self.assertEqual(r["rule_source"], "saved_model")
+        self.assertIn("Local model not available", r["verdict_explanation"])
+        self.assertIn("not drafted now", r["verdict_explanation"])
+        self.assertIn("qwen2.5-coder:14b (prompt v3b), stored from run", r["model"])
+        self.assertIn(r["verdict"], ("PASS", "TOO_NARROW", "NOISY", "MISSED_SHOWN", "SYNTAX_ERROR"))
+
+    def test_model_unavailable_and_no_stored_rule_falls_back_to_the_reference_rule(self):
+        with mock.patch.object(ps, "draft_rule_with_llm", side_effect=OSError("refused")),              mock.patch.object(ps, "find_saved_model_rule", return_value=None):
             r = ps.run_pipeline("The actor ran whoami.exe /priv.", use_llm=True)
         self.assertEqual(r["rule_source"], "sigmahq_reference")
         self.assertIn("Local model not available", r["verdict_explanation"])
         self.assertNotIn("qwen", r["model"])
+
+    def test_stored_rule_is_chosen_by_configuration_not_by_verdict(self):
+        text, label = ps.find_saved_model_rule("T1547.001")
+        self.assertIn("qwen2.5-coder:14b (prompt v3b)", label)
+        self.assertIn("title:", text)
 
 
 class TestApiInputHandling(unittest.TestCase):

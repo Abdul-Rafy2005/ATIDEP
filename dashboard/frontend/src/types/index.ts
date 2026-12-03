@@ -89,7 +89,7 @@ export interface IocResult {
 
 export interface PipelineExecutionResult {
   status?: 'ok' | 'no_technique';
-  rule_source?: 'llm' | 'sigmahq_reference' | 'none';
+  rule_source?: 'llm' | 'saved_model' | 'sigmahq_reference' | 'none';
   set?: number | null;
   technique_id: string;
   technique_name: string;

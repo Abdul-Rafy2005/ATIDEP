@@ -755,3 +755,11 @@ Antigravity started on 2026-11-06
 - Files: dashboard/data_loader.py (load_tactic_coverage adds threat_avg_pct, threat_pct, threat_groups_saved; None when the file is missing, no network call), dashboard/frontend/src/views/OverviewView.tsx (red dashed shape, legend, inspector row), tests/test_tactic_threat.py (3 tests). Frontend rebuilt.
 - Tests: 261 passed (was 258).
 - WARN: the saved group file is MITRE data from 3 Dec 2026 and does not update by itself (it refreshes when the Priority Backlog gets live data). The relative scaling hides absolute size, which is why the raw percentage is shown beside it. Docs (README, SRS, SDS, report) still say 258 tests and describe the radar with one series.
+
+### 2026-12-03: Task 43 - Stored model rule when the local model is not available
+- Status: DONE
+- Why: the demo laptop has no Ollama. Before, Pipeline Studio then showed the SigmaHQ reference rule (mostly PASS). Now it shows the rule the frozen model drafted earlier, from the stored runs, scored live through the gate.
+- Rule choice: by configuration, not by verdict. qwen2.5-coder:14b with prompt v3b first, then qwen2.5-coder:7b with prompt v3a; latest run folder, lowest repeat, the model's first draft (rules_first). 32 of 44 techniques have one. The 12 Set 2 techniques have no v3b run (Set 2 is not run again), so they still show the SigmaHQ reference rule, labelled.
+- Files: dashboard/pipeline_service.py (find_saved_model_rule, new rule_source "saved_model"), dashboard/frontend/src/types/index.ts and views/PipelineView.tsx (label "Stored model rule (not drafted now)"), tests/test_gap_fixes.py (one test replaced by three), docs/JURY_QA.md (Q13). The note shows a short message instead of the raw Windows error. Frontend rebuilt.
+- Checks: simulated no Ollama (ATIDEP_OLLAMA_URL set to a dead port): Set 1 samples gave NOISY, TOO_NARROW, PASS, same as the live runs. Browser: badge "Stored model rule (not drafted now)" and the note were shown. Tests: 263 passed.
+- WARN: with ATIDEP_PIPELINE_LLM=0 (used by tests) the reference rule is still shown. The SRS, SDS, report and README still describe the old fallback and say 258 tests.
