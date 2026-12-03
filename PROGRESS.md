@@ -697,3 +697,9 @@ Antigravity started on 2026-11-06
 - Figures: 13 (8 diagrams drawn from text, 3 dashboard screenshots, 2 bar charts) plus 3 appendix screenshots.
 - Checks: XML valid, no leftover template or writer text, no em dashes, abstract 247 words.
 - WARN lines: 13 highlighted [TO FILL] spots remain (literature search method and paper count, supervisor meetings, contributions of two members, AI-assistance statement, FYP-II dates, a few claims to verify). Page layout was not viewed (no Word here). Co-supervisor is N/A, cover month December 2026 and submission date 05 December 2026 are assumptions. Not committed.
+
+### 2026-12-03: Task 34 - Jury presentation (docs/ATIDEP_Jury_Presentation.pptx, docs/JURY_QA.md)
+- Status: DONE
+- 13 slides (11 main for about 10 minutes plus 2 backup: architecture, coverage), 16:9, speaker notes with timings on every slide, diagrams and screenshots from the repo, bar charts drawn from the Set 3 numbers. Built with python-pptx (installed with the user's permission).
+- JURY_QA.md: 16 likely questions with short answers, taken from measured facts.
+- WARN lines: slide layout was not viewed in PowerPoint (not available here); check text fit and the pictures. Two claims depend on the team: the roles wording (Q14) and the AI-assistance wording (Q15). The 13% broken-rule figure on slide 2 comes from the proposal's CardinalOps citation and is still to be verified. Not committed.
