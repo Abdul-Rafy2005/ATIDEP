@@ -138,7 +138,7 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
 
       {/* Radar + Benchmark */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 w-full">
-        <div className="lg:col-span-7 bg-panel p-5 rounded-lg border border-edge">
+        <div className="lg:col-span-7 bg-panel p-5 rounded-2xl border border-edge">
           <div className="flex items-center justify-between pb-2.5 border-b border-subtle">
             <div>
               <h2 className="text-sm font-semibold text-fg">MITRE ATT&CK Tactic Coverage</h2>
@@ -209,7 +209,7 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
               </svg>
             </div>
 
-            <div className="md:col-span-5 bg-panel-inset p-5 rounded-lg border border-edge space-y-2.5">
+            <div className="md:col-span-5 bg-panel-inset p-5 rounded-2xl border border-edge space-y-2.5">
               <div className="pb-2 border-b border-subtle">
                 <div className="text-xs text-fg-muted">Selected tactic</div>
                 <div className="text-sm font-semibold text-fg mt-0.5">
@@ -251,7 +251,7 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
         </div>
 
         {/* Set 3 Benchmark */}
-        <div className="lg:col-span-5 bg-panel p-5 rounded-lg border border-edge flex flex-col justify-between">
+        <div className="lg:col-span-5 bg-panel p-5 rounded-2xl border border-edge flex flex-col justify-between">
           <div>
             <div className="pb-2.5 border-b border-subtle">
               <h2 className="text-sm font-semibold text-fg">Set 3 Locked Test Results</h2>
@@ -290,7 +290,7 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
 
       {/* Runs table + Tactic coverage */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 w-full">
-        <div className="lg:col-span-12 bg-panel rounded-lg border border-edge overflow-hidden flex flex-col">
+        <div className="lg:col-span-12 bg-panel rounded-2xl border border-edge overflow-hidden flex flex-col">
           <div className="p-3.5 border-b border-subtle flex items-center justify-between">
             <div>
               <h2 className="text-sm font-semibold text-fg">Recent Evaluation Runs</h2>

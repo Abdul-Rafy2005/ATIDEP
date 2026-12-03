@@ -724,3 +724,23 @@ Antigravity started on 2026-11-06
 - Files changed: dashboard/frontend/src/index.css (higher text contrast, 15 px base size), App.tsx (more padding, centred 1400 px content), views/CoverageMatrixView.tsx (14-column sideways board replaced by tactic rows that wrap, duplicate Technique Inventory table removed, inspector stays in view), OverviewView.tsx (Tactic Coverage side panel removed, recent runs full width), RunsView.tsx (three bottom cards removed, they repeated the Overview), PipelineView.tsx (explanation cards removed, no forced minimum height), PriorityBacklogView.tsx and GateValidatorView.tsx (type size and spacing only). Smallest text sizes (10 and 11 px) raised to 12 px, panel padding and gaps increased. Frontend rebuilt with npm run build. No Python, gate, prompt or results files changed.
 - Checks: real-browser click-through 58 of 59 pass. The one miss (Gate "Too Narrow" sample) passed on retry, so it was a timing slip while the server was busy with the MITRE download. Before/after screenshots are in the scratchpad.
 - WARN: the dashboard screenshots in the SDS, report and deck show the old design. Retake them if you want them to match.
+
+### 2026-12-03: Task 38 - Black and grey theme and new sidebar (frontend only)
+- Status: DONE
+- Files changed: dashboard/frontend/src/index.css (dark theme is now neutral greys on black, brand colour is light grey, status colours unchanged), components/Sidebar.tsx (rebuilt: logo tile with name, group labels, rounded active item, user card at the bottom), components/Header.tsx (sidebar toggle button, Ctrl K search focus), App.tsx (sidebar show/hide), views and ui components (panels use larger rounded corners). Frontend rebuilt. Design follows a reference screenshot the user supplied (layout and colours only, no code copied).
+- Checks: browser click-through 57 of 59. The two misses are the TAXII status and Load Threat Groups checks: MITRE returned HTTP 429 (too many requests) after repeated test runs, so those checks depend on the network, not the UI. Retest when MITRE responds.
+- WARN: dashboard pictures in the SDS, report and deck still show the old look. Light theme was not redesigned.
+
+### 2026-12-03: Task 39 - Gate Validator warns when the technique does not match the rule
+- Status: DONE
+- Finding: the same rule gave NOISY in Pipeline Studio and MISSED_SHOWN in Gate Validator. Not a scoring bug. The Gate screen was set to T1615 (Set 3) while the rule is for T1547.001 (Set 1), so it was tested on the wrong attack lines. With T1547.001 and Set 1 the Gate API gives NOISY, same as the pipeline (checked with the real model rule through /api/pipeline/run and /api/gate).
+- Change: dashboard/frontend/src/views/GateValidatorView.tsx shows an amber warning when the rule's attack.tNNNN tag differs from the Technique box, with a button that sets the right technique and set. Frontend rebuilt. No Python, gate or results changes.
+- Browser check: pasted the pipeline rule with T1615 selected, warning appeared, button switched to T1547.001, Run gave NOISY.
+- WARN: the warning only appears when the rule has an attack tag. Rules without a tag get no warning.
+
+### 2026-12-03: Task 40 - More sample threat reports in Pipeline Studio
+- Status: DONE
+- File changed: dashboard/frontend/src/views/PipelineView.tsx (7 new samples, a tag on each sample showing the verdict seen, scrollable list). Frontend rebuilt.
+- How the samples were chosen: all 44 techniques were run once through the live pipeline (qwen2.5-coder:14b, prompt v3b, 3 Dec 2026): 31 PASS, 9 TOO_NARROW, 2 NOISY, 2 MISSED_SHOWN. Samples cover all four verdicts: PASS (T1033, T1047), NOISY (T1547.001, T1053.005), TOO_NARROW (T1003.001, T1021.002, T1136.001, T1489), MISSED_SHOWN (T1218.008, T1482). Nothing was tuned to get a verdict.
+- Browser check: each of the 10 samples was run; the verdict matched its tag. Sample 10 first gave TOO_NARROW because a full stop at the end of my wording changed the extracted command, so I used the wording that was measured. Random text with no supported program gives "No supported technique found".
+- WARN: the tags are one run on one day with one model setup. Pasted text can give a different verdict, and a different wording of the same command can change the result.

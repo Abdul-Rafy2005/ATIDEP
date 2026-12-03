@@ -17,6 +17,7 @@ const getTabFromHash = (): string => {
 
 function App() {
   const [activeTab, setActiveTab] = useState<string>(getTabFromHash);
+  const [sidebarOpen, setSidebarOpen] = useState<boolean>(true);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedRunFolder, setSelectedRunFolder] = useState<string | null>(null);
   const [gateInitialData, setGateInitialData] = useState<{ techniqueId: string; set: number | string; ruleYaml: string } | null>(null);
@@ -56,9 +57,9 @@ function App() {
 
   return (
     <div className="flex h-screen w-full bg-background text-foreground font-sans antialiased overflow-hidden">
-      <Sidebar activeTab={activeTab} setActiveTab={navigateTab} />
+      <Sidebar activeTab={activeTab} setActiveTab={navigateTab} open={sidebarOpen} />
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
-        <Header searchQuery={searchQuery} setSearchQuery={setSearchQuery} activeTab={activeTab} theme={theme} onToggleTheme={toggleTheme} />
+        <Header searchQuery={searchQuery} setSearchQuery={setSearchQuery} activeTab={activeTab} theme={theme} onToggleTheme={toggleTheme} onToggleSidebar={() => setSidebarOpen(o => !o)} />
         <main className="flex-1 overflow-y-auto p-5 lg:p-8 w-full scroll-smooth">
           <div className="w-full max-w-[1400px] mx-auto">
             {activeTab === 'overview' && <OverviewView onNavigateTab={navigateTab} onSelectRun={(folder) => setSelectedRunFolder(folder)} />}

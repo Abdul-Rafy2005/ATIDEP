@@ -1,4 +1,5 @@
-import { Search, Sun, Moon } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { Search, Sun, Moon, PanelLeft } from 'lucide-react';
 
 interface HeaderProps {
   searchQuery: string;
@@ -6,9 +7,18 @@ interface HeaderProps {
   activeTab: string;
   theme: 'dark' | 'light';
   onToggleTheme: () => void;
+  onToggleSidebar?: () => void;
 }
 
-export const Header = ({ searchQuery, setSearchQuery, activeTab, theme, onToggleTheme }: HeaderProps) => {
+export const Header = ({ searchQuery, setSearchQuery, activeTab, theme, onToggleTheme, onToggleSidebar }: HeaderProps) => {
+  const searchRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); searchRef.current?.focus(); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   const tabTitles: Record<string, string> = {
     overview: 'Overview',
     coverage: 'ATT&CK Coverage Matrix',
@@ -19,18 +29,24 @@ export const Header = ({ searchQuery, setSearchQuery, activeTab, theme, onToggle
   };
 
   return (
-    <header className="bg-panel border-b border-edge px-5 py-2.5 flex items-center justify-between sticky top-0 z-30">
-      <div className="flex items-center gap-5">
-        <h1 className="text-sm font-semibold text-fg tracking-tight">{tabTitles[activeTab] || 'Dashboard'}</h1>
+    <header className="bg-panel border-b border-edge px-5 py-3 flex items-center justify-between sticky top-0 z-30">
+      <div className="flex items-center gap-4">
+        <button onClick={onToggleSidebar} title="Show or hide the sidebar" aria-label="Toggle sidebar"
+          className="p-1.5 rounded-lg text-fg-muted hover:text-fg hover:bg-panel-hover transition-colors cursor-pointer">
+          <PanelLeft className="w-4 h-4" />
+        </button>
+        <h1 className="text-base font-semibold text-fg tracking-tight">{tabTitles[activeTab] || 'Dashboard'}</h1>
         <div className="hidden lg:flex items-center relative">
           <Search className="w-3.5 h-3.5 text-fg-muted absolute left-3 top-1/2 -translate-y-1/2" />
           <input
+            ref={searchRef}
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search techniques, rules, runs..."
-            className="bg-panel-inset border border-edge rounded-lg pl-9 pr-3 py-1.5 text-xs text-fg w-60 focus:border-brand focus:outline-none focus-visible:ring-1 focus-visible:ring-brand/40 transition-colors placeholder:text-fg-muted"
+            placeholder="Search..."
+            className="bg-panel-inset border border-edge rounded-lg pl-9 pr-3 py-1.5 text-sm text-fg w-72 focus:border-brand focus:outline-none focus-visible:ring-1 focus-visible:ring-brand/40 transition-colors placeholder:text-fg-muted"
           />
+          <kbd className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-fg-muted border border-edge rounded px-1.5 py-px">Ctrl K</kbd>
         </div>
       </div>
 

@@ -119,6 +119,17 @@ export const GateValidatorView = ({ initialData }: GateValidatorViewProps = {}) 
   const [exportLoading, setExportLoading] = useState<boolean>(false);
   const [exportCopied, setExportCopied] = useState<boolean>(false);
 
+  // The rule's own attack tag (for example attack.t1547.001). If it differs from the technique
+  // being tested, the gate uses the wrong attack lines and the verdict is misleading.
+  const tagMatch = ruleYaml.match(/attack\.(t\d{4}(?:\.\d{3})?)/i);
+  const ruleTechnique = tagMatch ? tagMatch[1].toUpperCase() : '';
+  const techniqueMismatch = Boolean(ruleTechnique) && ruleTechnique !== techniqueId.trim().toUpperCase();
+  const useRuleTechnique = () => {
+    const setKey = Object.keys(setTechniques).find(k => (setTechniques[k] || []).includes(ruleTechnique));
+    if (setKey) setSelectedSet(setKey);
+    setTechniqueId(ruleTechnique);
+  };
+
   const runValidation = useCallback(async (yaml: string, setKey: string, tech: string) => {
     setIsLoading(true);
     try {
@@ -185,7 +196,7 @@ export const GateValidatorView = ({ initialData }: GateValidatorViewProps = {}) 
   return (
     <div className="space-y-6">
       {/* Top bar */}
-      <div className="bg-panel p-3 rounded-lg border border-edge flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-panel p-3 rounded-2xl border border-edge flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-sm font-semibold text-fg">Validation Gate Workbench</h2>
           <p className="text-xs text-fg-muted">Test Sigma rules with pySigma on synthetic Sysmon events: process creation, registry, file creation and network connection</p>
@@ -204,7 +215,7 @@ export const GateValidatorView = ({ initialData }: GateValidatorViewProps = {}) 
       {/* Editor + Validator */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch min-h-[600px]">
         {/* YAML Editor */}
-        <div className="bg-panel p-5 rounded-lg border border-edge flex flex-col justify-between">
+        <div className="bg-panel p-5 rounded-2xl border border-edge flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-subtle">
               <div className="flex items-center gap-2">
@@ -237,7 +248,7 @@ export const GateValidatorView = ({ initialData }: GateValidatorViewProps = {}) 
         </div>
 
         {/* Validator */}
-        <div className="bg-panel p-5 rounded-lg border border-edge flex flex-col justify-between space-y-3">
+        <div className="bg-panel p-5 rounded-2xl border border-edge flex flex-col justify-between space-y-3">
           <div className="space-y-3">
             <div className="flex items-center justify-between pb-2.5 border-b border-subtle">
               <h3 className="text-xs font-semibold text-fg">Test Parameters</h3>
@@ -265,6 +276,16 @@ export const GateValidatorView = ({ initialData }: GateValidatorViewProps = {}) 
               </div>
             </div>
 
+            {techniqueMismatch && (
+              <div className="p-3 rounded-lg border border-narrow-edge bg-narrow-muted text-narrow text-xs flex flex-wrap items-center justify-between gap-2">
+                <span>This rule is tagged {ruleTechnique}, but you are testing it against {techniqueId || 'no technique'}. The verdict will be for the wrong attack lines.</span>
+                <button onClick={useRuleTechnique}
+                  className="px-2.5 py-1 rounded-md border border-narrow-edge font-semibold hover:bg-panel-hover cursor-pointer">
+                  Use {ruleTechnique}
+                </button>
+              </div>
+            )}
+
             <button onClick={() => runValidation(ruleYaml, selectedSet, techniqueId)} disabled={isLoading || !ruleYaml.trim() || !techniqueId.trim()}
               className="w-full bg-brand hover:bg-brand-hover disabled:opacity-60 text-brand-fg font-semibold py-2.5 rounded-lg transition-all duration-150 text-xs flex items-center justify-center gap-2 cursor-pointer">
               <Play className="w-3.5 h-3.5" />
@@ -274,7 +295,7 @@ export const GateValidatorView = ({ initialData }: GateValidatorViewProps = {}) 
             {/* Checklist */}
             <div className="space-y-1.5">
               <div className="text-xs font-medium text-fg-secondary">Multi-point functional checklist</div>
-              <div className="space-y-1.5 bg-panel-inset p-3 rounded-lg border border-edge text-xs">
+              <div className="space-y-1.5 bg-panel-inset p-3 rounded-2xl border border-edge text-xs">
                 {checkItems.map((item, i) => (
                   <div key={i} className={`flex items-center justify-between p-2 rounded-md border transition-colors ${
                     !hasRun ? 'bg-panel text-fg-muted border-edge' :

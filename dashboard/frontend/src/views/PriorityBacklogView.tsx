@@ -123,7 +123,7 @@ export const PriorityBacklogView = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="bg-panel p-3 rounded-lg border border-edge flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-panel p-3 rounded-2xl border border-edge flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-sm font-semibold text-fg flex items-center gap-2">
             <Shield className="w-4 h-4 text-brand" />
@@ -156,22 +156,22 @@ export const PriorityBacklogView = () => {
 
       {/* Metric cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div className="bg-panel rounded-lg border border-edge p-3">
+        <div className="bg-panel rounded-2xl border border-edge p-3">
           <div className="text-xs text-fg-muted uppercase tracking-wider">ATT&CK Techniques</div>
           <div className="text-xl font-bold text-fg mt-1">{data.total_attack_techniques}</div>
           <div className="text-xs text-fg-muted">full Enterprise catalog</div>
         </div>
-        <div className="bg-panel rounded-lg border border-edge p-3">
+        <div className="bg-panel rounded-2xl border border-edge p-3">
           <div className="text-xs text-fg-muted uppercase tracking-wider">Threat Groups</div>
           <div className="text-xl font-bold text-fg mt-1">{data.total_groups}</div>
           <div className="text-xs text-fg-muted">active intrusion sets</div>
         </div>
-        <div className="bg-panel rounded-lg border border-edge p-3">
+        <div className="bg-panel rounded-2xl border border-edge p-3">
           <div className="text-xs text-fg-muted uppercase tracking-wider">In Pipeline</div>
           <div className="text-xl font-bold text-fg mt-1">{data.our_techniques}</div>
           <div className="text-xs text-fg-muted">{data.covered} covered</div>
         </div>
-        <div className="bg-panel rounded-lg border border-edge p-3">
+        <div className="bg-panel rounded-2xl border border-edge p-3">
           <div className="text-xs text-fg-muted uppercase tracking-wider">Uncovered Gap</div>
           <div className="text-xl font-bold text-critical mt-1">{uncoveredInPipeline}</div>
           <div className="text-xs text-fg-muted">in pipeline, no passing rule</div>
@@ -179,7 +179,7 @@ export const PriorityBacklogView = () => {
       </div>
 
       {/* Filters and search */}
-      <div className="bg-panel p-3 rounded-lg border border-edge flex flex-wrap items-center gap-3">
+      <div className="bg-panel p-3 rounded-2xl border border-edge flex flex-wrap items-center gap-3">
         <div className="flex items-center gap-1.5">
           {(['all', 'uncovered', 'in_pipeline'] as FilterMode[]).map(f => (
             <button
@@ -209,7 +209,7 @@ export const PriorityBacklogView = () => {
       </div>
 
       {/* Table */}
-      <div className="bg-panel rounded-lg border border-edge overflow-hidden">
+      <div className="bg-panel rounded-2xl border border-edge overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
@@ -348,7 +348,7 @@ export const PriorityBacklogView = () => {
         const row = data.backlog.find(r => r.id === expandedRow);
         if (!row || row.top_groups.length === 0) return null;
         return (
-          <div className="bg-panel rounded-lg border border-edge p-3">
+          <div className="bg-panel rounded-2xl border border-edge p-3">
             <div className="text-xs font-semibold text-fg mb-2">
               Groups using {row.id} ({row.group_count} total, showing up to 5):
             </div>

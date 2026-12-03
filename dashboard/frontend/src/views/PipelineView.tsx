@@ -2,25 +2,79 @@ import { useState } from 'react';
 import type { PipelineExecutionResult } from '../types';
 import { Copy, Check, Sparkles, Server, RefreshCw, ChevronDown, ChevronUp, Fingerprint } from 'lucide-react';
 import { getVerdictStyle } from '../components/ui/verdict-style';
+import { VerdictBadge } from '../components/ui/verdict-badge';
 
-const samples: Record<number, { title: string; text: string; tid: string; desc: string }> = {
+// 'seen' is the verdict the pipeline gave on 3 December 2026 (qwen2.5-coder:14b, prompt v3b). Pasted text can differ.
+const samples: Record<number, { title: string; text: string; tid: string; desc: string; seen?: string }> = {
   1: {
+    seen: 'NOISY',
     title: 'APT29 Run Keys Persistence',
     tid: 'T1547.001',
     desc: 'reg.exe add HKCU\\Software\\...\\Run /v Updater',
     text: 'The threat actor achieved persistence by executing reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Updater /d C:\\Users\\student\\x.exe to start malware automatically upon user logon.'
   },
   2: {
+    seen: 'TOO_NARROW',
     title: 'LSASS Credential Dumping',
     tid: 'T1003.001',
     desc: 'procdump.exe -ma lsass.exe lsass.dmp',
     text: 'During the credential access phase, the attacker ran procdump.exe -ma lsass.exe lsass.dmp to dump LSASS memory to disk.'
   },
   3: {
+    seen: 'TOO_NARROW',
     title: 'SMB Admin Share Movement',
     tid: 'T1021.002',
     desc: 'net.exe use \\\\10.0.0.5\\C$ /user:admin',
     text: 'Lateral movement was observed when the attacker executed net.exe use \\\\10.0.0.5\\C$ /user:admin Passw0rd to mount an administrative share on 10.0.0.5. The payload (SHA256: 7b3a9f2e1d4c5a8b6e0f3d2c1a9b8e7f6d5c4a3b2e1f0d9c8b7a6f5e4d3c2b1a) was downloaded from hxxp://malware-c2.evil.xyz/stage2.bin and beaconed to 192.168.44.100.'
+  },
+  4: {
+    seen: 'PASS',
+    title: 'Privilege Check with whoami',
+    tid: 'T1033',
+    desc: 'whoami.exe /priv',
+    text: 'After landing on the workstation, the attacker ran whoami.exe /priv to list the privileges of the current user.'
+  },
+  5: {
+    seen: 'PASS',
+    title: 'WMI Process Start',
+    tid: 'T1047',
+    desc: 'wmic.exe process call create "cmd.exe /c calc.exe"',
+    text: 'The attacker started a new process through WMI with wmic.exe process call create "cmd.exe /c calc.exe".'
+  },
+  6: {
+    seen: 'NOISY',
+    title: 'Scheduled Task Persistence',
+    tid: 'T1053.005',
+    desc: 'schtasks.exe /create /tn Updater /tr ...\\x.exe',
+    text: 'To keep access, the attacker created a scheduled task with schtasks.exe /create /tn Updater /tr C:\\Users\\student\\AppData\\Local\\Temp\\x.exe /sc once /st 12:00.'
+  },
+  7: {
+    seen: 'TOO_NARROW',
+    title: 'Local Account Creation',
+    tid: 'T1136.001',
+    desc: 'net.exe user hacker P@ssw0rd123 /add',
+    text: 'The attacker added a local account with net.exe user hacker P@ssw0rd123 /add.'
+  },
+  8: {
+    seen: 'TOO_NARROW',
+    title: 'Stop Antivirus Service',
+    tid: 'T1489',
+    desc: 'net.exe stop "Windows Defender Antivirus Service"',
+    text: 'Before encrypting files, the attacker ran net.exe stop "Windows Defender Antivirus Service".'
+  },
+  9: {
+    seen: 'MISSED_SHOWN',
+    title: 'ODBC Proxy Execution',
+    tid: 'T1218.008',
+    desc: 'odbcconf.exe /S /A {REGSVR ...\\payload.dll}',
+    text: 'The attacker loaded a DLL through a trusted tool: odbcconf.exe /S /A {REGSVR C:\\Users\\student\\AppData\\Local\\Temp\\payload.dll}.'
+  },
+  10: {
+    seen: 'MISSED_SHOWN',
+    title: 'Domain Trust Discovery',
+    tid: 'T1482',
+    desc: 'dsquery.exe * -filter "(objectClass=trustedDomain)"',
+    text: 'During the intrusion the attacker ran dsquery.exe * -filter "(objectClass=trustedDomain)" -attr * on the host.'
   }
 };
 
@@ -177,7 +231,7 @@ export const PipelineView = () => {
   return (
     <div className="space-y-6">
       {/* Stepper */}
-      <div className="bg-panel p-3 rounded-lg border border-edge">
+      <div className="bg-panel p-3 rounded-2xl border border-edge">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 text-xs">
           {stages.map((s, i) => {
             const done = !isLoading && pipelineData !== null;
@@ -206,7 +260,7 @@ export const PipelineView = () => {
       {/* Input + Output */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         {/* Input */}
-        <div className="lg:col-span-5 bg-panel p-5 rounded-lg border border-edge flex flex-col justify-between">
+        <div className="lg:col-span-5 bg-panel p-5 rounded-2xl border border-edge flex flex-col justify-between">
           <div className="space-y-3">
             <div className="pb-2.5 border-b border-subtle">
               <span className="text-xs font-semibold text-fg">Threat Report Input</span>
@@ -214,21 +268,26 @@ export const PipelineView = () => {
             </div>
 
             <div className="space-y-1.5">
-              <div className="text-xs text-fg-muted">Sample scenarios:</div>
+              <div className="text-xs text-fg-muted">Sample scenarios (the tag is the verdict seen on 3 December 2026):</div>
+              <div className="space-y-1.5 max-h-80 overflow-y-auto pr-1">
               {Object.entries(samples).map(([key, s]) => (
                 <button key={key} onClick={() => setReportText(s.text)}
                   className="w-full text-left p-2 rounded-md border border-edge bg-panel-inset hover:bg-panel-hover hover:border-edge-hover transition-colors text-xs text-fg cursor-pointer">
                   <div className="flex items-center justify-between">
                     <span className="font-medium text-fg">{s.title}</span>
-                    <span className="text-xs font-mono text-brand bg-brand-muted px-1.5 py-0.5 rounded border border-brand-edge">{s.tid}</span>
+                    <span className="flex items-center gap-1.5">
+                      {s.seen && <VerdictBadge verdict={s.seen} />}
+                      <span className="text-xs font-mono text-brand bg-brand-muted px-1.5 py-0.5 rounded border border-brand-edge">{s.tid}</span>
+                    </span>
                   </div>
                   <div className="text-xs text-fg-muted truncate mt-0.5">{s.desc}</div>
                 </button>
               ))}
+              </div>
             </div>
 
             <div>
-              <label className="text-xs text-fg-muted mb-1 block">Report text:</label>
+              <label className="text-xs text-fg-muted mb-1 block">Report text (edit it or paste your own):</label>
               <textarea value={reportText} onChange={(e) => setReportText(e.target.value)}
                 className="w-full h-52 bg-panel-inset border border-edge rounded-md p-3 text-xs font-mono text-fg focus:border-brand focus:outline-none focus-visible:ring-1 focus-visible:ring-brand/40 resize-none leading-relaxed"
                 placeholder="Paste threat report text..." />
@@ -262,7 +321,7 @@ export const PipelineView = () => {
           )}
           {pipelineData && (<>
           {/* Extraction */}
-          <div className="bg-panel p-5 rounded-lg border border-edge">
+          <div className="bg-panel p-5 rounded-2xl border border-edge">
             <div className="flex items-center justify-between pb-2 mb-2 border-b border-subtle">
               <div className="flex items-center gap-2">
                 <span className="w-5 h-5 rounded-full bg-brand text-brand-fg text-xs flex items-center justify-center font-bold">2</span>
@@ -295,7 +354,7 @@ export const PipelineView = () => {
 
           {/* IOC Extraction */}
           {pipelineData.iocs && (pipelineData.iocs.ipv4.length > 0 || pipelineData.iocs.domains.length > 0 || pipelineData.iocs.urls.length > 0 || pipelineData.iocs.hashes.length > 0) && (
-            <div className="bg-panel p-5 rounded-lg border border-edge">
+            <div className="bg-panel p-5 rounded-2xl border border-edge">
               <div className="flex items-center justify-between pb-2 mb-2 border-b border-subtle">
                 <div className="flex items-center gap-2">
                   <Fingerprint className="w-4 h-4 text-brand" />
@@ -347,7 +406,7 @@ export const PipelineView = () => {
 
           {pipelineData.status !== 'no_technique' && (<>
           {/* Generated rule */}
-          <div className="bg-panel p-5 rounded-lg border border-edge">
+          <div className="bg-panel p-5 rounded-2xl border border-edge">
             <div className="flex items-center justify-between pb-2 mb-2 border-b border-subtle">
               <div className="flex items-center gap-2">
                 <span className="w-5 h-5 rounded-full bg-brand text-brand-fg text-xs flex items-center justify-center font-bold">3</span>
@@ -373,7 +432,7 @@ export const PipelineView = () => {
           </div>
 
           {/* Validation */}
-          <div className="bg-panel p-5 rounded-lg border border-edge">
+          <div className="bg-panel p-5 rounded-2xl border border-edge">
             <div className="flex items-center justify-between pb-2 mb-2 border-b border-subtle">
               <div className="flex items-center gap-2">
                 <span className="w-5 h-5 rounded-full bg-brand text-brand-fg text-xs flex items-center justify-center font-bold">4</span>
@@ -394,7 +453,7 @@ export const PipelineView = () => {
       </div>
 
       {/* STIX/TAXII Ingestion */}
-      <div className="bg-panel rounded-lg border border-edge">
+      <div className="bg-panel rounded-2xl border border-edge">
         <button onClick={() => { setTaxiiExpanded(!taxiiExpanded); if (!taxiiExpanded && taxiiStatus === 'unknown') checkTaxiiStatus(); }}
           className="w-full flex items-center justify-between p-5 text-left cursor-pointer">
           <div className="flex items-center gap-2">

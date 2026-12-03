@@ -111,7 +111,7 @@ export const CoverageMatrixView = ({ onNavigateTab, onTestInGate, searchFilter =
       </div>
 
       {/* Filters */}
-      <div className="bg-panel p-3 rounded-lg border border-edge flex flex-wrap items-center justify-between gap-4 w-full">
+      <div className="bg-panel p-3 rounded-2xl border border-edge flex flex-wrap items-center justify-between gap-4 w-full">
         <div className="flex flex-wrap items-center gap-2.5 text-xs">
           <div className="flex items-center gap-1.5">
             <span className="text-fg-muted font-medium">Set:</span>
@@ -152,7 +152,7 @@ export const CoverageMatrixView = ({ onNavigateTab, onTestInGate, searchFilter =
 
       {/* Matrix + Inspector */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start w-full">
-        <div className="xl:col-span-8 bg-panel p-5 rounded-lg border border-edge flex flex-col justify-between">
+        <div className="xl:col-span-8 bg-panel p-5 rounded-2xl border border-edge flex flex-col justify-between">
           <div>
             <div className="text-xs text-fg-muted mb-2.5 flex items-center justify-between border-b border-subtle pb-2">
               <span className="font-medium text-fg-secondary">{tacticOrder.length} Tactics</span>
@@ -204,7 +204,7 @@ export const CoverageMatrixView = ({ onNavigateTab, onTestInGate, searchFilter =
         </div>
 
         {/* Inspector */}
-        <div className="xl:col-span-4 bg-panel p-5 rounded-lg border border-edge flex flex-col justify-between space-y-3 xl:sticky xl:top-0 xl:self-start">
+        <div className="xl:col-span-4 bg-panel p-5 rounded-2xl border border-edge flex flex-col justify-between space-y-3 xl:sticky xl:top-0 xl:self-start">
           <div className="space-y-3">
             <div className="border-b border-subtle pb-2.5">
               <div className="flex items-center justify-between">

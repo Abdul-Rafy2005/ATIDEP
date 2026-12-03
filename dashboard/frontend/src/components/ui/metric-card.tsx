@@ -11,7 +11,7 @@ interface MetricCardProps {
 
 export function MetricCard({ label, value, detail, icon, className }: MetricCardProps) {
   return (
-    <div className={cn('bg-panel rounded-lg border border-edge overflow-hidden transition-colors hover:border-edge-hover', className)}>
+    <div className={cn('bg-panel rounded-2xl border border-edge overflow-hidden transition-colors hover:border-edge-hover', className)}>
       <div className="flex">
         <div className="w-1 bg-brand shrink-0 rounded-l-lg" />
         <div className="flex-1 p-3.5 flex items-start justify-between">

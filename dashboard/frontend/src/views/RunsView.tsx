@@ -109,7 +109,7 @@ export const RunsView = ({ onNavigateTab, initialFolder, searchFilter = '' }: Ru
 
       {/* Table + Inspector */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch min-h-[560px] w-full">
-        <div className="xl:col-span-8 bg-panel p-5 rounded-lg border border-edge flex flex-col justify-between overflow-hidden">
+        <div className="xl:col-span-8 bg-panel p-5 rounded-2xl border border-edge flex flex-col justify-between overflow-hidden">
           <div>
             <div className="pb-2.5 mb-2.5 border-b border-subtle flex flex-wrap items-center justify-between gap-2.5">
               <div className="flex flex-wrap items-center gap-2.5 text-xs">
@@ -218,7 +218,7 @@ export const RunsView = ({ onNavigateTab, initialFolder, searchFilter = '' }: Ru
 
         {/* Inspector */}
         {selectedRun && (
-          <div className="xl:col-span-4 bg-panel p-5 rounded-lg border border-edge flex flex-col justify-between space-y-3">
+          <div className="xl:col-span-4 bg-panel p-5 rounded-2xl border border-edge flex flex-col justify-between space-y-3">
             <div className="space-y-3">
               <div className="border-b border-subtle pb-2.5">
                 <div className="flex items-center justify-between">
