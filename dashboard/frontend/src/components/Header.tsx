@@ -42,9 +42,9 @@ export const Header = ({ searchQuery, setSearchQuery, activeTab, theme, onToggle
         >
           {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
         </button>
-        <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-panel-inset border border-edge text-fg-secondary text-[11px]" title="Frozen configuration from FROZEN.md. The Pipeline view shows whether the model was actually used.">
+        <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-panel-inset border border-edge text-fg-secondary text-xs" title="Frozen configuration from FROZEN.md. The Pipeline view shows whether the model was actually used.">
           <span>Local LLM</span>
-          <span className="font-medium text-fg font-mono text-[10px]">qwen2.5-coder:14b</span>
+          <span className="font-medium text-fg font-mono text-xs">qwen2.5-coder:14b</span>
         </div>
       </div>
     </header>

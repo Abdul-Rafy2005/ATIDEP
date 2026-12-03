@@ -40,14 +40,14 @@ export const Sidebar = ({ activeTab, setActiveTab }: SidebarProps) => {
           <AtidepLogo className="w-7 h-7 shrink-0 text-cyan-400" size={28} />
           <div>
             <span className="font-semibold text-zinc-100 text-[13px] tracking-tight">ATIDEP</span>
-            <div className="text-[10px] text-zinc-500 tracking-wide">Detection Engineering</div>
+            <div className="text-xs text-zinc-500 tracking-wide">Detection Engineering</div>
           </div>
         </div>
 
         <div className="space-y-5">
           {navItems.map((section, idx) => (
             <div key={idx} className="space-y-1">
-              <div className="text-[10px] font-semibold text-zinc-600 uppercase tracking-wider px-3 mb-1.5">{section.group}</div>
+              <div className="text-xs font-semibold text-zinc-600 uppercase tracking-wider px-3 mb-1.5">{section.group}</div>
               {section.items.map((item) => {
                 const Icon = item.icon;
                 const isActive = activeTab === item.id;
@@ -55,7 +55,7 @@ export const Sidebar = ({ activeTab, setActiveTab }: SidebarProps) => {
                   <button
                     key={item.id}
                     onClick={() => setActiveTab(item.id)}
-                    className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[12px] font-medium transition-all duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50 ${
+                    className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium transition-all duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50 ${
                       isActive
                         ? 'bg-cyan-400/10 text-cyan-400 shadow-[inset_0_0_0_1px_rgba(34,211,238,0.15)]'
                         : 'text-zinc-500 hover:text-zinc-300 hover:bg-white/[0.04]'
@@ -73,10 +73,10 @@ export const Sidebar = ({ activeTab, setActiveTab }: SidebarProps) => {
 
       <div className="p-3.5 border-t border-zinc-800/50">
         <div className="flex items-center gap-2.5 px-1">
-          <div className="w-7 h-7 rounded-full bg-cyan-500/20 text-cyan-400 text-[10px] font-bold flex items-center justify-center ring-1 ring-cyan-400/20">AR</div>
+          <div className="w-7 h-7 rounded-full bg-cyan-500/20 text-cyan-400 text-xs font-bold flex items-center justify-center ring-1 ring-cyan-400/20">AR</div>
           <div className="overflow-hidden">
-            <div className="text-[11px] font-medium text-zinc-300 truncate">Abdul Rafy</div>
-            <div className="text-[10px] text-zinc-500 truncate">FAST-NUCES</div>
+            <div className="text-xs font-medium text-zinc-300 truncate">Abdul Rafy</div>
+            <div className="text-xs text-zinc-500 truncate">FAST-NUCES</div>
           </div>
         </div>
       </div>

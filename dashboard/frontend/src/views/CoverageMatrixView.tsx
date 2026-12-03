@@ -96,14 +96,14 @@ export const CoverageMatrixView = ({ onNavigateTab, onTestInGate, searchFilter =
   const narrowCount = techniques.filter(t => t.best_verdict === 'TOO_NARROW').length;
 
   return (
-    <div className="w-full space-y-4">
+    <div className="w-full space-y-6">
       {offline && (
-        <div className="p-2.5 rounded-lg border text-[11px] bg-narrow-muted text-narrow border-narrow-edge">
+        <div className="p-2.5 rounded-lg border text-xs bg-narrow-muted text-narrow border-narrow-edge">
           The ATIDEP API is not reachable, so this is a saved snapshot of the coverage. Start it with: python dashboard/app.py
         </div>
       )}
       {/* Stats */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
         <MetricCard label="Total techniques" value={techniques.length} detail="Across sets 1, 2, and 3" className={loading ? 'animate-pulse' : ''} />
         <MetricCard label="Strict verified" value={`${passCount} passing`} detail="One configuration passed all repeats" className={loading ? 'animate-pulse' : ''} />
         <MetricCard label="Too narrow" value={narrowCount} detail="Missed hidden variant" className={loading ? 'animate-pulse' : ''} />
@@ -111,7 +111,7 @@ export const CoverageMatrixView = ({ onNavigateTab, onTestInGate, searchFilter =
       </div>
 
       {/* Filters */}
-      <div className="bg-panel p-3 rounded-lg border border-edge flex flex-wrap items-center justify-between gap-3 w-full">
+      <div className="bg-panel p-3 rounded-lg border border-edge flex flex-wrap items-center justify-between gap-4 w-full">
         <div className="flex flex-wrap items-center gap-2.5 text-xs">
           <div className="flex items-center gap-1.5">
             <span className="text-fg-muted font-medium">Set:</span>
@@ -142,7 +142,7 @@ export const CoverageMatrixView = ({ onNavigateTab, onTestInGate, searchFilter =
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold">
+        <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
           <VerdictBadge verdict="PASS" />
           <VerdictBadge verdict="TOO_NARROW" />
           <VerdictBadge verdict="NOISY" />
@@ -151,91 +151,67 @@ export const CoverageMatrixView = ({ onNavigateTab, onTestInGate, searchFilter =
       </div>
 
       {/* Matrix + Inspector */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch min-h-[560px] w-full">
-        <div className="xl:col-span-8 bg-panel p-3.5 rounded-lg border border-edge flex flex-col justify-between overflow-hidden">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start w-full">
+        <div className="xl:col-span-8 bg-panel p-5 rounded-lg border border-edge flex flex-col justify-between">
           <div>
-            <div className="text-[11px] text-fg-muted mb-2.5 flex items-center justify-between border-b border-subtle pb-2">
+            <div className="text-xs text-fg-muted mb-2.5 flex items-center justify-between border-b border-subtle pb-2">
               <span className="font-medium text-fg-secondary">{tacticOrder.length} Tactics</span>
               <span>Select a tile to inspect</span>
             </div>
 
-            <div className="flex gap-3 overflow-x-auto pb-3 max-h-[520px] select-none">
-              {tacticOrder.map((tac) => {
-                const items = byTactic[tac] || [];
+            <div className="space-y-6 select-none">
+              {tacticOrder.filter(tac => (byTactic[tac] || []).length > 0).map((tac) => {
+                const items = [...(byTactic[tac] || [])].sort((a, b) => a.id.localeCompare(b.id));
                 const covered = items.filter(t => t.best_verdict === 'PASS').length;
                 const coveragePct = items.length > 0 ? Math.round((covered / items.length) * 100) : 0;
                 return (
-                  <div key={tac} className="w-52 min-w-[13rem] flex flex-col bg-panel border border-edge rounded-xl shrink-0 max-h-[490px] overflow-hidden">
-                    <div className="px-3 pt-3 pb-2 shrink-0 bg-panel-inset border-b border-edge">
-                      <div className="text-xs font-semibold text-fg leading-tight">{tac}</div>
-                      <div className="flex items-center justify-between text-[10px] text-fg-muted mt-1">
-                        <span>{items.length} techniques</span>
-                        <span className={`font-mono font-semibold text-[11px] ${covered === items.length && items.length > 0 ? 'text-pass' : covered > 0 ? 'text-brand' : 'text-fg-muted'}`}>
-                          {covered}/{items.length}
-                        </span>
+                  <section key={tac}>
+                    <div className="flex items-center gap-3 mb-2.5">
+                      <h3 className="text-sm font-semibold text-fg">{tac}</h3>
+                      <div className="flex-1 max-w-[160px] bg-edge rounded-full h-1.5 overflow-hidden">
+                        <div className={`h-1.5 rounded-full ${coveragePct === 100 ? 'bg-pass' : 'bg-brand'}`} style={{ width: `${coveragePct}%` }} />
                       </div>
-                      <div className="w-full bg-edge rounded-full h-1 mt-1.5 overflow-hidden">
-                        <div className={`h-1 rounded-full transition-all duration-300 ${coveragePct === 100 ? 'bg-pass' : coveragePct > 0 ? 'bg-brand' : 'bg-transparent'}`}
-                          style={{ width: `${coveragePct}%` }} />
-                      </div>
+                      <span className="text-xs font-mono text-fg-secondary">{covered}/{items.length} passing</span>
                     </div>
-
-                    <div className="space-y-1.5 flex-1 overflow-y-auto p-2">
-                      {items.length === 0 ? (
-                        <div className="py-8 text-center">
-                          <div className="text-fg-muted text-[10px] italic">No techniques</div>
-                          <div className="text-fg-muted text-[10px] mt-1 opacity-50">in current filter</div>
-                        </div>
-                      ) : (
-                        items.sort((a, b) => a.id.localeCompare(b.id)).map((t) => {
-                          const isSelected = selectedId === t.id;
-                          return (
-                            <div key={t.id} onClick={() => setSelectedId(t.id)}
-                              className={`rounded-lg border-l-[3px] border border-edge text-left cursor-pointer transition-all duration-150 overflow-hidden ${getVerdictAccent(t.best_verdict)} ${
-                                isSelected
-                                  ? 'ring-1 ring-brand bg-brand-muted shadow-sm'
-                                  : 'bg-panel hover:bg-panel-hover hover:shadow-sm'
-                              }`}>
-                              <div className="px-2.5 py-2">
-                                <div className="flex items-center justify-between">
-                                  <span className="text-[11px] font-mono font-semibold text-fg">{t.id}</span>
-                                  <span className="text-[10px] px-1 py-px rounded bg-panel-inset border border-edge text-fg-muted font-mono">
-                                    S{t.sets.join(',')}
-                                  </span>
-                                </div>
-                                <div className="text-[10px] text-fg-secondary truncate mt-0.5 leading-snug" title={t.title}>
-                                  {t.title || 'Untitled'}
-                                </div>
-                                <div className="mt-1.5">
-                                  <VerdictBadge verdict={t.best_verdict} />
-                                </div>
-                              </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-3 gap-2.5">
+                      {items.map((t) => {
+                        const isSelected = selectedId === t.id;
+                        return (
+                          <div key={t.id} onClick={() => setSelectedId(t.id)}
+                            className={`rounded-lg border-l-[3px] border border-edge cursor-pointer transition-colors px-3 py-2.5 ${getVerdictAccent(t.best_verdict)} ${
+                              isSelected ? 'ring-1 ring-brand bg-brand-muted' : 'bg-panel hover:bg-panel-hover'
+                            }`}>
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-sm font-mono font-semibold text-fg">{t.id}</span>
+                              <VerdictBadge verdict={t.best_verdict} />
                             </div>
-                          );
-                        })
-                      )}
+                            <div className="text-xs text-fg-secondary truncate mt-1" title={t.title}>{t.title || 'Untitled'}</div>
+                          </div>
+                        );
+                      })}
                     </div>
-                  </div>
+                  </section>
                 );
               })}
+              {filtered.length === 0 && <div className="py-12 text-center text-sm text-fg-muted">No techniques match the current filters.</div>}
             </div>
           </div>
 
-          <div className="pt-2 border-t border-subtle flex items-center justify-between text-[11px] text-fg-muted">
+          <div className="pt-2 border-t border-subtle flex items-center justify-between text-xs text-fg-muted">
             <span>{filtered.length}/{techniques.length} techniques shown</span>
             <span className="font-mono">Sysmon Event 1</span>
           </div>
         </div>
 
         {/* Inspector */}
-        <div className="xl:col-span-4 bg-panel p-4 rounded-lg border border-edge flex flex-col justify-between space-y-3">
+        <div className="xl:col-span-4 bg-panel p-5 rounded-lg border border-edge flex flex-col justify-between space-y-3 xl:sticky xl:top-0 xl:self-start">
           <div className="space-y-3">
             <div className="border-b border-subtle pb-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] text-fg-muted">Technique inspector</span>
+                <span className="text-xs text-fg-muted">Technique inspector</span>
                 <a href={`https://attack.mitre.org/techniques/${selectedTech.id.replace('.', '/')}`}
                   target="_blank" rel="noreferrer"
-                  className="text-[10px] font-medium text-brand hover:text-brand-hover flex items-center gap-1">
+                  className="text-xs font-medium text-brand hover:text-brand-hover flex items-center gap-1">
                   <span>MITRE ATT&CK</span>
                   <ExternalLink className="w-3 h-3" />
                 </a>
@@ -249,31 +225,31 @@ export const CoverageMatrixView = ({ onNavigateTab, onTestInGate, searchFilter =
 
             <div className="grid grid-cols-2 gap-2 text-xs">
               <div className="p-2 bg-panel-inset rounded-md border border-edge">
-                <div className="text-[10px] text-fg-muted">Tactics</div>
+                <div className="text-xs text-fg-muted">Tactics</div>
                 <div className="font-medium text-fg mt-0.5 truncate">{selectedTech.tactics.join(', ')}</div>
               </div>
               <div className="p-2 bg-panel-inset rounded-md border border-edge">
-                <div className="text-[10px] text-fg-muted">Telemetry</div>
+                <div className="text-xs text-fg-muted">Telemetry</div>
                 <div className="font-medium text-fg mt-0.5">Sysmon Event 1</div>
               </div>
             </div>
 
             {events && Object.keys(events).length > 0 && (
               <div className="space-y-1.5 text-xs font-mono">
-                <div className="text-[11px] text-fg-muted font-sans">Ground truth test events</div>
+                <div className="text-xs text-fg-muted font-sans">Ground truth test events</div>
                 {Object.entries(events).slice(0, 1).map(([setNum, ev]) => (
                   <div key={setNum} className="space-y-1">
                     <div className="p-2 rounded-md bg-panel-inset border border-edge">
-                      <div className="text-[10px] text-fg-muted font-sans mb-0.5">Shown attack</div>
-                      <div className="text-fg-secondary break-all select-all text-[11px] leading-tight">{ev.shown || 'N/A'}</div>
+                      <div className="text-xs text-fg-muted font-sans mb-0.5">Shown attack</div>
+                      <div className="text-fg-secondary break-all select-all text-xs leading-tight">{ev.shown || 'N/A'}</div>
                     </div>
                     <div className="p-2 rounded-md bg-panel-inset border border-edge">
-                      <div className="text-[10px] text-fg-muted font-sans mb-0.5">Hidden variant</div>
-                      <div className="text-fg-secondary break-all select-all text-[11px] leading-tight">{ev.variant || 'N/A'}</div>
+                      <div className="text-xs text-fg-muted font-sans mb-0.5">Hidden variant</div>
+                      <div className="text-fg-secondary break-all select-all text-xs leading-tight">{ev.variant || 'N/A'}</div>
                     </div>
                     <div className="p-2 rounded-md bg-panel-inset border border-edge">
-                      <div className="text-[10px] text-fg-muted font-sans mb-0.5">Benign baseline</div>
-                      <div className="text-fg-secondary break-all select-all text-[11px] leading-tight">{ev.benign || 'N/A'}</div>
+                      <div className="text-xs text-fg-muted font-sans mb-0.5">Benign baseline</div>
+                      <div className="text-fg-secondary break-all select-all text-xs leading-tight">{ev.benign || 'N/A'}</div>
                     </div>
                   </div>
                 ))}
@@ -287,13 +263,13 @@ export const CoverageMatrixView = ({ onNavigateTab, onTestInGate, searchFilter =
                   <span className="font-medium">Saved Sigma rule</span>
                 </div>
                 <button onClick={() => handleCopyRule(ruleText)} disabled={!ruleText}
-                  className="text-[10px] text-fg-muted hover:text-fg flex items-center gap-1 cursor-pointer disabled:opacity-50">
+                  className="text-xs text-fg-muted hover:text-fg flex items-center gap-1 cursor-pointer disabled:opacity-50">
                   {copiedRule ? <Check className="w-3 h-3 text-pass" /> : <Copy className="w-3 h-3" />}
                   <span>{copiedRule ? 'Copied' : 'Copy'}</span>
                 </button>
               </div>
-              <div className="text-[10px] text-fg-muted">{ruleLabel}</div>
-              <pre className="bg-code-bg p-3 rounded-lg text-code-fg text-[11px] font-mono overflow-x-auto select-all leading-relaxed min-h-[260px] border border-code-edge">
+              <div className="text-xs text-fg-muted">{ruleLabel}</div>
+              <pre className="bg-code-bg p-3 rounded-lg text-code-fg text-xs font-mono overflow-x-auto select-all leading-relaxed min-h-[260px] border border-code-edge">
                 {ruleText}
               </pre>
             </div>
@@ -321,57 +297,6 @@ export const CoverageMatrixView = ({ onNavigateTab, onTestInGate, searchFilter =
         </div>
       </div>
 
-      {/* Full table */}
-      <div className="bg-panel rounded-lg border border-edge overflow-hidden w-full">
-        <div className="p-3.5 border-b border-subtle flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h3 className="text-sm font-semibold text-fg">Technique Inventory ({filtered.length})</h3>
-            <p className="text-[11px] text-fg-muted">Full telemetry mapping and validation status</p>
-          </div>
-        </div>
-
-        <div className="overflow-x-auto w-full">
-          <table className="w-full text-xs text-left">
-            <thead>
-              <tr className="bg-panel-inset border-b border-edge text-fg-muted font-medium">
-                <th className="py-2 px-3">ID</th>
-                <th className="py-2 px-4">Title</th>
-                <th className="py-2 px-3">Tactics</th>
-                <th className="py-2 px-3">Set(s)</th>
-                <th className="py-2 px-3">Telemetry</th>
-                <th className="py-2 px-3">Verdict</th>
-                <th className="py-2 px-3 text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-subtle">
-              {filtered.map((t) => {
-                const isSelected = selectedId === t.id;
-                return (
-                  <tr key={t.id} onClick={() => setSelectedId(t.id)}
-                    className={`cursor-pointer transition-colors ${isSelected ? 'bg-brand-muted' : 'hover:bg-panel-hover'}`}>
-                    <td className="py-2 px-3 font-mono font-medium text-fg">{t.id}</td>
-                    <td className="py-2 px-4 text-fg-secondary max-w-[280px] truncate" title={t.title}>{t.title}</td>
-                    <td className="py-2 px-3 text-fg-secondary">{t.tactics.join(', ')}</td>
-                    <td className="py-2 px-3">
-                      <span className="px-1.5 py-0.5 rounded bg-panel-inset border border-edge text-fg-muted text-[10px]">
-                        Set {t.sets.join(', ')}
-                      </span>
-                    </td>
-                    <td className="py-2 px-3 text-fg-muted">Sysmon Event 1</td>
-                    <td className="py-2 px-3"><VerdictBadge verdict={t.best_verdict} /></td>
-                    <td className="py-2 px-3 text-right">
-                      <button onClick={(e) => { e.stopPropagation(); setSelectedId(t.id); }}
-                        className="text-brand hover:text-brand-hover font-medium cursor-pointer">
-                        Inspect
-                      </button>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </div>
     </div>
   );
 };

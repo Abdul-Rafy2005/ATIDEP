@@ -93,14 +93,14 @@ export const RunsView = ({ onNavigateTab, initialFolder, searchFilter = '' }: Ru
   const selSyntaxPct = selectedRun ? Math.round((100 * (selectedRun.total - selectedRun.syntax_errors)) / (selectedRun.total || 1)) : 0;
 
   return (
-    <div className="w-full space-y-4">
+    <div className="w-full space-y-6">
       {offline && (
-        <div className="p-2.5 rounded-lg border text-[11px] bg-narrow-muted text-narrow border-narrow-edge">
+        <div className="p-2.5 rounded-lg border text-xs bg-narrow-muted text-narrow border-narrow-edge">
           The ATIDEP API is not reachable, so this is a saved snapshot of the runs. Start it with: python dashboard/app.py
         </div>
       )}
       {/* Stats */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
         <MetricCard label="Evaluation batches" value={`${runs.length} runs`} detail="All sets and log types" className={loading ? 'animate-pulse' : ''} />
         <MetricCard label="Rules scored" value={totalRules} detail="Empirically gate verified" className={loading ? 'animate-pulse' : ''} />
         <MetricCard label="Primary model (frozen)" value={primaryLabel} detail={primaryRun ? `${primaryRun.strict_pass}/${primaryRun.total} strict pass on Set 3` : 'chosen on Set 1'} />
@@ -109,7 +109,7 @@ export const RunsView = ({ onNavigateTab, initialFolder, searchFilter = '' }: Ru
 
       {/* Table + Inspector */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch min-h-[560px] w-full">
-        <div className="xl:col-span-8 bg-panel p-3.5 rounded-lg border border-edge flex flex-col justify-between overflow-hidden">
+        <div className="xl:col-span-8 bg-panel p-5 rounded-lg border border-edge flex flex-col justify-between overflow-hidden">
           <div>
             <div className="pb-2.5 mb-2.5 border-b border-subtle flex flex-wrap items-center justify-between gap-2.5">
               <div className="flex flex-wrap items-center gap-2.5 text-xs">
@@ -143,7 +143,7 @@ export const RunsView = ({ onNavigateTab, initialFolder, searchFilter = '' }: Ru
                     className="bg-panel-inset border border-edge rounded-md pl-7 pr-2.5 py-1 text-xs text-fg focus:border-brand focus:outline-none w-44" />
                 </div>
               </div>
-              <div className="text-[11px] text-fg-muted">{filtered.length}/{runs.length} shown</div>
+              <div className="text-xs text-fg-muted">{filtered.length}/{runs.length} shown</div>
             </div>
 
             <div className="overflow-x-auto w-full max-h-[480px] overflow-y-auto">
@@ -182,8 +182,8 @@ export const RunsView = ({ onNavigateTab, initialFolder, searchFilter = '' }: Ru
                     return (
                       <tr key={r.folder} onClick={() => setSelectedFolder(r.folder)}
                         className={`cursor-pointer transition-colors ${isSelected ? 'bg-brand-muted' : 'hover:bg-panel-hover'}`}>
-                        <td className="py-2 px-2.5 font-mono font-medium text-fg text-[11px]">{r.folder}</td>
-                        <td className="py-2 px-2 text-fg-muted text-[11px]">{r.date ? r.date.split('T')[0] : 'N/A'}</td>
+                        <td className="py-2 px-2.5 font-mono font-medium text-fg text-xs">{r.folder}</td>
+                        <td className="py-2 px-2 text-fg-muted text-xs">{r.date ? r.date.split('T')[0] : 'N/A'}</td>
                         <td className="py-2 px-2 font-medium text-fg">Set {r.set}</td>
                         <td className="py-2 px-2 text-brand font-medium">{r.prompt}</td>
                         <td className="py-2 px-2.5 text-fg-secondary truncate max-w-[110px]" title={r.models.join(', ')}>
@@ -191,7 +191,7 @@ export const RunsView = ({ onNavigateTab, initialFolder, searchFilter = '' }: Ru
                         </td>
                         <td className="py-2 px-2.5 font-mono font-medium text-fg">
                           <span className="text-brand">{r.strict_pass}/{r.total}</span>
-                          <span className="text-fg-muted text-[10px] ml-1">({pct}%)</span>
+                          <span className="text-fg-muted text-xs ml-1">({pct}%)</span>
                         </td>
                         <td className="py-2 px-2 text-fg-secondary font-mono">{r.single_pass}/{r.total}</td>
                         <td className={`py-2 px-2 font-mono ${r.syntax_errors > 0 ? 'text-critical font-semibold' : 'text-fg-muted'}`}>
@@ -210,7 +210,7 @@ export const RunsView = ({ onNavigateTab, initialFolder, searchFilter = '' }: Ru
             </div>
           </div>
 
-          <div className="pt-2 border-t border-subtle flex items-center justify-between text-[11px] text-fg-muted">
+          <div className="pt-2 border-t border-subtle flex items-center justify-between text-xs text-fg-muted">
             <span>Storage: results/runs/</span>
             <span>Gate: shown + variant + quiet</span>
           </div>
@@ -218,12 +218,12 @@ export const RunsView = ({ onNavigateTab, initialFolder, searchFilter = '' }: Ru
 
         {/* Inspector */}
         {selectedRun && (
-          <div className="xl:col-span-4 bg-panel p-4 rounded-lg border border-edge flex flex-col justify-between space-y-3">
+          <div className="xl:col-span-4 bg-panel p-5 rounded-lg border border-edge flex flex-col justify-between space-y-3">
             <div className="space-y-3">
               <div className="border-b border-subtle pb-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] text-fg-muted">Run inspector</span>
-                  <span className={`text-[10px] font-semibold px-2 py-0.5 rounded border ${getRoleBadgeStyle(selectedRun.label)}`}>
+                  <span className="text-xs text-fg-muted">Run inspector</span>
+                  <span className={`text-xs font-semibold px-2 py-0.5 rounded border ${getRoleBadgeStyle(selectedRun.label)}`}>
                     {selectedRun.label}
                   </span>
                 </div>
@@ -235,23 +235,23 @@ export const RunsView = ({ onNavigateTab, initialFolder, searchFilter = '' }: Ru
 
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <div className="p-2 bg-panel-inset rounded-md border border-edge">
-                  <div className="text-[10px] text-fg-muted">Model</div>
+                  <div className="text-xs text-fg-muted">Model</div>
                   <div className="font-medium text-fg mt-0.5 truncate" title={selectedRun.models.join(', ')}>
                     {selectedRun.models.join(', ')}
                   </div>
                 </div>
                 <div className="p-2 bg-panel-inset rounded-md border border-edge">
-                  <div className="text-[10px] text-fg-muted">Prompt</div>
+                  <div className="text-xs text-fg-muted">Prompt</div>
                   <div className="font-medium text-brand mt-0.5">{selectedRun.prompt}</div>
                 </div>
                 <div className="p-2 bg-panel-inset rounded-md border border-edge">
-                  <div className="text-[10px] text-fg-muted">Test set</div>
+                  <div className="text-xs text-fg-muted">Test set</div>
                   <div className="font-medium text-fg mt-0.5">
                     Set {selectedRun.set} {selectedRun.set === 3 ? '(Locked)' : '(Dev)'}
                   </div>
                 </div>
                 <div className="p-2 bg-panel-inset rounded-md border border-edge">
-                  <div className="text-[10px] text-fg-muted">Config</div>
+                  <div className="text-xs text-fg-muted">Config</div>
                   <div className="font-medium text-fg mt-0.5 font-mono">
                     T={selectedRun.temperature} R={selectedRun.repeats}
                   </div>
@@ -303,86 +303,6 @@ export const RunsView = ({ onNavigateTab, initialFolder, searchFilter = '' }: Ru
             </div>
           </div>
         )}
-      </div>
-
-      {/* Analytics cards */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 w-full">
-        <div className="bg-panel p-3.5 rounded-lg border border-edge space-y-2.5">
-          <div className="pb-2 border-b border-subtle">
-            <h3 className="text-xs font-semibold text-fg">Set 3 Benchmark</h3>
-            <p className="text-[11px] text-fg-muted mt-0.5">3 repeats, 60 rules each, run once on the locked set</p>
-          </div>
-          <div className="space-y-2 text-xs">
-            {[
-              { label: '14b (v3b) Primary', score: '57/60 (95.0%)', pct: 95, barClass: 'bg-brand' },
-              { label: '7b (v3a) Comparison', score: '58/60 (96.7%)', pct: 96.7, barClass: 'bg-bar-secondary' },
-              { label: '14b (v3a) Exploratory', score: '55/60 (91.7%)', pct: 91.7, barClass: 'bg-bar-tertiary' },
-              { label: '14b (v1) Baseline', score: '47/60 (78.3%)', pct: 78.3, barClass: 'bg-edge-hover' },
-              { label: '7b (v1) Baseline', score: '35/60 (58.3%)', pct: 58.3, barClass: 'bg-edge-hover' },
-            ].map((m) => (
-              <div key={m.label}>
-                <div className="flex justify-between text-[11px] mb-0.5">
-                  <span className="text-fg-secondary">{m.label}</span>
-                  <span className="font-mono font-medium text-fg">{m.score}</span>
-                </div>
-                <div className="w-full bg-panel-inset rounded-full h-1.5">
-                  <div className={`${m.barClass} h-1.5 rounded-full`} style={{ width: `${m.pct}%` }}></div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="pt-2 border-t border-subtle text-[11px] text-fg-muted">
-            Primary 14b (v3b) was chosen before the test. 7b (v3a) scored 58/60.
-          </div>
-        </div>
-
-        <div className="bg-panel p-3.5 rounded-lg border border-edge space-y-2.5">
-          <div className="pb-2 border-b border-subtle">
-            <h3 className="text-xs font-semibold text-fg">Prompt v1 vs frozen prompt</h3>
-            <p className="text-[11px] text-fg-muted mt-0.5">Set 3, strict gate, 20 techniques x 3 repeats</p>
-          </div>
-          <div className="space-y-1.5 text-xs">
-            {[
-              { version: '14b: v1 to v3b', issue: '47/60 to 57/60 rules', score: '78.3% to 95.0%' },
-              { version: '7b: v1 to v3a', issue: '35/60 to 58/60 rules', score: '58.3% to 96.7%' },
-            ].map((p) => (
-              <div key={p.version} className="p-2 rounded-md bg-panel-inset border border-edge flex items-center justify-between">
-                <div>
-                  <div className="font-medium text-fg">{p.version}</div>
-                  <div className="text-[10px] text-fg-muted">{p.issue}</div>
-                </div>
-                <span className="font-mono font-medium text-fg-secondary">{p.score}</span>
-              </div>
-            ))}
-          </div>
-          <div className="pt-2 border-t border-subtle text-[11px] text-fg-muted">
-            Source: docs/FYP1_FINAL_RESULTS.md. Prompts are frozen in llm/prompts/.
-          </div>
-        </div>
-
-        <div className="bg-panel p-3.5 rounded-lg border border-edge space-y-2.5">
-          <div className="pb-2 border-b border-subtle">
-            <h3 className="text-xs font-semibold text-fg">Research Protocol</h3>
-            <p className="text-[11px] text-fg-muted mt-0.5">Pre-registered evaluation controls</p>
-          </div>
-          <div className="space-y-1.5 text-xs text-fg-secondary">
-            <div className="p-2 rounded-md bg-panel-inset border border-edge">
-              <div className="font-medium text-fg mb-0.5">Strict gate anti-cheat</div>
-              <p className="text-[11px]">Rules copying observed command fail with TOO_NARROW.</p>
-            </div>
-            <div className="p-2 rounded-md bg-panel-inset border border-edge">
-              <div className="font-medium text-fg mb-0.5">100% offline inference</div>
-              <p className="text-[11px]">Dell Precision 3680, RTX 4000 Ada 20GB. Zero cloud calls.</p>
-            </div>
-            <div className="p-2 rounded-md bg-panel-inset border border-edge">
-              <div className="font-medium text-fg mb-0.5">Clean Set 3 partition</div>
-              <p className="text-[11px]">Built and locked before testing. No prompt tuning on it.</p>
-            </div>
-          </div>
-          <div className="pt-2 border-t border-subtle text-[11px] text-fg-muted">
-            Supervised by Dr. Shahbaz Siddiqui, FAST-NUCES.
-          </div>
-        </div>
       </div>
     </div>
   );

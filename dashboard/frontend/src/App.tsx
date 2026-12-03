@@ -59,8 +59,8 @@ function App() {
       <Sidebar activeTab={activeTab} setActiveTab={navigateTab} />
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         <Header searchQuery={searchQuery} setSearchQuery={setSearchQuery} activeTab={activeTab} theme={theme} onToggleTheme={toggleTheme} />
-        <main className="flex-1 overflow-y-auto p-4 lg:p-6 w-full scroll-smooth">
-          <div className="w-full max-w-[1600px]">
+        <main className="flex-1 overflow-y-auto p-5 lg:p-8 w-full scroll-smooth">
+          <div className="w-full max-w-[1400px] mx-auto">
             {activeTab === 'overview' && <OverviewView onNavigateTab={navigateTab} onSelectRun={(folder) => setSelectedRunFolder(folder)} />}
             {activeTab === 'coverage' && <CoverageMatrixView onNavigateTab={navigateTab} onTestInGate={(data) => { setGateInitialData(data); navigateTab('gate'); }} searchFilter={searchQuery} />}
             {activeTab === 'runs' && <RunsView onNavigateTab={navigateTab} initialFolder={selectedRunFolder} searchFilter={searchQuery} />}

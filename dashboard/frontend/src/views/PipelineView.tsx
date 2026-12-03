@@ -175,7 +175,7 @@ export const PipelineView = () => {
   ];
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       {/* Stepper */}
       <div className="bg-panel p-3 rounded-lg border border-edge">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 text-xs">
@@ -190,12 +190,12 @@ export const PipelineView = () => {
                 completed ? 'bg-brand-muted border-brand-edge text-fg' :
                 'bg-panel-inset border-edge text-fg-secondary'
               }`}>
-                <div className={`w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 transition-colors ${
+                <div className={`w-5 h-5 rounded-full text-xs font-bold flex items-center justify-center shrink-0 transition-colors ${
                   completed || active ? 'bg-brand text-brand-fg' : 'bg-edge text-fg-muted'
                 }`}>{completed && !active ? '✓' : s.num}</div>
                 <div>
-                  <div className="font-semibold text-[11px]">{s.title}</div>
-                  <div className={`text-[10px] ${completed || active ? 'text-brand' : 'text-fg-muted'}`}>{s.detail}</div>
+                  <div className="font-semibold text-xs">{s.title}</div>
+                  <div className={`text-xs ${completed || active ? 'text-brand' : 'text-fg-muted'}`}>{s.detail}</div>
                 </div>
               </div>
             );
@@ -204,31 +204,31 @@ export const PipelineView = () => {
       </div>
 
       {/* Input + Output */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch min-h-[600px]">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         {/* Input */}
-        <div className="lg:col-span-5 bg-panel p-4 rounded-lg border border-edge flex flex-col justify-between">
+        <div className="lg:col-span-5 bg-panel p-5 rounded-lg border border-edge flex flex-col justify-between">
           <div className="space-y-3">
             <div className="pb-2.5 border-b border-subtle">
               <span className="text-xs font-semibold text-fg">Threat Report Input</span>
-              <span className="text-[10px] text-fg-muted ml-2">Step 1</span>
+              <span className="text-xs text-fg-muted ml-2">Step 1</span>
             </div>
 
             <div className="space-y-1.5">
-              <div className="text-[11px] text-fg-muted">Sample scenarios:</div>
+              <div className="text-xs text-fg-muted">Sample scenarios:</div>
               {Object.entries(samples).map(([key, s]) => (
                 <button key={key} onClick={() => setReportText(s.text)}
                   className="w-full text-left p-2 rounded-md border border-edge bg-panel-inset hover:bg-panel-hover hover:border-edge-hover transition-colors text-xs text-fg cursor-pointer">
                   <div className="flex items-center justify-between">
                     <span className="font-medium text-fg">{s.title}</span>
-                    <span className="text-[10px] font-mono text-brand bg-brand-muted px-1.5 py-0.5 rounded border border-brand-edge">{s.tid}</span>
+                    <span className="text-xs font-mono text-brand bg-brand-muted px-1.5 py-0.5 rounded border border-brand-edge">{s.tid}</span>
                   </div>
-                  <div className="text-[11px] text-fg-muted truncate mt-0.5">{s.desc}</div>
+                  <div className="text-xs text-fg-muted truncate mt-0.5">{s.desc}</div>
                 </button>
               ))}
             </div>
 
             <div>
-              <label className="text-[11px] text-fg-muted mb-1 block">Report text:</label>
+              <label className="text-xs text-fg-muted mb-1 block">Report text:</label>
               <textarea value={reportText} onChange={(e) => setReportText(e.target.value)}
                 className="w-full h-52 bg-panel-inset border border-edge rounded-md p-3 text-xs font-mono text-fg focus:border-brand focus:outline-none focus-visible:ring-1 focus-visible:ring-brand/40 resize-none leading-relaxed"
                 placeholder="Paste threat report text..." />
@@ -241,7 +241,7 @@ export const PipelineView = () => {
               <Sparkles className="w-3.5 h-3.5" />
               <span>{isLoading ? 'Running pipeline...' : 'Execute Pipeline'}</span>
             </button>
-            <div className="text-[10px] text-fg-muted text-center">
+            <div className="text-xs text-fg-muted text-center">
               Program-name matching | Frozen model and prompt via Ollama | pySigma gate
             </div>
           </div>
@@ -262,18 +262,18 @@ export const PipelineView = () => {
           )}
           {pipelineData && (<>
           {/* Extraction */}
-          <div className="bg-panel p-3.5 rounded-lg border border-edge">
+          <div className="bg-panel p-5 rounded-lg border border-edge">
             <div className="flex items-center justify-between pb-2 mb-2 border-b border-subtle">
               <div className="flex items-center gap-2">
-                <span className="w-5 h-5 rounded-full bg-brand text-brand-fg text-[11px] flex items-center justify-center font-bold">2</span>
+                <span className="w-5 h-5 rounded-full bg-brand text-brand-fg text-xs flex items-center justify-center font-bold">2</span>
                 <h3 className="text-xs font-semibold text-fg">Technique Extraction</h3>
               </div>
-              <span className="text-[11px] text-fg-muted">{pipelineData.extract_time}s</span>
+              <span className="text-xs text-fg-muted">{pipelineData.extract_time}s</span>
             </div>
             {pipelineData.status === 'no_technique' ? (
               <div className="p-2.5 rounded-md border text-xs bg-narrow-muted text-narrow border-narrow-edge">
                 <div className="font-semibold">No supported technique found</div>
-                <div className="text-[11px] mt-1 opacity-90">{pipelineData.verdict_explanation}</div>
+                <div className="text-xs mt-1 opacity-90">{pipelineData.verdict_explanation}</div>
               </div>
             ) : (
             <div className="space-y-1 p-2.5 rounded-md bg-panel-inset border border-edge text-xs font-mono">
@@ -295,20 +295,20 @@ export const PipelineView = () => {
 
           {/* IOC Extraction */}
           {pipelineData.iocs && (pipelineData.iocs.ipv4.length > 0 || pipelineData.iocs.domains.length > 0 || pipelineData.iocs.urls.length > 0 || pipelineData.iocs.hashes.length > 0) && (
-            <div className="bg-panel p-3.5 rounded-lg border border-edge">
+            <div className="bg-panel p-5 rounded-lg border border-edge">
               <div className="flex items-center justify-between pb-2 mb-2 border-b border-subtle">
                 <div className="flex items-center gap-2">
                   <Fingerprint className="w-4 h-4 text-brand" />
                   <h3 className="text-xs font-semibold text-fg">Extracted IOCs</h3>
                 </div>
-                <span className="text-[10px] text-fg-muted">
+                <span className="text-xs text-fg-muted">
                   {(pipelineData.iocs.ipv4.length + pipelineData.iocs.domains.length + pipelineData.iocs.urls.length + pipelineData.iocs.hashes.length)} indicators
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-2 text-xs">
                 {pipelineData.iocs.ipv4.length > 0 && (
                   <div className="p-2 rounded-md bg-panel-inset border border-edge">
-                    <div className="text-[10px] text-fg-muted font-semibold uppercase tracking-wider mb-1">IPv4 Addresses</div>
+                    <div className="text-xs text-fg-muted font-semibold uppercase tracking-wider mb-1">IPv4 Addresses</div>
                     {pipelineData.iocs.ipv4.map(ip => (
                       <div key={ip} className="font-mono text-fg select-all">{ip}</div>
                     ))}
@@ -316,7 +316,7 @@ export const PipelineView = () => {
                 )}
                 {pipelineData.iocs.domains.length > 0 && (
                   <div className="p-2 rounded-md bg-panel-inset border border-edge">
-                    <div className="text-[10px] text-fg-muted font-semibold uppercase tracking-wider mb-1">Domains</div>
+                    <div className="text-xs text-fg-muted font-semibold uppercase tracking-wider mb-1">Domains</div>
                     {pipelineData.iocs.domains.map(d => (
                       <div key={d} className="font-mono text-fg select-all">{d}</div>
                     ))}
@@ -324,7 +324,7 @@ export const PipelineView = () => {
                 )}
                 {pipelineData.iocs.urls.length > 0 && (
                   <div className="col-span-2 p-2 rounded-md bg-panel-inset border border-edge">
-                    <div className="text-[10px] text-fg-muted font-semibold uppercase tracking-wider mb-1">URLs</div>
+                    <div className="text-xs text-fg-muted font-semibold uppercase tracking-wider mb-1">URLs</div>
                     {pipelineData.iocs.urls.map(u => (
                       <div key={u} className="font-mono text-fg select-all break-all">{u}</div>
                     ))}
@@ -332,10 +332,10 @@ export const PipelineView = () => {
                 )}
                 {pipelineData.iocs.hashes.length > 0 && (
                   <div className="col-span-2 p-2 rounded-md bg-panel-inset border border-edge">
-                    <div className="text-[10px] text-fg-muted font-semibold uppercase tracking-wider mb-1">File Hashes</div>
+                    <div className="text-xs text-fg-muted font-semibold uppercase tracking-wider mb-1">File Hashes</div>
                     {pipelineData.iocs.hashes.map(h => (
                       <div key={h.value} className="flex items-center gap-2">
-                        <span className="text-[10px] px-1 py-0.5 rounded bg-brand-muted text-brand border border-brand-edge font-semibold uppercase">{h.type}</span>
+                        <span className="text-xs px-1 py-0.5 rounded bg-brand-muted text-brand border border-brand-edge font-semibold uppercase">{h.type}</span>
                         <span className="font-mono text-fg select-all break-all">{h.value}</span>
                       </div>
                     ))}
@@ -347,45 +347,45 @@ export const PipelineView = () => {
 
           {pipelineData.status !== 'no_technique' && (<>
           {/* Generated rule */}
-          <div className="bg-panel p-3.5 rounded-lg border border-edge">
+          <div className="bg-panel p-5 rounded-lg border border-edge">
             <div className="flex items-center justify-between pb-2 mb-2 border-b border-subtle">
               <div className="flex items-center gap-2">
-                <span className="w-5 h-5 rounded-full bg-brand text-brand-fg text-[11px] flex items-center justify-center font-bold">3</span>
+                <span className="w-5 h-5 rounded-full bg-brand text-brand-fg text-xs flex items-center justify-center font-bold">3</span>
                 <h3 className="text-xs font-semibold text-fg">
                   {pipelineData.rule_source === 'llm' ? 'Generated Sigma Rule' : 'Sigma Rule'}
                 </h3>
-                <span className={`text-[10px] px-1.5 py-0.5 rounded border font-medium ${
+                <span className={`text-xs px-1.5 py-0.5 rounded border font-medium ${
                   pipelineData.rule_source === 'llm' ? 'bg-brand-muted text-brand border-brand-edge' : 'bg-narrow-muted text-narrow border-narrow-edge'
                 }`}>{sourceLabel(pipelineData.rule_source)}</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <span className="text-[11px] text-fg-muted">{pipelineData.model}{pipelineData.gen_time ? ` | ${pipelineData.gen_time}s` : ''}</span>
+                <span className="text-xs text-fg-muted">{pipelineData.model}{pipelineData.gen_time ? ` | ${pipelineData.gen_time}s` : ''}</span>
                 <button onClick={handleCopyRule}
-                  className="px-2 py-0.5 rounded-md bg-panel-inset hover:bg-panel-hover border border-edge text-[10px] font-medium text-fg-secondary flex items-center gap-1 cursor-pointer">
+                  className="px-2 py-0.5 rounded-md bg-panel-inset hover:bg-panel-hover border border-edge text-xs font-medium text-fg-secondary flex items-center gap-1 cursor-pointer">
                   {copied ? <Check className="w-3 h-3 text-pass" /> : <Copy className="w-3 h-3" />}
                   <span>{copied ? 'Copied' : 'Copy'}</span>
                 </button>
               </div>
             </div>
-            <pre className="bg-code-bg p-3.5 rounded-lg text-code-fg text-xs font-mono overflow-x-auto select-all leading-relaxed min-h-[340px] border border-code-edge">
+            <pre className="bg-code-bg p-5 rounded-lg text-code-fg text-xs font-mono overflow-x-auto select-all leading-relaxed min-h-[340px] border border-code-edge">
               {pipelineData.rule_yaml}
             </pre>
           </div>
 
           {/* Validation */}
-          <div className="bg-panel p-3.5 rounded-lg border border-edge">
+          <div className="bg-panel p-5 rounded-lg border border-edge">
             <div className="flex items-center justify-between pb-2 mb-2 border-b border-subtle">
               <div className="flex items-center gap-2">
-                <span className="w-5 h-5 rounded-full bg-brand text-brand-fg text-[11px] flex items-center justify-center font-bold">4</span>
+                <span className="w-5 h-5 rounded-full bg-brand text-brand-fg text-xs flex items-center justify-center font-bold">4</span>
                 <h3 className="text-xs font-semibold text-fg">Gate Validation</h3>
               </div>
-              <span className={`text-[11px] font-mono font-semibold px-2 py-0.5 rounded border ${getVerdictStyle(pipelineData.verdict)}`}>
+              <span className={`text-xs font-mono font-semibold px-2 py-0.5 rounded border ${getVerdictStyle(pipelineData.verdict)}`}>
                 {pipelineData.verdict}
               </span>
             </div>
             <div className={`p-2.5 rounded-md border text-xs ${getVerdictStyle(pipelineData.verdict)}`}>
               <div className="font-semibold">Verdict: {pipelineData.verdict}</div>
-              <div className="text-[11px] mt-1 opacity-80">{pipelineData.verdict_explanation}</div>
+              <div className="text-xs mt-1 opacity-80">{pipelineData.verdict_explanation}</div>
             </div>
           </div>
           </>)}
@@ -396,11 +396,11 @@ export const PipelineView = () => {
       {/* STIX/TAXII Ingestion */}
       <div className="bg-panel rounded-lg border border-edge">
         <button onClick={() => { setTaxiiExpanded(!taxiiExpanded); if (!taxiiExpanded && taxiiStatus === 'unknown') checkTaxiiStatus(); }}
-          className="w-full flex items-center justify-between p-3.5 text-left cursor-pointer">
+          className="w-full flex items-center justify-between p-5 text-left cursor-pointer">
           <div className="flex items-center gap-2">
             <Server className="w-4 h-4 text-brand" />
             <span className="text-xs font-semibold text-fg">STIX/TAXII Structured Ingestion</span>
-            <span className={`text-[10px] px-1.5 py-0.5 rounded border font-medium ${
+            <span className={`text-xs px-1.5 py-0.5 rounded border font-medium ${
               taxiiStatus === 'connected' ? 'bg-pass-muted text-pass border-pass-edge' :
               taxiiStatus === 'unavailable' ? 'bg-critical-muted text-critical border-critical-edge' :
               taxiiStatus === 'checking' ? 'bg-brand-muted text-brand border-brand-edge animate-pulse' :
@@ -419,17 +419,17 @@ export const PipelineView = () => {
             {/* Actions row */}
             <div className="flex flex-wrap items-center gap-2">
               <button onClick={loadTaxiiGroups} disabled={taxiiGroupsLoading}
-                className="px-3 py-1.5 bg-brand hover:bg-brand-hover disabled:opacity-60 text-brand-fg font-semibold rounded-lg text-[11px] flex items-center gap-1.5 cursor-pointer transition-colors">
+                className="px-3 py-1.5 bg-brand hover:bg-brand-hover disabled:opacity-60 text-brand-fg font-semibold rounded-lg text-xs flex items-center gap-1.5 cursor-pointer transition-colors">
                 <Server className="w-3 h-3" />
                 {taxiiGroupsLoading ? 'Loading groups...' : 'Load Threat Groups'}
               </button>
               <button onClick={refreshLookup} disabled={taxiiRefreshing}
-                className="px-3 py-1.5 bg-panel-inset hover:bg-panel-hover border border-edge text-fg-secondary font-medium rounded-lg text-[11px] flex items-center gap-1.5 cursor-pointer transition-colors">
+                className="px-3 py-1.5 bg-panel-inset hover:bg-panel-hover border border-edge text-fg-secondary font-medium rounded-lg text-xs flex items-center gap-1.5 cursor-pointer transition-colors">
                 <RefreshCw className={`w-3 h-3 ${taxiiRefreshing ? 'animate-spin' : ''}`} />
                 {taxiiRefreshing ? 'Refreshing...' : 'Refresh ATT&CK Lookup'}
               </button>
               {taxiiRefreshMsg && (
-                <span className="text-[11px] text-fg-muted">{taxiiRefreshMsg}</span>
+                <span className="text-xs text-fg-muted">{taxiiRefreshMsg}</span>
               )}
             </div>
 
@@ -440,7 +440,7 @@ export const PipelineView = () => {
                   <input type="text" value={taxiiGroupFilter} onChange={e => setTaxiiGroupFilter(e.target.value)}
                     placeholder="Filter groups..."
                     className="bg-panel-inset border border-edge rounded-md px-2 py-1 text-xs text-fg focus:border-brand focus:outline-none w-48" />
-                  <span className="text-[10px] text-fg-muted">{taxiiGroups.length} groups from MITRE ATT&CK</span>
+                  <span className="text-xs text-fg-muted">{taxiiGroups.length} groups from MITRE ATT&CK</span>
                 </div>
                 <div className="max-h-[200px] overflow-y-auto rounded-lg border border-edge">
                   <table className="w-full text-xs">
@@ -466,7 +466,7 @@ export const PipelineView = () => {
                           <td className="px-2.5 py-1.5 text-right">
                             {g.supported > 0 && (
                               <button onClick={() => ingestGroup(g.group)}
-                                className="px-2 py-0.5 bg-brand-muted hover:bg-brand text-brand hover:text-brand-fg border border-brand-edge rounded text-[10px] font-semibold cursor-pointer transition-colors">
+                                className="px-2 py-0.5 bg-brand-muted hover:bg-brand text-brand hover:text-brand-fg border border-brand-edge rounded text-xs font-semibold cursor-pointer transition-colors">
                                 Ingest
                               </button>
                             )}
@@ -491,7 +491,7 @@ export const PipelineView = () => {
                     {taxiiIngestResult.total_techniques} techniques from ATT&CK,{' '}
                     <span className="text-pass font-semibold">{taxiiIngestResult.supported_techniques}</span> supported by our pipeline
                   </span>
-                  <span className={`text-[10px] px-1.5 py-0.5 rounded border font-medium ${
+                  <span className={`text-xs px-1.5 py-0.5 rounded border font-medium ${
                     taxiiIngestResult.source === 'taxii' ? 'bg-pass-muted text-pass border-pass-edge' : 'bg-narrow-muted text-narrow border-narrow-edge'
                   }`}>
                     {taxiiIngestResult.source === 'taxii' ? 'TAXII' : 'Local fallback'}
@@ -513,7 +513,7 @@ export const PipelineView = () => {
                           <td className="px-2.5 py-1.5 font-mono font-semibold text-brand">{t.id}</td>
                           <td className="px-2.5 py-1.5 text-fg-secondary truncate max-w-[200px]" title={t.name}>{t.name}</td>
                           <td className="px-2.5 py-1.5 text-center">
-                            {t.set ? <span className="text-[10px] px-1 rounded bg-panel-inset border border-edge text-fg-muted font-mono">S{t.set}</span> : <span className="text-fg-muted">-</span>}
+                            {t.set ? <span className="text-xs px-1 rounded bg-panel-inset border border-edge text-fg-muted font-mono">S{t.set}</span> : <span className="text-fg-muted">-</span>}
                           </td>
                           <td className="px-2.5 py-1.5 text-center">
                             <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-semibold border ${
@@ -528,28 +528,13 @@ export const PipelineView = () => {
               </div>
             )}
 
-            <p className="text-[10px] text-fg-muted leading-relaxed">
+            <p className="text-xs text-fg-muted leading-relaxed">
               Pulls threat group profiles from MITRE's ATT&CK TAXII 2.1 server.
               Shows which of their techniques our pipeline has synthetic logs for.
               The local ATT&CK lookup is the fallback when the server is unreachable.
             </p>
           </div>
         )}
-      </div>
-
-      {/* Architecture cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 w-full">
-        {[
-          { stage: 'TTP Extraction', title: 'Threat ingestion', desc: 'Finds one of the 44 supported programs (for example whoami.exe) in the report and takes its command line. Text with no supported program gets no rule. STIX/TAXII maps threat groups to techniques.' },
-          { stage: 'LLM Rule Generation', title: 'Sigma drafting', desc: 'The frozen model and prompt from FROZEN.md (qwen2.5-coder:14b, prompt v3b) draft the rule through local Ollama. If Ollama is not running, the stored SigmaHQ reference rule is shown and labelled.' },
-          { stage: 'Multi-Point Validation', title: 'Synthetic log test', desc: 'Translates Sigma to SQLite, runs against shown attacks, hidden variants, and benign baselines.' },
-        ].map((c) => (
-          <div key={c.stage} className="bg-panel p-3.5 rounded-lg border border-edge">
-            <div className="text-[10px] text-fg-muted mb-1">{c.stage}</div>
-            <div className="text-xs font-semibold text-fg mb-1">{c.title}</div>
-            <p className="text-[11px] text-fg-secondary leading-relaxed">{c.desc}</p>
-          </div>
-        ))}
       </div>
     </div>
   );

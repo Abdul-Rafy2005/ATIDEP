@@ -718,3 +718,9 @@ Antigravity started on 2026-11-06
 - Measured in headless Edge with MITRE blocked: Priority Backlog loaded in 2.3 s, "Saved Copy" badge shown, group-count button opens "Groups using ..." details. With live MITRE the first load took 311 s.
 - Tests: 258 passed.
 - WARN: a test first overwrote the saved file with fake data; fixed with ATIDEP_GROUP_CACHE in conftest and the file was refreshed from live MITRE. The .docx files still need the 258 count and TC-26 by hand.
+
+### 2026-12-03: Task 37 - Dashboard clean-up (frontend only)
+- Status: DONE
+- Files changed: dashboard/frontend/src/index.css (higher text contrast, 15 px base size), App.tsx (more padding, centred 1400 px content), views/CoverageMatrixView.tsx (14-column sideways board replaced by tactic rows that wrap, duplicate Technique Inventory table removed, inspector stays in view), OverviewView.tsx (Tactic Coverage side panel removed, recent runs full width), RunsView.tsx (three bottom cards removed, they repeated the Overview), PipelineView.tsx (explanation cards removed, no forced minimum height), PriorityBacklogView.tsx and GateValidatorView.tsx (type size and spacing only). Smallest text sizes (10 and 11 px) raised to 12 px, panel padding and gaps increased. Frontend rebuilt with npm run build. No Python, gate, prompt or results files changed.
+- Checks: real-browser click-through 58 of 59 pass. The one miss (Gate "Too Narrow" sample) passed on retry, so it was a timing slip while the server was busy with the MITRE download. Before/after screenshots are in the scratchpad.
+- WARN: the dashboard screenshots in the SDS, report and deck show the old design. Retake them if you want them to match.

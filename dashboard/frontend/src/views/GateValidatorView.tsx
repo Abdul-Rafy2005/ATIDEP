@@ -183,18 +183,18 @@ export const GateValidatorView = ({ initialData }: GateValidatorViewProps = {}) 
   ];
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       {/* Top bar */}
       <div className="bg-panel p-3 rounded-lg border border-edge flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-sm font-semibold text-fg">Validation Gate Workbench</h2>
-          <p className="text-[11px] text-fg-muted">Test Sigma rules with pySigma on synthetic Sysmon events: process creation, registry, file creation and network connection</p>
+          <p className="text-xs text-fg-muted">Test Sigma rules with pySigma on synthetic Sysmon events: process creation, registry, file creation and network connection</p>
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] text-fg-muted mr-1">Samples:</span>
+          <span className="text-xs text-fg-muted mr-1">Samples:</span>
           {Object.entries(samples).map(([key, s]) => (
             <button key={key} onClick={() => loadSample(key)}
-              className="px-2 py-1 rounded-md bg-panel-inset hover:bg-panel-hover border border-edge text-[11px] font-medium text-fg-secondary transition-colors cursor-pointer">
+              className="px-2 py-1 rounded-md bg-panel-inset hover:bg-panel-hover border border-edge text-xs font-medium text-fg-secondary transition-colors cursor-pointer">
               {s.name}
             </button>
           ))}
@@ -204,58 +204,58 @@ export const GateValidatorView = ({ initialData }: GateValidatorViewProps = {}) 
       {/* Editor + Validator */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch min-h-[600px]">
         {/* YAML Editor */}
-        <div className="bg-panel p-4 rounded-lg border border-edge flex flex-col justify-between">
+        <div className="bg-panel p-5 rounded-lg border border-edge flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-subtle">
               <div className="flex items-center gap-2">
                 <Terminal className="w-4 h-4 text-brand" />
                 <span className="text-xs font-semibold text-fg">Detection Logic Editor</span>
-                <span className="text-[10px] text-fg-muted">(Sigma YAML)</span>
+                <span className="text-xs text-fg-muted">(Sigma YAML)</span>
               </div>
               <div className="flex items-center gap-2">
                 <button onClick={handleCopy}
-                  className="px-2 py-1 text-[11px] font-medium text-fg-secondary hover:text-fg bg-panel-inset rounded-md border border-edge flex items-center gap-1 cursor-pointer">
+                  className="px-2 py-1 text-xs font-medium text-fg-secondary hover:text-fg bg-panel-inset rounded-md border border-edge flex items-center gap-1 cursor-pointer">
                   {copied ? <Check className="w-3 h-3 text-pass" /> : <Copy className="w-3 h-3" />}
                   <span>{copied ? 'Copied' : 'Copy'}</span>
                 </button>
                 <button onClick={() => setRuleYaml('')}
-                  className="px-2 py-1 text-[11px] text-fg-muted hover:text-fg-secondary cursor-pointer">
+                  className="px-2 py-1 text-xs text-fg-muted hover:text-fg-secondary cursor-pointer">
                   Clear
                 </button>
               </div>
             </div>
 
             <textarea value={ruleYaml} onChange={(e) => setRuleYaml(e.target.value)}
-              className="w-full h-[460px] bg-code-bg border border-code-edge rounded-lg p-3.5 text-xs font-mono text-code-fg focus:border-brand focus:outline-none focus-visible:ring-1 focus-visible:ring-brand/40 resize-none leading-relaxed placeholder:text-code-muted"
+              className="w-full h-[460px] bg-code-bg border border-code-edge rounded-lg p-5 text-xs font-mono text-code-fg focus:border-brand focus:outline-none focus-visible:ring-1 focus-visible:ring-brand/40 resize-none leading-relaxed placeholder:text-code-muted"
               placeholder="Paste or write Sigma detection rule YAML..." />
           </div>
 
-          <div className="pt-2.5 border-t border-subtle flex items-center justify-between text-[11px] text-fg-muted font-mono">
+          <div className="pt-2.5 border-t border-subtle flex items-center justify-between text-xs text-fg-muted font-mono">
             <span>UTF-8 YAML</span>
             <span>pySigma 2.x</span>
           </div>
         </div>
 
         {/* Validator */}
-        <div className="bg-panel p-4 rounded-lg border border-edge flex flex-col justify-between space-y-3">
+        <div className="bg-panel p-5 rounded-lg border border-edge flex flex-col justify-between space-y-3">
           <div className="space-y-3">
             <div className="flex items-center justify-between pb-2.5 border-b border-subtle">
               <h3 className="text-xs font-semibold text-fg">Test Parameters</h3>
-              <span className="text-[10px] text-brand bg-brand-muted px-2 py-0.5 rounded-md border border-brand-edge font-medium">
+              <span className="text-xs text-brand bg-brand-muted px-2 py-0.5 rounded-md border border-brand-edge font-medium">
                 pySigma SQLite
               </span>
             </div>
 
             <div className="grid grid-cols-2 gap-2.5">
               <div>
-                <label className="text-[10px] text-fg-muted mb-1 block">Test set</label>
+                <label className="text-xs text-fg-muted mb-1 block">Test set</label>
                 <select value={selectedSet} onChange={(e) => setSelectedSet(e.target.value)}
                   className="w-full bg-panel-inset border border-edge rounded-md px-2 py-1.5 text-xs text-fg font-medium focus:border-brand focus:outline-none">
                   {SET_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
                 </select>
               </div>
               <div>
-                <label className="text-[10px] text-fg-muted mb-1 block">Technique</label>
+                <label className="text-xs text-fg-muted mb-1 block">Technique</label>
                 <input type="text" value={techniqueId} onChange={(e) => setTechniqueId(e.target.value)}
                   list="gate-technique-options"
                   className="w-full bg-panel-inset border border-edge rounded-md px-2 py-1.5 text-xs text-fg font-mono font-medium focus:border-brand focus:outline-none" />
@@ -281,13 +281,13 @@ export const GateValidatorView = ({ initialData }: GateValidatorViewProps = {}) 
                     item.pass ? 'bg-pass-muted text-pass border-pass-edge' : 'bg-critical-muted text-critical border-critical-edge'
                   }`}>
                     <span className="font-medium flex items-center gap-2">
-                      <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 ${
+                      <span className={`w-4 h-4 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
                         !hasRun ? 'bg-edge text-fg-muted' :
                         item.pass ? 'bg-pass text-pass-muted' : 'bg-critical text-critical-muted'
                       }`}>{!hasRun ? '-' : item.pass ? '✓' : '✗'}</span>
                       {item.label}
                     </span>
-                    <span className="font-mono font-semibold text-[11px]">{!hasRun ? 'NOT RUN' : item.pass ? item.passText : item.failText}</span>
+                    <span className="font-mono font-semibold text-xs">{!hasRun ? 'NOT RUN' : item.pass ? item.passText : item.failText}</span>
                   </div>
                 ))}
               </div>
@@ -352,7 +352,7 @@ export const GateValidatorView = ({ initialData }: GateValidatorViewProps = {}) 
                     setExportCopied(true);
                     setTimeout(() => setExportCopied(false), 2000);
                   }}
-                    className="absolute top-2 right-2 px-2 py-0.5 text-[10px] font-medium text-fg-secondary hover:text-fg bg-panel-inset rounded border border-edge flex items-center gap-1 cursor-pointer">
+                    className="absolute top-2 right-2 px-2 py-0.5 text-xs font-medium text-fg-secondary hover:text-fg bg-panel-inset rounded border border-edge flex items-center gap-1 cursor-pointer">
                     {exportCopied ? <Check className="w-2.5 h-2.5 text-pass" /> : <Copy className="w-2.5 h-2.5" />}
                     <span>{exportCopied ? 'Copied' : 'Copy'}</span>
                   </button>
@@ -361,7 +361,7 @@ export const GateValidatorView = ({ initialData }: GateValidatorViewProps = {}) 
             </div>
           </div>
 
-          <div className="pt-2.5 border-t border-subtle text-[11px] text-fg-muted font-mono text-center">
+          <div className="pt-2.5 border-t border-subtle text-xs text-fg-muted font-mono text-center">
             Engine: SQLite in-memory table
           </div>
         </div>

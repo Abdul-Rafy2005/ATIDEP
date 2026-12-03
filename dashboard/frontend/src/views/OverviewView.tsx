@@ -100,7 +100,7 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
     .join(' ');
 
   return (
-    <div className="w-full space-y-4">
+    <div className="w-full space-y-6">
       {/* Project header */}
       <div className="rounded-xl bg-brand-muted border border-brand-edge p-5 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-brand/5 to-transparent pointer-events-none" />
@@ -113,7 +113,7 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
             {metrics.total_techniques} process creation techniques{radarTactics.length ? ` across ${radarTactics.length} MITRE ATT&CK tactics` : ''}, evaluated locally on Ollama.
           </p>
           {offline && (
-            <p className="text-[11px] text-warn mt-1.5">The ATIDEP API is not reachable, so these numbers are a saved snapshot. Start it with: python dashboard/app.py</p>
+            <p className="text-xs text-warn mt-1.5">The ATIDEP API is not reachable, so these numbers are a saved snapshot. Start it with: python dashboard/app.py</p>
           )}
           <div className="flex gap-2.5 mt-4">
             <button onClick={() => onNavigateTab('pipeline')}
@@ -129,7 +129,7 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
       </div>
 
       {/* KPI metrics */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
         <MetricCard label="Techniques tracked" value={metrics.total_techniques} detail="Across sets 1, 2, and 3" className={loading ? 'animate-pulse' : ''} />
         <MetricCard label="Strict verified" value={metrics.covered} detail="One configuration passed all repeats" className={loading ? 'animate-pulse' : ''} />
         <MetricCard label="Coverage rate" value={`${metrics.coverage_pct}%`} detail="Of tracked techniques" className={loading ? 'animate-pulse' : ''} />
@@ -138,11 +138,11 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
 
       {/* Radar + Benchmark */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 w-full">
-        <div className="lg:col-span-7 bg-panel p-4 rounded-lg border border-edge">
+        <div className="lg:col-span-7 bg-panel p-5 rounded-lg border border-edge">
           <div className="flex items-center justify-between pb-2.5 border-b border-subtle">
             <div>
               <h2 className="text-sm font-semibold text-fg">MITRE ATT&CK Tactic Coverage</h2>
-              <p className="text-[11px] text-fg-muted">Share of each tactic's tracked techniques that are covered (coverage template definition)</p>
+              <p className="text-xs text-fg-muted">Share of each tactic's tracked techniques that are covered (coverage template definition)</p>
             </div>
           </div>
 
@@ -209,9 +209,9 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
               </svg>
             </div>
 
-            <div className="md:col-span-5 bg-panel-inset p-3.5 rounded-lg border border-edge space-y-2.5">
+            <div className="md:col-span-5 bg-panel-inset p-5 rounded-lg border border-edge space-y-2.5">
               <div className="pb-2 border-b border-subtle">
-                <div className="text-[10px] text-fg-muted">Selected tactic</div>
+                <div className="text-xs text-fg-muted">Selected tactic</div>
                 <div className="text-sm font-semibold text-fg mt-0.5">
                   {selectedTactic.id} <span className="font-normal text-fg-secondary">({selectedTactic.name})</span>
                 </div>
@@ -227,21 +227,21 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
                   <span className="font-mono font-semibold text-fg">{selectedTactic.coveredCount}/{selectedTactic.totalCount}</span>
                 </div>
                 <div className="pt-1">
-                  <div className="text-[10px] text-fg-muted mb-1">Techniques</div>
-                  <div className="font-mono text-[11px] text-fg-secondary bg-panel p-2 rounded border border-edge break-words">
+                  <div className="text-xs text-fg-muted mb-1">Techniques</div>
+                  <div className="font-mono text-xs text-fg-secondary bg-panel p-2 rounded border border-edge break-words">
                     {selectedTactic.techniques}
                   </div>
                 </div>
               </div>
 
-              <div className="text-[10px] text-fg-muted">
+              <div className="text-xs text-fg-muted">
                 Click any tactic on the radar to inspect. A technique can belong to more than one tactic.
               </div>
             </div>
           </div>
           )}
 
-          <div className="pt-2.5 border-t border-subtle flex items-center justify-between text-[11px] text-fg-muted">
+          <div className="pt-2.5 border-t border-subtle flex items-center justify-between text-xs text-fg-muted">
             <span>{peaks.length ? `Highest: ${peaks.map(p => `${p.name} (${p.coverage}%)`).join(', ')}` : ''}</span>
             <button onClick={() => onNavigateTab('coverage')}
               className="text-brand hover:text-brand-hover font-medium cursor-pointer">
@@ -251,11 +251,11 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
         </div>
 
         {/* Set 3 Benchmark */}
-        <div className="lg:col-span-5 bg-panel p-4 rounded-lg border border-edge flex flex-col justify-between">
+        <div className="lg:col-span-5 bg-panel p-5 rounded-lg border border-edge flex flex-col justify-between">
           <div>
             <div className="pb-2.5 border-b border-subtle">
               <h2 className="text-sm font-semibold text-fg">Set 3 Locked Test Results</h2>
-              <p className="text-[11px] text-fg-muted">Strict pass rate across prompt revisions (60 trials each)</p>
+              <p className="text-xs text-fg-muted">Strict pass rate across prompt revisions (60 trials each)</p>
             </div>
 
             <div className="py-4 space-y-3.5">
@@ -282,7 +282,7 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
             </div>
           </div>
 
-          <div className="pt-2.5 border-t border-subtle text-[11px] text-fg-muted">
+          <div className="pt-2.5 border-t border-subtle text-xs text-fg-muted">
             Primary (14b v3b): 57/60 strict pass, zero syntax failures
           </div>
         </div>
@@ -290,14 +290,14 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
 
       {/* Runs table + Tactic coverage */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 w-full">
-        <div className="lg:col-span-8 bg-panel rounded-lg border border-edge overflow-hidden flex flex-col">
+        <div className="lg:col-span-12 bg-panel rounded-lg border border-edge overflow-hidden flex flex-col">
           <div className="p-3.5 border-b border-subtle flex items-center justify-between">
             <div>
               <h2 className="text-sm font-semibold text-fg">Recent Evaluation Runs</h2>
-              <p className="text-[11px] text-fg-muted">Model evaluation batches verified against the synthetic gate</p>
+              <p className="text-xs text-fg-muted">Model evaluation batches verified against the synthetic gate</p>
             </div>
             <button onClick={() => onNavigateTab('runs')}
-              className="text-[11px] font-medium text-brand hover:text-brand-hover cursor-pointer">
+              className="text-xs font-medium text-brand hover:text-brand-hover cursor-pointer">
               View all
             </button>
           </div>
@@ -319,14 +319,14 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
                   <tr key={i}
                     onClick={() => { if (onSelectRun) onSelectRun(r.folder); onNavigateTab('runs'); }}
                     className="hover:bg-panel-hover cursor-pointer transition-colors">
-                    <td className="py-2 px-3 font-mono font-medium text-fg text-[11px]">{r.folder}</td>
+                    <td className="py-2 px-3 font-mono font-medium text-fg text-xs">{r.folder}</td>
                     <td className="py-2 px-3 text-fg-secondary">Set {r.set}</td>
                     <td className="py-2 px-3 text-brand font-medium">{r.prompt}</td>
                     <td className="py-2 px-3 text-fg-secondary truncate max-w-[120px]">{r.models.map(m => m.replace('qwen2.5-coder:', '')).join(', ')}</td>
                     <td className="py-2 px-3 font-mono font-medium text-fg">{r.strict_pass}/{r.total}</td>
                     <td className={`py-2 px-3 font-mono ${r.syntax_errors > 0 ? 'text-critical font-semibold' : 'text-fg-muted'}`}>{r.syntax_errors}</td>
                     <td className="py-2 px-3">
-                      <span className={`px-1.5 py-0.5 rounded text-[10px] font-semibold border ${getRoleBadgeStyle(r.label)}`}>
+                      <span className={`px-1.5 py-0.5 rounded text-xs font-semibold border ${getRoleBadgeStyle(r.label)}`}>
                         {r.label}
                       </span>
                     </td>
@@ -334,27 +334,6 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
                 ))}
               </tbody>
             </table>
-          </div>
-        </div>
-
-        <div className="lg:col-span-4 bg-panel p-4 rounded-lg border border-edge">
-          <div className="mb-2.5 pb-2 border-b border-subtle">
-            <h2 className="text-sm font-semibold text-fg">Tactic Coverage</h2>
-            <p className="text-[11px] text-fg-muted">Top 5 tactics by coverage</p>
-          </div>
-          <div className="space-y-3 text-xs">
-            {radarTactics.length === 0 && <div className="text-fg-muted">Not available (API not reachable).</div>}
-            {[...radarTactics].sort((a, b) => b.coverage - a.coverage || b.totalCount - a.totalCount).slice(0, 5).map((t) => (
-              <div key={t.id}>
-                <div className="flex justify-between text-fg-secondary mb-1">
-                  <span>{t.name}</span>
-                  <span className="font-mono font-medium text-fg">{t.coveredCount}/{t.totalCount} ({t.coverage}%)</span>
-                </div>
-                <div className="w-full bg-panel-inset rounded-full h-1.5 overflow-hidden">
-                  <div className="bg-brand h-1.5 rounded-full" style={{ width: `${t.coverage}%` }}></div>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </div>
