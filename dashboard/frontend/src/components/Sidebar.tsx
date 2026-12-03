@@ -29,7 +29,7 @@ const navItems = [
 export const Sidebar = ({ activeTab, setActiveTab, open = true }: SidebarProps) => {
   if (!open) return null;
   return (
-    <aside className="w-64 bg-sidebar text-sidebar-foreground border-r border-sidebar-border flex flex-col select-none shrink-0 h-screen sticky top-0">
+    <aside className="w-64 bg-sidebar text-sidebar-foreground border border-sidebar-border rounded-2xl flex flex-col select-none shrink-0 h-full overflow-hidden">
       {/* Brand */}
       <div className="px-4 pt-5 pb-4 flex items-center gap-3">
         <div className="w-10 h-10 rounded-xl bg-zinc-100 text-zinc-900 flex items-center justify-center shrink-0">

@@ -13,6 +13,9 @@ interface RadarTacticData {
   id: string;
   name: string;
   coverage: number;
+  threat: number | null;
+  threatAvg: number | null;
+  threatDate: string | null;
   coveredCount: number;
   totalCount: number;
   techniques: string;
@@ -24,6 +27,9 @@ interface TacticApiRow {
   total: number;
   covered: number;
   coverage_pct: number;
+  threat_pct?: number | null;
+  threat_avg_pct?: number | null;
+  threat_groups_saved?: string | null;
   techniques?: string[];
 }
 
@@ -66,6 +72,9 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
           id: t.tactic_id,
           name: t.tactic_name,
           coverage: t.coverage_pct,
+          threat: t.threat_pct ?? null,
+          threatAvg: t.threat_avg_pct ?? null,
+          threatDate: t.threat_groups_saved ?? null,
           coveredCount: t.covered,
           totalCount: t.total,
           techniques: (t.techniques || []).join(', '),
@@ -94,6 +103,11 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
     const r = maxR + 32;
     return { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle) };
   };
+
+  const hasThreat = radarTactics.length > 0 && radarTactics.every(t => t.threat !== null);
+  const threatPoints = radarTactics
+    .map((t, i) => { const { x, y } = getCoordinates(t.threat ?? 0, i); return `${x},${y}`; })
+    .join(' ');
 
   const coveragePoints = radarTactics
     .map((t, i) => { const { x, y } = getCoordinates(t.coverage, i); return `${x},${y}`; })
@@ -175,6 +189,7 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
                 <text x={cx + 3} y={cy - maxR * 0.75 - 2} fontSize="9" fill="var(--fg-muted)" fontFamily="monospace" textAnchor="start">75%</text>
                 <text x={cx + 3} y={cy - 3} fontSize="9" fill="var(--fg-muted)" fontFamily="monospace" textAnchor="start">0%</text>
 
+                {hasThreat && <polygon points={threatPoints} fill="var(--critical)" fillOpacity="0.14" stroke="var(--critical)" strokeWidth="1.5" strokeDasharray="4 3" />}
                 <polygon points={coveragePoints} fill="var(--brand)" fillOpacity="0.18" stroke="var(--brand)" strokeWidth="1.5" />
 
                 {radarTactics.map((t, i) => {
@@ -226,6 +241,12 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
                   <span className="text-fg-muted">Techniques</span>
                   <span className="font-mono font-semibold text-fg">{selectedTactic.coveredCount}/{selectedTactic.totalCount}</span>
                 </div>
+                {selectedTactic.threatAvg !== null && (
+                  <div className="flex justify-between items-center py-0.5" title={`Average share of the MITRE groups in the saved data (${selectedTactic.threatDate}) that use one of our tracked techniques in this tactic`}>
+                    <span className="text-fg-muted">Threat usage</span>
+                    <span className="font-mono font-semibold text-critical">{selectedTactic.threatAvg}% of groups</span>
+                  </div>
+                )}
                 <div className="pt-1">
                   <div className="text-xs text-fg-muted mb-1">Techniques</div>
                   <div className="font-mono text-xs text-fg-secondary bg-panel p-2 rounded border border-edge break-words">
@@ -234,6 +255,12 @@ export const OverviewView = ({ onNavigateTab, onSelectRun }: OverviewViewProps) 
                 </div>
               </div>
 
+              {hasThreat && (
+                <div className="space-y-1 text-xs text-fg-secondary">
+                  <div className="flex items-start gap-2"><span className="w-3 h-0.5 bg-brand shrink-0 mt-1.5" /> Our coverage: techniques with a PASS rule</div>
+                  <div className="flex items-start gap-2"><span className="w-3 border-t-2 border-dashed border-critical shrink-0 mt-1.5" /> Threat usage: share of MITRE groups using our techniques here, scaled so the highest tactic is 100%</div>
+                </div>
+              )}
               <div className="text-xs text-fg-muted">
                 Click any tactic on the radar to inspect. A technique can belong to more than one tactic.
               </div>

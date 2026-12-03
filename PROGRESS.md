@@ -744,3 +744,14 @@ Antigravity started on 2026-11-06
 - How the samples were chosen: all 44 techniques were run once through the live pipeline (qwen2.5-coder:14b, prompt v3b, 3 Dec 2026): 31 PASS, 9 TOO_NARROW, 2 NOISY, 2 MISSED_SHOWN. Samples cover all four verdicts: PASS (T1033, T1047), NOISY (T1547.001, T1053.005), TOO_NARROW (T1003.001, T1021.002, T1136.001, T1489), MISSED_SHOWN (T1218.008, T1482). Nothing was tuned to get a verdict.
 - Browser check: each of the 10 samples was run; the verdict matched its tag. Sample 10 first gave TOO_NARROW because a full stop at the end of my wording changed the extracted command, so I used the wording that was measured. Random text with no supported program gives "No supported technique found".
 - WARN: the tags are one run on one day with one model setup. Pasted text can give a different verdict, and a different wording of the same command can change the result.
+
+### 2026-12-03: Task 41 - Rounded floating sidebar
+- Status: DONE. Files: dashboard/frontend/src/App.tsx, components/Sidebar.tsx. The sidebar and the main area are now rounded panels set in from the window edge, as in the reference screenshot. Frontend rebuilt. Checked by screenshot of the Overview only.
+
+### 2026-12-03: Task 42 - Second shape on the Overview radar (threat usage)
+- Status: DONE
+- Why: an earlier radar had a red second shape, but its values were hard-coded and made up, so it was removed on 2 Dec (Task 29). The second shape is now built from real data.
+- Meaning: for each tactic, the average share of the 174 MITRE groups (saved data in data/groups_cache.json, saved 3 Dec 2026) that use one of our tracked techniques in that tactic. Drawn relative to the highest tactic (Command and Control = 100%) so it fits the 0 to 100 axis. The panel on the right also shows the raw percentage, for example Execution 17.2% of groups.
+- Files: dashboard/data_loader.py (load_tactic_coverage adds threat_avg_pct, threat_pct, threat_groups_saved; None when the file is missing, no network call), dashboard/frontend/src/views/OverviewView.tsx (red dashed shape, legend, inspector row), tests/test_tactic_threat.py (3 tests). Frontend rebuilt.
+- Tests: 261 passed (was 258).
+- WARN: the saved group file is MITRE data from 3 Dec 2026 and does not update by itself (it refreshes when the Priority Backlog gets live data). The relative scaling hides absolute size, which is why the raw percentage is shown beside it. Docs (README, SRS, SDS, report) still say 258 tests and describe the radar with one series.

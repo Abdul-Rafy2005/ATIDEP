@@ -317,6 +317,20 @@ def load_tactic_coverage():
             if tech["best_verdict"] == "PASS":
                 tactic_stats[tactic]["covered"] += 1
 
+    # Threat usage: how many MITRE groups use the techniques we track, from the saved group data
+    # (data/groups_cache.json). No network call. None when the file is missing.
+    groups, groups_saved = None, None
+    try:
+        from export.prioritisation import _load_group_cache
+        groups, groups_saved = _load_group_cache()
+    except Exception:
+        groups = None
+    users = {}
+    if groups:
+        for g, tids in groups.items():
+            for t in tids:
+                users[t] = users.get(t, 0) + 1
+
     result = []
     for tactic_name, stats in sorted(tactic_stats.items(),
                                       key=lambda x: TACTIC_NAME_TO_ID.get(x[0], "")):
@@ -329,7 +343,14 @@ def load_tactic_coverage():
             "covered": stats["covered"],
             "coverage_pct": pct,
             "techniques": sorted(stats["techniques"]),
+            "threat_avg_pct": (round(100 * sum(users.get(t, 0) for t in stats["techniques"])
+                                     / len(stats["techniques"]) / len(groups), 1) if groups and stats["techniques"] else None),
+            "threat_groups_saved": groups_saved,
         })
+    peak = max((r["threat_avg_pct"] or 0 for r in result), default=0)
+    for r in result:
+        # Relative to the tactic with the most group usage, so the second shape fits the same 0 to 100 axis.
+        r["threat_pct"] = round(100 * r["threat_avg_pct"] / peak, 1) if peak and r["threat_avg_pct"] is not None else None
     return result
 
 

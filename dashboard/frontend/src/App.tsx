@@ -56,9 +56,9 @@ function App() {
   const toggleTheme = useCallback(() => setTheme(t => t === 'dark' ? 'light' : 'dark'), []);
 
   return (
-    <div className="flex h-screen w-full bg-background text-foreground font-sans antialiased overflow-hidden">
+    <div className="flex h-screen w-full bg-panel text-foreground font-sans antialiased overflow-hidden p-2 gap-2">
       <Sidebar activeTab={activeTab} setActiveTab={navigateTab} open={sidebarOpen} />
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden rounded-2xl bg-background border border-edge">
         <Header searchQuery={searchQuery} setSearchQuery={setSearchQuery} activeTab={activeTab} theme={theme} onToggleTheme={toggleTheme} onToggleSidebar={() => setSidebarOpen(o => !o)} />
         <main className="flex-1 overflow-y-auto p-5 lg:p-8 w-full scroll-smooth">
           <div className="w-full max-w-[1400px] mx-auto">

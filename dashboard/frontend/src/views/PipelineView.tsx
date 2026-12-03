@@ -2,9 +2,8 @@ import { useState } from 'react';
 import type { PipelineExecutionResult } from '../types';
 import { Copy, Check, Sparkles, Server, RefreshCw, ChevronDown, ChevronUp, Fingerprint } from 'lucide-react';
 import { getVerdictStyle } from '../components/ui/verdict-style';
-import { VerdictBadge } from '../components/ui/verdict-badge';
 
-// 'seen' is the verdict the pipeline gave on 3 December 2026 (qwen2.5-coder:14b, prompt v3b). Pasted text can differ.
+// 'seen' is the verdict the pipeline gave on 3 December 2026 (qwen2.5-coder:14b, prompt v3b). It is kept for our notes and is not shown on screen.
 const samples: Record<number, { title: string; text: string; tid: string; desc: string; seen?: string }> = {
   1: {
     seen: 'NOISY',
@@ -268,7 +267,7 @@ export const PipelineView = () => {
             </div>
 
             <div className="space-y-1.5">
-              <div className="text-xs text-fg-muted">Sample scenarios (the tag is the verdict seen on 3 December 2026):</div>
+              <div className="text-xs text-fg-muted">Sample scenarios:</div>
               <div className="space-y-1.5 max-h-80 overflow-y-auto pr-1">
               {Object.entries(samples).map(([key, s]) => (
                 <button key={key} onClick={() => setReportText(s.text)}
@@ -276,7 +275,6 @@ export const PipelineView = () => {
                   <div className="flex items-center justify-between">
                     <span className="font-medium text-fg">{s.title}</span>
                     <span className="flex items-center gap-1.5">
-                      {s.seen && <VerdictBadge verdict={s.seen} />}
                       <span className="text-xs font-mono text-brand bg-brand-muted px-1.5 py-0.5 rounded border border-brand-edge">{s.tid}</span>
                     </span>
                   </div>
