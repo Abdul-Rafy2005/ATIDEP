@@ -11,6 +11,10 @@ interface BacklogEntry {
   in_pipeline: boolean;
   covered: boolean;
   set: number | null;
+  recent_campaigns?: number;
+  campaign_names?: string[];
+  effort?: 'low' | 'medium' | 'high' | null;
+  priority_score?: number;
 }
 
 interface BacklogData {
@@ -20,12 +24,13 @@ interface BacklogData {
   total_groups: number;
   our_techniques: number;
   covered: number;
+  campaign_cutoff?: string | null;
   backlog: BacklogEntry[];
 }
 
 type FilterMode = 'all' | 'uncovered' | 'in_pipeline';
 // 'priority' keeps the server's order: uncovered pipeline techniques first, then by group count.
-type SortField = 'priority' | 'group_count' | 'id' | 'name';
+type SortField = 'priority' | 'group_count' | 'id' | 'name' | 'recent_campaigns' | 'priority_score';
 
 export const PriorityBacklogView = () => {
   const [data, setData] = useState<BacklogData | null>(null);
@@ -75,6 +80,8 @@ export const PriorityBacklogView = () => {
     copy.sort((a, b) => {
       const cmp =
         sortField === 'group_count' ? a.group_count - b.group_count :
+        sortField === 'recent_campaigns' ? (a.recent_campaigns ?? 0) - (b.recent_campaigns ?? 0) :
+        sortField === 'priority_score' ? (a.priority_score ?? 0) - (b.priority_score ?? 0) :
         sortField === 'id' ? a.id.localeCompare(b.id) :
         a.name.localeCompare(b.name);
       return sortAsc ? cmp : -cmp;
@@ -87,7 +94,7 @@ export const PriorityBacklogView = () => {
       setSortAsc(!sortAsc);
     } else {
       setSortField(field);
-      setSortAsc(field !== 'group_count');
+      setSortAsc(field === 'id' || field === 'name');
     }
   };
 
@@ -241,6 +248,15 @@ export const PriorityBacklogView = () => {
                   Groups {sortIcon('group_count')}
                 </th>
                 <th className="px-3 py-2 text-center font-semibold w-24">Threat Level</th>
+                <th className="px-3 py-2 text-center font-semibold cursor-pointer select-none" onClick={() => handleSort('recent_campaigns')}
+                  title={`ATT&CK campaigns seen since ${data.campaign_cutoff ?? '2024-01-01'} that use this technique`}>
+                  Campaigns {sortIcon('recent_campaigns')}
+                </th>
+                <th className="px-3 py-2 text-center font-semibold" title="New work for a rule in ATIDEP: low = ATT&CK analytics use a log type the gate already simulates; medium = a new log type is needed">Effort</th>
+                <th className="px-3 py-2 text-center font-semibold cursor-pointer select-none" onClick={() => handleSort('priority_score')}
+                  title="(groups + recent campaigns) / effort cost (low 1, medium 2, high 3). A rubric, not a measured ranking.">
+                  Score {sortIcon('priority_score')}
+                </th>
                 <th className="px-3 py-2 text-center font-semibold">Pipeline</th>
                 <th className="px-3 py-2 text-center font-semibold">Status</th>
               </tr>
@@ -301,6 +317,11 @@ export const PriorityBacklogView = () => {
                         />
                       </div>
                     </td>
+                    <td className="px-3 py-2 border-b border-subtle text-center text-fg" title={(row.campaign_names ?? []).join(', ')}>
+                      {row.recent_campaigns ?? 0}
+                    </td>
+                    <td className="px-3 py-2 border-b border-subtle text-center text-fg-secondary">{row.effort ?? '-'}</td>
+                    <td className="px-3 py-2 border-b border-subtle text-center font-semibold text-fg">{row.priority_score ?? '-'}</td>
                     <td className="px-3 py-2 border-b border-subtle text-center">
                       {row.in_pipeline ? (
                         <span className="text-xs px-1.5 py-0.5 rounded bg-brand-muted text-brand border border-brand-edge font-medium">
@@ -328,7 +349,7 @@ export const PriorityBacklogView = () => {
               })}
               {filtered.length === 0 && (
                 <tr>
-                  <td colSpan={8} className="px-3 py-8 text-center text-fg-muted">
+                  <td colSpan={11} className="px-3 py-8 text-center text-fg-muted">
                     No techniques match the current filter and search.
                   </td>
                 </tr>

@@ -88,6 +88,37 @@ def _invert_groups(group_map):
 
 
 GROUP_CACHE = os.environ.get("ATIDEP_GROUP_CACHE") or os.path.join(ROOT, "data", "groups_cache.json")
+INPUTS = os.path.join(ROOT, "data", "prioritisation_inputs.json")
+# Rubric (tools/build_prioritisation_inputs.py, fixed 2026-12-13): new work a rule needs in ATIDEP.
+EFFORT_COST = {"low": 1, "medium": 2, "high": 3}
+
+
+def _load_inputs(path=None):
+    """Campaign and effort data per technique id (built from ATT&CK by
+    tools/build_prioritisation_inputs.py), or {} if the file is missing."""
+    try:
+        with open(path or INPUTS, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def _extra_inputs(tid, inputs):
+    """recent_campaigns, campaign_names, effort, simulated_logs for one technique.
+    Old ids that ATT&CK revoked use the data of the id that replaced them."""
+    techs = inputs.get("techniques") or {}
+    key = tid if tid in techs else (inputs.get("revoked_by") or {}).get(tid)
+    v = techs.get(key) if key else None
+    if v is None:
+        return {"recent_campaigns": 0, "campaign_names": [], "effort": None, "simulated_logs": []}
+    return {"recent_campaigns": len(v["recent_campaigns"]), "campaign_names": v["recent_campaigns"][:3],
+            "effort": v["effort"], "simulated_logs": v["simulated_logs"]}
+
+
+def priority_score(row):
+    """(groups using it + campaigns seen since the cutoff) / effort cost. Unknown effort counts as medium."""
+    return round((row["group_count"] + row.get("recent_campaigns", 0)) /
+                 EFFORT_COST.get(row.get("effort") or "medium", 2), 2)
 
 
 def _save_group_cache(group_map):
@@ -109,7 +140,7 @@ def _load_group_cache():
         return None, None
 
 
-def build_priority_backlog(timeout=30):
+def build_priority_backlog(timeout=30, order="coverage"):
     """Build a prioritised backlog of ATT&CK techniques.
 
     Returns a dict with:
@@ -124,9 +155,13 @@ def build_priority_backlog(timeout=30):
         id, name, tactics, group_count, top_groups (up to 5 names),
         in_pipeline (bool), covered (bool), set (1/2/3 or None)
 
-    Sort order: uncovered-in-pipeline first (by group_count desc),
-    then not-in-pipeline (by group_count desc),
-    then covered (by group_count desc).
+    Also, per entry (Module 6 inputs, data/prioritisation_inputs.json):
+        recent_campaigns, campaign_names, effort (low/medium/high or None),
+        simulated_logs, priority_score (see priority_score())
+
+    order="coverage" (default, unchanged): uncovered-in-pipeline first (by group_count desc),
+    then not-in-pipeline (by group_count desc), then covered (by group_count desc).
+    order="score": every uncovered technique by priority_score desc, then covered ones.
     """
     from data.attack_lookup import all_techniques, get_technique
 
@@ -154,6 +189,7 @@ def build_priority_backlog(timeout=30):
 
     backlog = []
     seen = set()
+    inputs = _load_inputs()
 
     # Walk all ATT&CK techniques from the lookup
     for tid, info in all_techs.items():
@@ -199,7 +235,14 @@ def build_priority_backlog(timeout=30):
             bucket = 2
         return (bucket, -row["group_count"], row["id"])
 
-    backlog.sort(key=sort_key)
+    for row in backlog:
+        row.update(_extra_inputs(row["id"], inputs))
+        row["priority_score"] = priority_score(row)
+
+    if order == "score":
+        backlog.sort(key=lambda r: (r["covered"], -r["priority_score"], -r["group_count"], r["id"]))
+    else:
+        backlog.sort(key=sort_key)
 
     return {
         "source": source,
@@ -208,5 +251,8 @@ def build_priority_backlog(timeout=30):
         "total_groups": total_groups,
         "our_techniques": len(supported),
         "covered": len(covered_set & supported),
+        "order": order,
+        "inputs_attack_version": inputs.get("attack_version"),
+        "campaign_cutoff": inputs.get("campaign_cutoff"),
         "backlog": backlog,
     }

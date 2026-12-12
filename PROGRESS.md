@@ -1120,3 +1120,27 @@ Source: https://github.com/avast/avast-ctu-cape-dataset (MIT licence, paper arXi
 - WARN lines:
   - Image build not tested. Wheels for Python 3.14 on Linux (pysigma, yara-x, numpy) were not checked inside the image.
   - The mistral-rules model is a GGUF we converted; it is not pulled by "ollama pull" and has to be created in the container from its Modelfile if needed. qwen2.5-coder models pull normally.
+
+### 2026-12-13: Task 59 - Prioritisation: active campaign data and engineering effort (proposal Module 6)
+- Status: DONE
+- Why: Module 6 in the proposal scores techniques on "threat relevance, active campaign data, and how much engineering effort each would take". Only threat relevance (MITRE group count) was in the backlog (RQ4 WARN).
+- Rubric fixed before any number was computed with it (written in tools/build_prioritisation_inputs.py):
+  - recent campaigns: ATT&CK 20.1 campaign objects last seen on or after 2024-01-01 that use the technique
+  - effort: low = an ATT&CK detection analytic for it uses a log type our gate simulates (process creation, command execution, registry key creation or modification, file creation, network connection); medium = analytics exist only on other log types; high = no ATT&CK detection strategy
+  - score = (group count + recent campaigns) / effort cost (low 1, medium 2, high 3)
+- Files created: tools/build_prioritisation_inputs.py, data/prioritisation_inputs.json (153 KB, from the ATT&CK 20.1 bundle fetched for RQ4), tests/test_prioritisation_inputs.py (5 tests)
+- Files changed: export/prioritisation.py (new fields per row, order="score"; the default order is unchanged), dashboard/app.py (/api/priority-backlog?order=score), dashboard/frontend/src/views/PriorityBacklogView.tsx (Campaigns, Effort, Score columns, sortable). Frontend rebuilt.
+- Result on ATT&CK 20.1 (706 live techniques): effort low 523, medium 183, high 0. 222 techniques are used by a campaign seen since 2024-01-01. Top of the score order (uncovered): T1059.001 (86 groups, 6 campaigns, 92), T1204.002 (89), T1566.001 (81), T1059.003 (78), T1036.005 (70), T1071.001 (65), T1547.001 and T1190 (60; T1190 has 13 recent campaigns, the most).
+
+| Check | EXPECTED | ACTUAL | Result |
+|---|---|---|---|
+| Rubric on a hand-made STIX bundle (low, medium, high, recent vs old campaign, revoked id) | as defined | as defined (test) | PASS |
+| Old id T1562.001 finds the data of its replacement | T1685 | T1685 | PASS |
+| Default backlog order unchanged | existing tests pass | test_prioritisation, test_group_cache, test_gap_fixes, test_rq4 pass | PASS |
+| Score order: uncovered first, score descending | yes | yes (test and live API) | PASS |
+| Page shows the new columns with live data | yes | Campaigns, Effort, Score shown (browser check) | PASS |
+
+- WARN lines:
+  - The rubric is a choice, not a measurement. The score order was NOT tested against the RQ4 ground truth: the RQ4 plan was frozen and run once, and comparing a new score on the same ground truth afterwards would not be a fair test.
+  - No technique gets "high": every live technique in ATT&CK 20.1 has a detection strategy. Effort only separates low from medium.
+  - Campaign data is small (57 campaigns, 1,213 links), so most techniques have 0 recent campaigns and the score is mostly the group count.

@@ -441,10 +441,12 @@ def api_priority_backlog():
     Optional query params:
         limit: max rows to return (default 100, 0 for all)
         filter: "uncovered", "in_pipeline", "all" (default "all")
+        order: "coverage" (default) or "score" (groups + recent campaigns, divided by effort)
     """
+    order = "score" if request.args.get("order") == "score" else "coverage"
     try:
         from export.prioritisation import build_priority_backlog
-        full = _cached("backlog", lambda: build_priority_backlog(timeout=15),
+        full = _cached(f"backlog_{order}", lambda: build_priority_backlog(timeout=15, order=order),
                        lambda v: v.get("source") == "taxii")
     except Exception as e:
         return jsonify({"error": str(e)}), 500

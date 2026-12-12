@@ -1,0 +1,7236 @@
+{
+ "attack_version": "20.1",
+ "campaign_cutoff": "2024-01-01",
+ "revoked_by": {
+  "T1002": "T1560",
+  "T1004": "T1547.004",
+  "T1009": "T1027.001",
+  "T1013": "T1547.010",
+  "T1015": "T1546.008",
+  "T1017": "T1072",
+  "T1019": "T1542.001",
+  "T1022": "T1560",
+  "T1023": "T1547.009",
+  "T1024": "T1573",
+  "T1028": "T1021.006",
+  "T1031": "T1543.003",
+  "T1032": "T1573",
+  "T1035": "T1569.002",
+  "T1038": "T1574.001",
+  "T1042": "T1546.001",
+  "T1044": "T1574.010",
+  "T1045": "T1027.002",
+  "T1050": "T1543.003",
+  "T1053.001": "T1053.002",
+  "T1054": "T1685",
+  "T1058": "T1574.011",
+  "T1060": "T1547.001",
+  "T1063": "T1518.001",
+  "T1065": "T1571",
+  "T1066": "T1027.005",
+  "T1067": "T1542.003",
+  "T1070.001": "T1685.005",
+  "T1070.002": "T1685.006",
+  "T1073": "T1574.002",
+  "T1075": "T1550.002",
+  "T1076": "T1021.001",
+  "T1077": "T1021.002",
+  "T1079": "T1573",
+  "T1081": "T1552.001",
+  "T1084": "T1546.003",
+  "T1085": "T1218.011",
+  "T1086": "T1059.001",
+  "T1088": "T1548.002",
+  "T1089": "T1685",
+  "T1093": "T1055.012",
+  "T1094": "T1095",
+  "T1096": "T1564.004",
+  "T1097": "T1550.003",
+  "T1099": "T1070.006",
+  "T1100": "T1505.003",
+  "T1101": "T1547.005",
+  "T1103": "T1546.010",
+  "T1107": "T1070.004",
+  "T1109": "T1542.002",
+  "T1116": "T1553.002",
+  "T1117": "T1218.010",
+  "T1118": "T1218.004",
+  "T1121": "T1218.009",
+  "T1122": "T1546.015",
+  "T1126": "T1070.005",
+  "T1128": "T1546.007",
+  "T1130": "T1553.004",
+  "T1131": "T1547.002",
+  "T1138": "T1546.011",
+  "T1139": "T1552.003",
+  "T1141": "T1056.002",
+  "T1142": "T1555.001",
+  "T1143": "T1564.003",
+  "T1144": "T1553.001",
+  "T1145": "T1552.004",
+  "T1146": "T1070.003",
+  "T1147": "T1564.002",
+  "T1148": "T1690",
+  "T1150": "T1547.011",
+  "T1151": "T1036.006",
+  "T1152": "T1569.001",
+  "T1154": "T1546.005",
+  "T1155": "T1059.002",
+  "T1156": "T1546.004",
+  "T1157": "T1574.004",
+  "T1158": "T1564.001",
+  "T1159": "T1543.001",
+  "T1160": "T1543.004",
+  "T1161": "T1546.006",
+  "T1162": "T1547.011",
+  "T1163": "T1037.004",
+  "T1164": "T1547.007",
+  "T1165": "T1037.005",
+  "T1166": "T1548.001",
+  "T1167": "T1555.002",
+  "T1168": "T1053",
+  "T1169": "T1548.003",
+  "T1170": "T1218.005",
+  "T1171": "T1557.001",
+  "T1172": "T1090.004",
+  "T1173": "T1559.002",
+  "T1174": "T1556.002",
+  "T1177": "T1547.008",
+  "T1178": "T1134.005",
+  "T1179": "T1056.004",
+  "T1180": "T1546.002",
+  "T1181": "T1055.011",
+  "T1182": "T1546.009",
+  "T1183": "T1546.012",
+  "T1184": "T1563.001",
+  "T1186": "T1055.013",
+  "T1188": "T1090.003",
+  "T1191": "T1218.003",
+  "T1192": "T1566.002",
+  "T1193": "T1566.001",
+  "T1194": "T1566.003",
+  "T1196": "T1218.002",
+  "T1198": "T1553.003",
+  "T1206": "T1548.003",
+  "T1208": "T1558.003",
+  "T1209": "T1547.003",
+  "T1214": "T1552.002",
+  "T1215": "T1547.006",
+  "T1223": "T1218.001",
+  "T1483": "T1568.002",
+  "T1487": "T1561.002",
+  "T1488": "T1561.001",
+  "T1492": "T1565.001",
+  "T1493": "T1565.002",
+  "T1494": "T1565.003",
+  "T1500": "T1027.004",
+  "T1501": "T1543.002",
+  "T1502": "T1134.004",
+  "T1503": "T1555.003",
+  "T1504": "T1546.013",
+  "T1506": "T1550.004",
+  "T1514": "T1548.004",
+  "T1519": "T1546.014",
+  "T1522": "T1552.005",
+  "T1527": "T1550.001",
+  "T1536": "T1578.004",
+  "T1547.011": "T1647",
+  "T1562": "T1685",
+  "T1562.001": "T1685",
+  "T1562.002": "T1685.001",
+  "T1562.003": "T1690",
+  "T1562.004": "T1686",
+  "T1562.006": "T1685",
+  "T1562.007": "T1686.001",
+  "T1562.008": "T1685.002",
+  "T1562.009": "T1688",
+  "T1562.010": "T1689",
+  "T1562.011": "T1685.003",
+  "T1562.012": "T1685.004",
+  "T1562.013": "T1686.002",
+  "T1574.002": "T1574.001",
+  "T1656": "T1684.001",
+  "T1672": "T1684.002"
+ },
+ "simulated_data_components": {
+  "DC0032": "process_creation",
+  "DC0039": "file_event",
+  "DC0056": "registry",
+  "DC0063": "registry",
+  "DC0064": "process_creation",
+  "DC0082": "network_connection"
+ },
+ "techniques": {
+  "T1001": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1001.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1001.002": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1001.003": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1003.001": {
+   "all_campaigns": 9,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "Cutting Edge",
+    "Operation Digital Eye",
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1003.002": {
+   "all_campaigns": 8,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "APT28 Nearest Neighbor Campaign",
+    "FrostyGoop Incident",
+    "Operation Digital Eye"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1003.003": {
+   "all_campaigns": 5,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "APT28 Nearest Neighbor Campaign",
+    "Cutting Edge",
+    "Operation MidnightEclipse"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1003.004": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1003.005": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1003.006": {
+   "all_campaigns": 4,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure"
+   ],
+   "simulated_logs": []
+  },
+  "T1003.007": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1003.008": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "ShadowRay"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1005": {
+   "all_campaigns": 15,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Anthropic AI-orchestrated Campaign",
+    "Cutting Edge",
+    "Operation MidnightEclipse",
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1006": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "APT28 Nearest Neighbor Campaign"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1007": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1008": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection"
+   ]
+  },
+  "T1010": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1011": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1011.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1012": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1014": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "ArcaneDoor",
+    "RedPenguin"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1016": {
+   "all_campaigns": 14,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "Anthropic AI-orchestrated Campaign",
+    "KV Botnet Activity",
+    "Operation AkaiRy\u016b",
+    "RedPenguin",
+    "ShadowRay"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1016.001": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1016.002": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "APT28 Nearest Neighbor Campaign"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1018": {
+   "all_campaigns": 10,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "Operation Digital Eye"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1020": {
+   "all_campaigns": 4,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "ArcaneDoor",
+    "Salesforce Data Exfiltration"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1020.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection"
+   ]
+  },
+  "T1021": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1021.001": {
+   "all_campaigns": 9,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "APT28 Nearest Neighbor Campaign",
+    "Cutting Edge",
+    "Operation Digital Eye"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1021.002": {
+   "all_campaigns": 8,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "APT28 Nearest Neighbor Campaign",
+    "Cutting Edge",
+    "Operation MidnightEclipse"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1021.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1021.004": {
+   "all_campaigns": 4,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "Cutting Edge"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1021.005": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1021.006": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Operation MidnightEclipse"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1021.007": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1021.008": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1025": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1027": {
+   "all_campaigns": 4,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1027.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1027.002": {
+   "all_campaigns": 7,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1027.003": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1027.004": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1027.005": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1027.006": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1027.007": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1027.008": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1027.009": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1027.010": {
+   "all_campaigns": 7,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1027.011": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Quad7 Activity"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "registry"
+   ]
+  },
+  "T1027.012": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1027.013": {
+   "all_campaigns": 14,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "APT41 DUST",
+    "Cutting Edge",
+    "RedDelta Modified PlugX Infection Chain Operations",
+    "RedPenguin",
+    "ShadowRay"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1027.014": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1027.015": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1027.016": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1027.017": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1027.018": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1029": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1030": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection"
+   ]
+  },
+  "T1033": {
+   "all_campaigns": 9,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "Operation Digital Eye",
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1036": {
+   "all_campaigns": 7,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "ArcaneDoor",
+    "KV Botnet Activity",
+    "Salesforce Data Exfiltration"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1036.001": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1036.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1036.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1036.004": {
+   "all_campaigns": 7,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "APT41 DUST",
+    "KV Botnet Activity",
+    "RedDelta Modified PlugX Infection Chain Operations"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1036.005": {
+   "all_campaigns": 15,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "J-magic Campaign",
+    "Operation Digital Eye",
+    "RedPenguin"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1036.006": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1036.007": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1036.008": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Operation AkaiRy\u016b"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1036.009": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1036.010": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1036.011": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1036.012": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1037": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "ArcaneDoor"
+   ],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1037.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1037.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1037.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1037.004": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1037.005": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1039": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event"
+   ]
+  },
+  "T1040": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "ArcaneDoor",
+    "RedPenguin"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1041": {
+   "all_campaigns": 10,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "ArcaneDoor",
+    "RedPenguin",
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1046": {
+   "all_campaigns": 8,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "Anthropic AI-orchestrated Campaign"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1047": {
+   "all_campaigns": 12,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Operation AkaiRy\u016b",
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1048": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1048.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1048.002": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1048.003": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1049": {
+   "all_campaigns": 5,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "Anthropic AI-orchestrated Campaign"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1052": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1052.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1053": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1053.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1053.003": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "Operation MidnightEclipse"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1053.005": {
+   "all_campaigns": 12,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1053.006": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1053.007": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1055": {
+   "all_campaigns": 7,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "ArcaneDoor",
+    "Cutting Edge",
+    "RedPenguin"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1055.001": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1055.002": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1055.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1055.004": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1055.005": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1055.008": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1055.009": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "KV Botnet Activity"
+   ],
+   "simulated_logs": []
+  },
+  "T1055.011": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1055.012": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1055.013": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1055.014": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1055.015": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1056": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Versa Director Zero Day Exploitation"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1056.001": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Cutting Edge"
+   ],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1056.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1056.003": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Cutting Edge"
+   ],
+   "simulated_logs": [
+    "file_event"
+   ]
+  },
+  "T1056.004": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1057": {
+   "all_campaigns": 11,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "KV Botnet Activity",
+    "RedPenguin"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1059": {
+   "all_campaigns": 5,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "ArcaneDoor",
+    "Cutting Edge",
+    "FLORAHOX Activity"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1059.001": {
+   "all_campaigns": 18,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "APT28 Nearest Neighbor Campaign",
+    "Operation AkaiRy\u016b",
+    "Pikabot Distribution February 2024",
+    "RedDelta Modified PlugX Infection Chain Operations",
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1059.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1059.003": {
+   "all_campaigns": 18,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "APT28 Nearest Neighbor Campaign",
+    "Operation AkaiRy\u016b",
+    "Operation Digital Eye",
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1059.004": {
+   "all_campaigns": 7,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "FLORAHOX Activity",
+    "KV Botnet Activity",
+    "Operation MidnightEclipse",
+    "Quad7 Activity",
+    "RedPenguin"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1059.005": {
+   "all_campaigns": 16,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Operation AkaiRy\u016b"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1059.006": {
+   "all_campaigns": 5,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "Cutting Edge",
+    "Salesforce Data Exfiltration",
+    "ShadowRay"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1059.007": {
+   "all_campaigns": 5,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Pikabot Distribution February 2024"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1059.008": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "RedPenguin"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1059.009": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1059.010": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1059.011": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1059.012": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1059.013": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1068": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "ShadowRay"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1069": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1069.001": {
+   "all_campaigns": 4,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Operation Digital Eye"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1069.002": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1069.003": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1070": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Cutting Edge"
+   ],
+   "simulated_logs": [
+    "registry"
+   ]
+  },
+  "T1070.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1070.004": {
+   "all_campaigns": 13,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "APT41 DUST",
+    "ArcaneDoor",
+    "Cutting Edge",
+    "KV Botnet Activity",
+    "Operation AkaiRy\u016b",
+    "Operation Digital Eye",
+    "RedPenguin"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1070.005": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1070.006": {
+   "all_campaigns": 4,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "Cutting Edge"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1070.007": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "RedPenguin"
+   ],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1070.008": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1070.009": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1070.010": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1071": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "FrostyGoop Incident"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1071.001": {
+   "all_campaigns": 21,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "APT41 DUST",
+    "ArcaneDoor",
+    "Operation MidnightEclipse",
+    "Quad7 Activity",
+    "RedDelta Modified PlugX Infection Chain Operations",
+    "SharePoint ToolShell Exploitation",
+    "Versa Director Zero Day Exploitation"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1071.002": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Quad7 Activity"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1071.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1071.004": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Cutting Edge"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1071.005": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1072": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1074": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1074.001": {
+   "all_campaigns": 13,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "APT28 Nearest Neighbor Campaign",
+    "APT41 DUST",
+    "Anthropic AI-orchestrated Campaign",
+    "Operation MidnightEclipse",
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1074.002": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1078": {
+   "all_campaigns": 12,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "Anthropic AI-orchestrated Campaign",
+    "Operation MidnightEclipse",
+    "RedPenguin"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1078.001": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1078.002": {
+   "all_campaigns": 10,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "Cutting Edge",
+    "Operation MidnightEclipse",
+    "Salesforce Data Exfiltration"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1078.003": {
+   "all_campaigns": 5,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "Anthropic AI-orchestrated Campaign"
+   ],
+   "simulated_logs": []
+  },
+  "T1078.004": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks"
+   ],
+   "simulated_logs": []
+  },
+  "T1080": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event"
+   ]
+  },
+  "T1082": {
+   "all_campaigns": 15,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "Anthropic AI-orchestrated Campaign",
+    "ArcaneDoor",
+    "Cutting Edge",
+    "KV Botnet Activity",
+    "Operation AkaiRy\u016b",
+    "RedDelta Modified PlugX Infection Chain Operations",
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1083": {
+   "all_campaigns": 14,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "Anthropic AI-orchestrated Campaign",
+    "KV Botnet Activity",
+    "Operation AkaiRy\u016b",
+    "Salesforce Data Exfiltration",
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1087": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "Anthropic AI-orchestrated Campaign"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1087.001": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Operation Digital Eye"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1087.002": {
+   "all_campaigns": 4,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1087.003": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1087.004": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1090": {
+   "all_campaigns": 10,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "Operation MidnightEclipse",
+    "RedDelta Modified PlugX Infection Chain Operations",
+    "RedPenguin",
+    "Salesforce Data Exfiltration",
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1090.001": {
+   "all_campaigns": 4,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "APT28 Nearest Neighbor Campaign"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1090.002": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "Quad7 Activity"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1090.003": {
+   "all_campaigns": 8,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "FLORAHOX Activity",
+    "Quad7 Activity",
+    "RedPenguin",
+    "SPACEHOP Activity",
+    "Salesforce Data Exfiltration"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1090.004": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1091": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1092": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1095": {
+   "all_campaigns": 8,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Cutting Edge",
+    "KV Botnet Activity",
+    "RedDelta Modified PlugX Infection Chain Operations",
+    "RedPenguin",
+    "Versa Director Zero Day Exploitation"
+   ],
+   "simulated_logs": [
+    "network_connection"
+   ]
+  },
+  "T1098": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1098.001": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1098.002": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1098.003": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1098.004": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "Operation Digital Eye"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1098.005": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1098.006": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1098.007": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1102": {
+   "all_campaigns": 5,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "APT41 DUST"
+   ],
+   "simulated_logs": [
+    "network_connection"
+   ]
+  },
+  "T1102.001": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection"
+   ]
+  },
+  "T1102.002": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1102.003": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "ArcaneDoor"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1104": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "RedPenguin"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1105": {
+   "all_campaigns": 30,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "APT41 DUST",
+    "Cutting Edge",
+    "KV Botnet Activity",
+    "Operation MidnightEclipse",
+    "Quad7 Activity",
+    "RedPenguin",
+    "ShadowRay",
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1106": {
+   "all_campaigns": 5,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Operation Digital Eye"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1110": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure"
+   ],
+   "simulated_logs": []
+  },
+  "T1110.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1110.002": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "AI-Assisted Breach of Mexico's Government Infrastructure"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1110.003": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "APT28 Nearest Neighbor Campaign",
+    "Quad7 Activity"
+   ],
+   "simulated_logs": []
+  },
+  "T1110.004": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1111": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1112": {
+   "all_campaigns": 5,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1113": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1114": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1114.001": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1114.002": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1114.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1115": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1119": {
+   "all_campaigns": 7,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "APT41 DUST",
+    "Anthropic AI-orchestrated Campaign",
+    "ArcaneDoor",
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1120": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1123": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1124": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1125": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1127": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1127.001": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Operation AkaiRy\u016b"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1127.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1127.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1129": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1132": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1132.001": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1132.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1133": {
+   "all_campaigns": 10,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "ArcaneDoor"
+   ],
+   "simulated_logs": [
+    "network_connection"
+   ]
+  },
+  "T1134": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1134.001": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1134.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1134.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1134.004": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1134.005": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1135": {
+   "all_campaigns": 4,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1136": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1136.001": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Anthropic AI-orchestrated Campaign"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1136.002": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1136.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1137": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1137.001": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Operation AkaiRy\u016b"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1137.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1137.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1137.004": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1137.005": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1137.006": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1140": {
+   "all_campaigns": 14,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "APT28 Nearest Neighbor Campaign",
+    "ArcaneDoor",
+    "RedPenguin",
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1176": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1176.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1176.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1185": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection"
+   ]
+  },
+  "T1187": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure"
+   ],
+   "simulated_logs": [
+    "file_event"
+   ]
+  },
+  "T1189": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1190": {
+   "all_campaigns": 22,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "Anthropic AI-orchestrated Campaign",
+    "ArcaneDoor",
+    "Cutting Edge",
+    "FLORAHOX Activity",
+    "FrostyGoop Incident",
+    "Operation Digital Eye",
+    "Operation MidnightEclipse",
+    "Quad7 Activity",
+    "SPACEHOP Activity",
+    "ShadowRay",
+    "SharePoint ToolShell Exploitation",
+    "Versa Director Zero Day Exploitation"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1195": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1195.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1195.002": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1195.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1197": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1199": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection"
+   ]
+  },
+  "T1200": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1201": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1202": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1203": {
+   "all_campaigns": 5,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "RedDelta Modified PlugX Infection Chain Operations",
+    "RedPenguin"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1204": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1204.001": {
+   "all_campaigns": 9,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Operation AkaiRy\u016b",
+    "RedDelta Modified PlugX Infection Chain Operations"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1204.002": {
+   "all_campaigns": 12,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Operation AkaiRy\u016b",
+    "RedDelta Modified PlugX Infection Chain Operations"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1204.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1204.004": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1204.005": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1205": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Cutting Edge",
+    "RedPenguin"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1205.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1205.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1207": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1210": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1211": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1212": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1213": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1213.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1213.002": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1213.003": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1213.004": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "Salesforce Data Exfiltration"
+   ],
+   "simulated_logs": []
+  },
+  "T1213.005": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1213.006": {
+   "all_campaigns": 4,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "APT41 DUST",
+    "Anthropic AI-orchestrated Campaign"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1216": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1216.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1216.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1217": {
+   "all_campaigns": 4,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Operation AkaiRy\u016b"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1218": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1218.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1218.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1218.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1218.004": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1218.005": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1218.007": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "RedDelta Modified PlugX Infection Chain Operations"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1218.008": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1218.009": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1218.010": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1218.011": {
+   "all_campaigns": 8,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1218.012": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1218.013": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1218.014": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "RedDelta Modified PlugX Infection Chain Operations"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1218.015": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1219": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Operation AkaiRy\u016b"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1219.001": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Operation AkaiRy\u016b",
+    "Operation Digital Eye"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1219.002": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1219.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1220": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1221": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1222": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1222.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1222.002": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "KV Botnet Activity"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1480": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "RedDelta Modified PlugX Infection Chain Operations"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1480.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1480.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1482": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1484": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1484.001": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1484.002": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1485": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1485.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1486": {
+   "all_campaigns": 4,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1489": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1490": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks"
+   ],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1491": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1491.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1491.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1495": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1496": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1496.001": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "ShadowRay"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1496.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1496.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1496.004": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1497": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1497.001": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1497.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1497.003": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1498": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1498.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1498.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1499": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1499.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1499.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection"
+   ]
+  },
+  "T1499.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1499.004": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1505": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1505.001": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1505.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1505.003": {
+   "all_campaigns": 14,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "APT41 DUST",
+    "Cutting Edge",
+    "FrostyGoop Incident",
+    "Operation Digital Eye",
+    "SharePoint ToolShell Exploitation",
+    "Versa Director Zero Day Exploitation"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1505.004": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1505.005": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1505.006": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1518": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1518.001": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "KV Botnet Activity"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1518.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1525": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1526": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure"
+   ],
+   "simulated_logs": []
+  },
+  "T1528": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1529": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1530": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks"
+   ],
+   "simulated_logs": []
+  },
+  "T1531": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1534": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1535": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection"
+   ]
+  },
+  "T1537": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1538": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1539": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1542": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1542.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1542.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1542.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event"
+   ]
+  },
+  "T1542.004": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection"
+   ]
+  },
+  "T1542.005": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1543": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1543.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1543.002": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1543.003": {
+   "all_campaigns": 5,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "APT41 DUST",
+    "Operation Digital Eye"
+   ],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1543.004": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1543.005": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1546": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "KV Botnet Activity"
+   ],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1546.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1546.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1546.003": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1546.004": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "ShadowRay"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1546.005": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1546.006": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1546.007": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1546.008": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1546.009": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1546.010": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1546.011": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1546.012": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1546.013": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1546.014": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1546.015": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1546.016": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1546.017": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1546.018": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1547": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1547.001": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "RedDelta Modified PlugX Infection Chain Operations"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1547.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "registry"
+   ]
+  },
+  "T1547.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1547.004": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1547.005": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1547.006": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1547.007": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1547.008": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "registry"
+   ]
+  },
+  "T1547.009": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1547.010": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1547.012": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "registry"
+   ]
+  },
+  "T1547.013": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1547.014": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1547.015": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1548": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1548.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1548.002": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1548.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1548.004": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1548.005": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1548.006": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1550": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1550.001": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1550.002": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "Operation Digital Eye"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1550.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1550.004": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1552": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1552.001": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Anthropic AI-orchestrated Campaign",
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1552.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1552.003": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1552.004": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1552.005": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection"
+   ]
+  },
+  "T1552.006": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1552.007": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1552.008": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1553": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1553.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1553.002": {
+   "all_campaigns": 8,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "APT41 DUST",
+    "Operation AkaiRy\u016b",
+    "RedDelta Modified PlugX Infection Chain Operations"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1553.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "registry"
+   ]
+  },
+  "T1553.004": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1553.005": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event"
+   ]
+  },
+  "T1553.006": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1554": {
+   "all_campaigns": 4,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "Cutting Edge",
+    "RedPenguin"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1555": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "AI-Assisted Breach of Mexico's Government Infrastructure"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1555.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1555.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1555.003": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1555.004": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1555.005": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1555.006": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1556": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "ArcaneDoor"
+   ],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1556.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1556.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "registry"
+   ]
+  },
+  "T1556.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1556.004": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1556.005": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1556.006": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks"
+   ],
+   "simulated_logs": []
+  },
+  "T1556.007": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1556.008": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "registry"
+   ]
+  },
+  "T1556.009": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1557": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "ArcaneDoor"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "registry"
+   ]
+  },
+  "T1557.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "registry"
+   ]
+  },
+  "T1557.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection"
+   ]
+  },
+  "T1557.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1557.004": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1558": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks"
+   ],
+   "simulated_logs": []
+  },
+  "T1558.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1558.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1558.003": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1558.004": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1558.005": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1559": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Operation MidnightEclipse"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1559.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1559.002": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1559.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1560": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1560.001": {
+   "all_campaigns": 11,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "APT28 Nearest Neighbor Campaign",
+    "APT41 DUST",
+    "Cutting Edge"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1560.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1560.003": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1561": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1561.001": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "APT28 Nearest Neighbor Campaign"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1561.002": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1563": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1563.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1563.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1564": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1564.001": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "RedDelta Modified PlugX Infection Chain Operations"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1564.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1564.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1564.004": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1564.005": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1564.006": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1564.007": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1564.008": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1564.009": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1564.010": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1564.011": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1564.012": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1564.013": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "KV Botnet Activity"
+   ],
+   "simulated_logs": [
+    "file_event"
+   ]
+  },
+  "T1564.014": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1565": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event"
+   ]
+  },
+  "T1565.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event"
+   ]
+  },
+  "T1565.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection"
+   ]
+  },
+  "T1565.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "registry"
+   ]
+  },
+  "T1566": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1566.001": {
+   "all_campaigns": 10,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Operation AkaiRy\u016b",
+    "RedDelta Modified PlugX Infection Chain Operations"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1566.002": {
+   "all_campaigns": 9,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Operation AkaiRy\u016b",
+    "Pikabot Distribution February 2024",
+    "RedDelta Modified PlugX Infection Chain Operations"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1566.003": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1566.004": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1567": {
+   "all_campaigns": 4,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "APT28 Nearest Neighbor Campaign",
+    "Anthropic AI-orchestrated Campaign",
+    "Salesforce Data Exfiltration"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1567.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1567.002": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "APT41 DUST"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1567.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1567.004": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1568": {
+   "all_campaigns": 6,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1568.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1568.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1568.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1569": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1569.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1569.002": {
+   "all_campaigns": 5,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "APT41 DUST",
+    "Operation Digital Eye",
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1569.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1570": {
+   "all_campaigns": 9,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1571": {
+   "all_campaigns": 8,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "KV Botnet Activity",
+    "Quad7 Activity",
+    "RedPenguin"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1572": {
+   "all_campaigns": 7,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "Cutting Edge",
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1573": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "KV Botnet Activity"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1573.001": {
+   "all_campaigns": 4,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "RedPenguin"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1573.002": {
+   "all_campaigns": 5,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "APT41 DUST",
+    "Versa Director Zero Day Exploitation"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1574": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Pikabot Distribution February 2024"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1574.001": {
+   "all_campaigns": 4,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "APT41 DUST",
+    "RedDelta Modified PlugX Infection Chain Operations"
+   ],
+   "simulated_logs": [
+    "file_event",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1574.004": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event"
+   ]
+  },
+  "T1574.005": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1574.006": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1574.007": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1574.008": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1574.009": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1574.010": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1574.011": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1574.012": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1574.013": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1574.014": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1578": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1578.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1578.002": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1578.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1578.004": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1578.005": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1580": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1583": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1583.001": {
+   "all_campaigns": 15,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "RedDelta Modified PlugX Infection Chain Operations",
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": []
+  },
+  "T1583.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1583.003": {
+   "all_campaigns": 7,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "ArcaneDoor",
+    "FLORAHOX Activity",
+    "J-magic Campaign",
+    "KV Botnet Activity",
+    "SPACEHOP Activity"
+   ],
+   "simulated_logs": []
+  },
+  "T1583.004": {
+   "all_campaigns": 4,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1583.005": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1583.006": {
+   "all_campaigns": 5,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "ArcaneDoor"
+   ],
+   "simulated_logs": []
+  },
+  "T1583.007": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "APT41 DUST"
+   ],
+   "simulated_logs": []
+  },
+  "T1583.008": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1584": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "APT28 Nearest Neighbor Campaign"
+   ],
+   "simulated_logs": []
+  },
+  "T1584.001": {
+   "all_campaigns": 5,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks"
+   ],
+   "simulated_logs": []
+  },
+  "T1584.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1584.003": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "Operation MidnightEclipse"
+   ],
+   "simulated_logs": []
+  },
+  "T1584.004": {
+   "all_campaigns": 6,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "Anthropic AI-orchestrated Campaign"
+   ],
+   "simulated_logs": []
+  },
+  "T1584.005": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "Quad7 Activity"
+   ],
+   "simulated_logs": []
+  },
+  "T1584.006": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "Operation MidnightEclipse"
+   ],
+   "simulated_logs": []
+  },
+  "T1584.007": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1584.008": {
+   "all_campaigns": 6,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "Cutting Edge",
+    "FLORAHOX Activity",
+    "KV Botnet Activity",
+    "Quad7 Activity",
+    "Versa Director Zero Day Exploitation"
+   ],
+   "simulated_logs": []
+  },
+  "T1585": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "Salesforce Data Exfiltration"
+   ],
+   "simulated_logs": []
+  },
+  "T1585.001": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1585.002": {
+   "all_campaigns": 8,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "Operation AkaiRy\u016b",
+    "Salesforce Data Exfiltration",
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": []
+  },
+  "T1585.003": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "Operation AkaiRy\u016b"
+   ],
+   "simulated_logs": []
+  },
+  "T1586": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1586.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1586.002": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "Operation AkaiRy\u016b",
+    "Salesforce Data Exfiltration"
+   ],
+   "simulated_logs": []
+  },
+  "T1586.003": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "APT41 DUST"
+   ],
+   "simulated_logs": []
+  },
+  "T1587": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure"
+   ],
+   "simulated_logs": []
+  },
+  "T1587.001": {
+   "all_campaigns": 16,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "ArcaneDoor",
+    "Operation AkaiRy\u016b",
+    "RedPenguin",
+    "Salesforce Data Exfiltration",
+    "Versa Director Zero Day Exploitation"
+   ],
+   "simulated_logs": []
+  },
+  "T1587.002": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1587.003": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "ArcaneDoor",
+    "J-magic Campaign"
+   ],
+   "simulated_logs": []
+  },
+  "T1587.004": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "Anthropic AI-orchestrated Campaign"
+   ],
+   "simulated_logs": []
+  },
+  "T1588": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1588.001": {
+   "all_campaigns": 5,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "J-magic Campaign"
+   ],
+   "simulated_logs": []
+  },
+  "T1588.002": {
+   "all_campaigns": 27,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "Anthropic AI-orchestrated Campaign",
+    "Cutting Edge",
+    "Operation AkaiRy\u016b",
+    "Operation Digital Eye",
+    "Operation MidnightEclipse",
+    "SPACEHOP Activity",
+    "Salesforce Data Exfiltration",
+    "ShadowRay",
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": []
+  },
+  "T1588.003": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "APT41 DUST"
+   ],
+   "simulated_logs": []
+  },
+  "T1588.004": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "RedDelta Modified PlugX Infection Chain Operations"
+   ],
+   "simulated_logs": []
+  },
+  "T1588.005": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1588.006": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1588.007": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks",
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "Anthropic AI-orchestrated Campaign"
+   ],
+   "simulated_logs": []
+  },
+  "T1589": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1589.001": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1589.002": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "Quad7 Activity"
+   ],
+   "simulated_logs": []
+  },
+  "T1589.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1590": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1590.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1590.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1590.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1590.004": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "Anthropic AI-orchestrated Campaign"
+   ],
+   "simulated_logs": []
+  },
+  "T1590.005": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1590.006": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks"
+   ],
+   "simulated_logs": []
+  },
+  "T1591": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "Operation Digital Eye"
+   ],
+   "simulated_logs": []
+  },
+  "T1591.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1591.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1591.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1591.004": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1592": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1592.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1592.002": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "Anthropic AI-orchestrated Campaign"
+   ],
+   "simulated_logs": []
+  },
+  "T1592.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1592.004": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "Anthropic AI-orchestrated Campaign"
+   ],
+   "simulated_logs": []
+  },
+  "T1593": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1593.001": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1593.002": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "APT41 DUST"
+   ],
+   "simulated_logs": []
+  },
+  "T1593.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1594": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "APT41 DUST",
+    "Cutting Edge"
+   ],
+   "simulated_logs": []
+  },
+  "T1595": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1595.001": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "Anthropic AI-orchestrated Campaign"
+   ],
+   "simulated_logs": []
+  },
+  "T1595.002": {
+   "all_campaigns": 4,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "Anthropic AI-orchestrated Campaign",
+    "Cutting Edge",
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": []
+  },
+  "T1595.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1596": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1596.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1596.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1596.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1596.004": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1596.005": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "APT41 DUST"
+   ],
+   "simulated_logs": []
+  },
+  "T1597": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1597.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1597.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1598": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1598.001": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1598.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1598.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1598.004": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "Salesforce Data Exfiltration"
+   ],
+   "simulated_logs": []
+  },
+  "T1599": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1599.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1600": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1600.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1600.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1601": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1601.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1601.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1602": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection"
+   ]
+  },
+  "T1602.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection"
+   ]
+  },
+  "T1602.002": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1606": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1606.001": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection"
+   ]
+  },
+  "T1606.002": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1608": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1608.001": {
+   "all_campaigns": 8,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "RedDelta Modified PlugX Infection Chain Operations"
+   ],
+   "simulated_logs": []
+  },
+  "T1608.002": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks"
+   ],
+   "simulated_logs": []
+  },
+  "T1608.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1608.004": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1608.005": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "Operation AkaiRy\u016b",
+    "Salesforce Data Exfiltration"
+   ],
+   "simulated_logs": []
+  },
+  "T1608.006": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1608.007": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1609": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1610": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1611": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1612": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection"
+   ]
+  },
+  "T1613": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1614": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1614.001": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Operation Digital Eye"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1615": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1619": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1620": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1621": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1622": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1647": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1648": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1649": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1650": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1651": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1652": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1653": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "ArcaneDoor"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1654": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1657": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1659": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "process_creation"
+   ]
+  },
+  "T1665": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Operation Digital Eye",
+    "Quad7 Activity"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1666": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1667": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event"
+   ]
+  },
+  "T1668": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1669": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "APT28 Nearest Neighbor Campaign"
+   ],
+   "simulated_logs": [
+    "network_connection"
+   ]
+  },
+  "T1671": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "Salesforce Data Exfiltration"
+   ],
+   "simulated_logs": []
+  },
+  "T1673": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1674": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1675": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1677": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1678": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1679": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1680": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1681": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1682": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure"
+   ],
+   "simulated_logs": []
+  },
+  "T1683": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "Anthropic AI-orchestrated Campaign"
+   ],
+   "simulated_logs": []
+  },
+  "T1683.001": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure"
+   ],
+   "simulated_logs": []
+  },
+  "T1683.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1684": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "file_event",
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1684.001": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Salesforce Data Exfiltration"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1684.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1685": {
+   "all_campaigns": 9,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "ArcaneDoor",
+    "Cutting Edge",
+    "KV Botnet Activity",
+    "Quad7 Activity",
+    "SharePoint ToolShell Exploitation"
+   ],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1685.001": {
+   "all_campaigns": 3,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1685.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1685.003": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1685.004": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1685.005": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "Operation AkaiRy\u016b"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1685.006": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1685.007": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1686": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1686.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1686.002": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "2025 Poland Wiper Attacks"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  },
+  "T1686.003": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "APT28 Nearest Neighbor Campaign"
+   ],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1687": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1688": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1689": {
+   "all_campaigns": 1,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "FrostyGoop Incident"
+   ],
+   "simulated_logs": [
+    "process_creation",
+    "registry"
+   ]
+  },
+  "T1690": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [
+    "ArcaneDoor",
+    "RedPenguin"
+   ],
+   "simulated_logs": [
+    "process_creation"
+   ]
+  },
+  "T1696": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1696.001": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1696.002": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1697": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1698": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [],
+   "simulated_logs": []
+  },
+  "T1699": {
+   "all_campaigns": 2,
+   "detection_strategies": 1,
+   "effort": "medium",
+   "recent_campaigns": [
+    "AI-Assisted Breach of Mexico's Government Infrastructure",
+    "Anthropic AI-orchestrated Campaign"
+   ],
+   "simulated_logs": []
+  },
+  "T1700": {
+   "all_campaigns": 0,
+   "detection_strategies": 1,
+   "effort": "low",
+   "recent_campaigns": [],
+   "simulated_logs": [
+    "network_connection",
+    "process_creation"
+   ]
+  }
+ }
+}
