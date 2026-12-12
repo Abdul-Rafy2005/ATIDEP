@@ -333,6 +333,8 @@ export const GateValidatorView = ({ initialData }: GateValidatorViewProps = {}) 
                   className="flex-1 bg-panel-inset border border-edge rounded-md px-2 py-1.5 text-xs text-fg font-medium focus:border-brand focus:outline-none">
                   <option value="splunk">Splunk SPL</option>
                   <option value="kql">Microsoft Defender KQL</option>
+                  <option value="eql">Elastic EQL</option>
+                  <option value="yara">YARA</option>
                   <option value="sqlite">SQLite (gate query)</option>
                   <option value="sigma">Sigma YAML (original)</option>
                 </select>

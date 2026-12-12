@@ -1,0 +1,3 @@
+Discovery on the domain controller included trust discovery with
+dsquery * -filter "(objectClass=trustedDomain)" -attr * and a port forward to
+reach the internal RDP host: netsh interface portproxy add v4tov4 listenport=4444 connectaddress=10.1.1.5 connectport=3389.

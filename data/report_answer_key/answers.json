@@ -1,0 +1,13 @@
+{
+  "note": "Development answer key written by the ATIDEP team on 2026-12-12 (not copied from real reports). Each expected entry gives the technique and a short text the extracted command must contain (null: the report names the technique but gives no command). Written before the extractor was run on it.",
+  "reports": {
+    "r01_loader.txt": [["T1105", "-urlcache"], ["T1547.001", "CurrentVersion\\Run"], ["T1033", "/priv"]],
+    "r02_ransomware.html": [["T1490", "recoveryenabled"], ["T1489", "stop"], ["T1485", "/w:"]],
+    "r03_lateral.txt": [["T1021.002", "ADMIN$"], ["T1047", "process call create"], ["T1136.001", "/add"]],
+    "r04_creds.txt": [["T1003.001", "lsass"], ["T1560.001", "-hp"]],
+    "r05_no_technique.txt": [],
+    "r06_ids_only.txt": [["T1053.005", "/create"], ["T1197", null]],
+    "r07_lolbins.html": [["T1218.005", "vbscript"], ["T1218.010", "scrobj"], ["T1059.001", "DownloadString"]],
+    "r08_discovery.txt": [["T1482", "trustedDomain"], ["T1090", "portproxy"]]
+  }
+}

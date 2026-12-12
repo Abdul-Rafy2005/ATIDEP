@@ -1,0 +1,8 @@
+<html><head><style>p{color:red}</style><script>var x=1;</script></head><body>
+<h2>Pre-encryption activity</h2>
+<p>Before encryption the affiliate removed recovery options. The following command was seen on every host:</p>
+<pre><code>bcdedit.exe /set {default} recoveryenabled no</code></pre>
+<p>It also stopped database services so files were not locked:</p>
+<pre><code>net.exe stop "SQL Server (MSSQLSERVER)" /y</code></pre>
+<p>Free space was wiped with <code>cipher.exe /w:C:\</code> after the encryption finished.</p>
+</body></html>

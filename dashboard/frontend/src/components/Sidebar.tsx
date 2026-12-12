@@ -1,4 +1,4 @@
-import { LayoutDashboard, Grid3X3, ListFilter, CheckCircle2, Workflow, Shield, MoreVertical } from 'lucide-react';
+import { LayoutDashboard, Grid3X3, ListFilter, CheckCircle2, Workflow, Shield, Library, MoreVertical } from 'lucide-react';
 import { AtidepLogo } from './AtidepLogo';
 
 interface SidebarProps {
@@ -22,6 +22,7 @@ const navItems = [
       { id: 'gate', label: 'Gate Validator', icon: CheckCircle2 },
       { id: 'pipeline', label: 'Pipeline Studio', icon: Workflow },
       { id: 'priority', label: 'Priority Backlog', icon: Shield },
+      { id: 'library', label: 'Rule Library', icon: Library },
     ],
   },
 ];

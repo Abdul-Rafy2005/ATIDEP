@@ -1,0 +1,107 @@
+# ATIDEP FYP-II progress
+
+Started 2026-12-12 on the personal laptop (Python 3.14.4, no Ollama). No model was run for anything below:
+every number comes from rules already saved by the FYP-I runs, or from code and data in this repository.
+
+## 1. Gate v2: harder tests for every rule (TC-102, TC-103)
+
+Files: generator/hard_cases.py, validator/gate_v2.py, tools/rescore_gate_v2.py, tests/test_gate_v2.py.
+Results: results/gate_v2/rescore_summary.md, results/gate_v2/rescore_rules.csv.
+
+What changed compared with the FYP-I strict gate:
+- 2 extra harmless lines per technique (88 in total), written as normal admin use of the same program.
+  A rule that fires on one is NOISY_EXTRA.
+- 3 evasions made automatically from the shown attack line: the program written another way (bare name or
+  full quoted path), two spaces between arguments, and the program copied to another name
+  (C:\Users\Public\update_helper.exe) with OriginalFileName still showing the real program. Evasions are
+  counted, not part of the PASS verdict.
+- Matching is case-insensitive, as the Sigma standard says. The FYP-I gate uses SQLite '=' for plain field
+  values, which is case-sensitive, so a rule with OriginalFileName: 'CertUtil.exe' did not match our event
+  value 'CERTUTIL.EXE'. This did not change any FYP-I verdict (v1 PASS and v2 PASS counts agree except one
+  NOISY_EXTRA rule), but it hid OriginalFileName matches.
+- Fairness check: all 44 SigmaHQ reference rules pass gate v2 and stay quiet on all 88 extra harmless lines.
+
+Findings (911 saved first-draft rules, all FYP-I runs on Sets 1 to 3; re-score, not a new test):
+- Extra harmless lines: only 1 rule out of 463 FYP-I strict passes fired on them (qwen2.5-coder:7b, prompt v1,
+  Set 3). The new harmless lines are not hard enough to separate the rules; more varied ones are needed.
+- Renamed program: 0 of 462 gate v2 passes caught it. No saved model rule uses OriginalFileName, although
+  every prompt lists it as an allowed field. SigmaHQ reference rules caught it for 22 of 44 techniques.
+- Extra spaces: rules that match several words in one string (for example '-urlcache -f') miss it.
+  Frozen configurations on Set 3: 57 of 57 (14b v3b) and 58 of 58 (7b v3a) still caught it; on Set 1
+  18 of 21 (14b v3b) and 14 of 16 (7b v3a).
+- Path form: every passing rule caught it.
+- Robust (gate v2 PASS and all 3 evasions caught): 0 model rules.
+
+Next step for the lab PC: a prompt that asks for OriginalFileName next to Image, tested on Set 1 (development)
+and then on a new locked Set 4.
+
+## 2. Rule library (proposal Module 7)
+
+Files: library/rule_library.py, library/import_saved.py, dashboard/library_api.py (routes /api/library...),
+dashboard/frontend/src/views/RuleLibraryView.tsx (new "Rule Library" page), tests/test_rule_library.py.
+
+- SQLite database data/rule_library.db (not in git; rebuild with python library/import_saved.py).
+- Every rule is gated by gate v2 when added: PASS gives 'ready', anything else 'quarantined'.
+  A person can retire a rule or restore it, but cannot mark a failing rule ready.
+- Versions per technique, a history of every status change, and a line by line diff between versions.
+- After import: 169 rules (44 SigmaHQ, 125 distinct drafts from the two frozen configurations on Sets 1 and 3),
+  146 ready, 23 quarantined. All 44 techniques have a ready rule; 21 have a robust one (all SigmaHQ).
+- Checked in the browser: page loads, rule opens, retire and restore work and appear in the history.
+
+## 3. Report parsing with an answer key (TC-101)
+
+Files: reports/report_parser.py, tools/eval_extraction.py, data/report_answer_key/ (development, 8 reports),
+data/report_answer_key_holdout/ (held out, 5 reports), tests/test_report_parser.py.
+Results: results/extraction_eval/ and results/extraction_eval_holdout/.
+
+- Reads plain text or HTML (standard library), refangs, splits into passages, and finds every supported
+  technique in a report with its command line. ATT&CK ids named in the text are also recorded.
+- The answer keys are report-style passages written by us, not copies of vendor reports.
+- Development key, first run with the FYP-I extractor applied per passage: 14 of 18 techniques, 0 false
+  positives, 10 of 17 command lines. After changes made on this key: 18 of 18, 0 false positives, 17 of 17.
+  These are development numbers.
+- Held-out key, first and only clean run (results/extraction_eval_holdout/extraction_eval_first_run.md):
+  8 of 8 techniques, 2 false positives (precision 80%), 6 of 8 command lines.
+  The 2 false positives are harmless tool use named in a guidance text (certutil -hashfile, gpresult /r):
+  program name matching cannot tell a mention from an attack. The 2 command misses were bugs (quoted program
+  path, wrapped line) and were fixed after that run, so later held-out numbers (8 of 8 commands) are not clean.
+- Not done: PDF input, spaCy or BERT, real public reports. A larger held-out key from real reports is needed.
+
+## 4. Elastic EQL export (objective O8)
+
+Files: export/eql_backend.py, export/eql_check.py, tests/test_eql_export.py; "eql" added to
+export/rule_export.py and the Gate Validator export menu.
+
+- The official pysigma-backend-elasticsearch needs pySigma 2.x, which breaks the SQLite backend our gate
+  uses (pySigma 1.5.1). So the EQL backend is written on pySigma 1.5.1's own TextQueryBackend.
+  Fields are mapped to Elastic Common Schema; strings use EQL ':' (case-insensitive, wildcards).
+- Not run on Elasticsearch. Instead export/eql_check.py evaluates the EQL forms we write, and the tests
+  check that EQL and the gate's SQL fire on the same events: 44 SigmaHQ rules x 8 gate v2 events
+  (352 checks) and all 862 saved model rules that pySigma can read (6,896 checks), 0 differences.
+
+## 5. YARA generation (objective O8)
+
+Files: export/yara_gen.py, tools/eval_yara.py, tests/test_yara_gen.py; "yara" added to export/rule_export.py
+and the Gate Validator export menu. Results: results/yara_eval/.
+
+- yara-x 1.25.0 (VirusTotal's YARA engine) is used to compile and scan; yara-python has no build for Python 3.14.
+- sigma_to_yara: a Sigma rule becomes a YARA rule that looks for the same command text in files (scripts,
+  memory, saved logs). Command line values become strings (nocase, ascii, wide); program fields become the
+  program name; fields a file cannot show are dropped and listed in the rule's meta. AND / OR / NOT and
+  windash alternatives are kept.
+- iocs_to_yara: URLs, domains and IPv4 addresses as strings, file hashes through the hash module.
+- Check (each line written as a batch script): all 44 SigmaHQ rules give YARA that fires on the shown and
+  variant lines and stays quiet on all 3 harmless lines. Frozen configurations' saved rules: Set 3 14b v3b
+  57 of 60, 7b v3a 58 of 59; Set 1 14b v3b 27 of 36 (6 noisy), 7b v3a 22 of 36.
+- YARA does not see fields, so it is looser than the Sigma gate: a program name such as 'net' also matches
+  'net1', and a string can match in the wrong place (the 6 noisy Set 1 rules). Not a replacement for the gate.
+
+## 6. Package note (laptop)
+pip install pysigma-backend-elasticsearch (run as admin) put pySigma 2.4.0 in C:\Program Files\Python314.
+pySigma 1.5.1 and PyYAML 6.0.3 were reinstalled in the user folder, which Python loads first; all tests,
+frozen hashes and the gate v2 re-score give the same results as before. The 2.4.0 copy and the
+Elastic package are still in C:\Program Files and should be removed from an admin PowerShell.
+
+## 7. Not done yet
+- Registry, file and network prompts; Set 4; a prompt asking for OriginalFileName; user trial; real attack
+  logs; real public reports for a larger held-out extraction key (need the lab PC or the team).

@@ -1,0 +1,236 @@
+group,set,technique,rule,yara_ok,shown,variant,benign,extra_benign,dropped,error,verdict
+SigmaHQ reference,1,T1059.001,proc_creation_win_powershell_susp_download_patterns.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,1,T1218.011,proc_creation_win_rundll32_sys.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,1,T1218.005,proc_creation_win_mshta_javascript.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,1,T1218.010,proc_creation_win_regsvr32_http_ip_pattern.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,1,T1105,proc_creation_win_certutil_download.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,1,T1053.005,proc_creation_win_schtasks_creation_temp_folder.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,1,T1547.001,proc_creation_win_reg_add_run_key.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,1,T1136.001,proc_creation_win_net_user_add.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,1,T1003.001,proc_creation_win_sysinternals_procdump_lsass.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,1,T1197,proc_creation_win_bitsadmin_download_susp_extensions.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,1,T1047,proc_creation_win_wmic_process_creation.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,1,T1033,proc_creation_win_whoami_priv_discovery.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,2,T1218.001,proc_creation_win_hh_chm_remote_download_or_execution.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,2,T1021.002,proc_creation_win_net_use_mount_admin_share.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,2,T1560.001,proc_creation_win_rar_compression_with_password.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,2,T1222.001,proc_creation_win_takeown_recursive_own.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,2,T1489,proc_creation_win_net_stop_service.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,2,T1482,proc_creation_win_dsquery_domain_trust_discovery.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,2,T1218.008,proc_creation_win_odbcconf_register_dll_regsvr.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,2,T1546.007,proc_creation_win_netsh_helper_dll_persistence.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,2,T1090,proc_creation_win_netsh_port_forwarding_3389.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,2,T1485,proc_creation_win_cipher_overwrite_deleted_data.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,2,T1490,proc_creation_win_bcdedit_boot_conf_tamper.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,2,T1059,proc_creation_win_forfiles_proxy_execution_.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,3,T1003.002,proc_creation_win_hktl_pypykatz.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,3,T1021.006,proc_creation_win_hktl_evil_winrm.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,3,T1040,proc_creation_win_susp_network_sniffing.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,3,T1053.002,proc_creation_win_at_interactive_execution.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,3,T1082,proc_creation_win_dtrace_kernel_dump.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,3,T1112,proc_creation_win_virtualbox_vboxdrvinst_execution.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,3,T1113,proc_creation_win_psr_capture_screenshots.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,3,T1123,proc_creation_win_soundrecorder_audio_capture.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,3,T1176.001,proc_creation_win_browsers_chromium_load_extension.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,3,T1185,proc_creation_win_browsers_remote_debugging.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,3,T1202,proc_creation_win_lolbin_runscripthelper.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,3,T1218,proc_creation_win_dsacls_password_spray.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,3,T1219.002,proc_creation_win_ssm_agent_abuse.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,3,T1220,proc_creation_win_msxsl_remote_execution.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,3,T1529,proc_creation_win_shutdown_execution.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,3,T1563.002,proc_creation_win_mstsc_rdp_hijack_shadowing.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,3,T1564.004,proc_creation_win_lolbin_printbrm.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,3,T1572,proc_creation_win_ssh_port_forward.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,3,T1574,proc_creation_win_registry_cimprovider_dll_load.yml,True,True,True,False,0,,,PASS
+SigmaHQ reference,3,T1615,proc_creation_win_gpresult_execution.yml,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 1,1,T1003.001,20261111_1403_set1_v3a/T1003.001_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 1,1,T1003.001,20261111_1403_set1_v3a/T1003.001_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 1,1,T1003.001,20261111_1403_set1_v3a/T1003.001_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 1,1,T1033,20261111_1403_set1_v3a/T1033_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 1,1,T1033,20261111_1403_set1_v3a/T1033_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 1,1,T1033,20261111_1403_set1_v3a/T1033_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 1,1,T1047,20261111_1403_set1_v3a/T1047_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 1,1,T1047,20261111_1403_set1_v3a/T1047_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 1,1,T1047,20261111_1403_set1_v3a/T1047_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 1,1,T1053.005,20261111_1403_set1_v3a/T1053.005_repeat1,True,True,False,False,0,,,TOO_NARROW
+qwen2.5-coder:7b v3a set 1,1,T1053.005,20261111_1403_set1_v3a/T1053.005_repeat2,True,True,False,False,0,,,TOO_NARROW
+qwen2.5-coder:7b v3a set 1,1,T1053.005,20261111_1403_set1_v3a/T1053.005_repeat3,True,True,False,False,0,,,TOO_NARROW
+qwen2.5-coder:7b v3a set 1,1,T1059.001,20261111_1403_set1_v3a/T1059.001_repeat1,True,True,False,False,0,,,TOO_NARROW
+qwen2.5-coder:7b v3a set 1,1,T1059.001,20261111_1403_set1_v3a/T1059.001_repeat2,True,True,False,False,0,,,TOO_NARROW
+qwen2.5-coder:7b v3a set 1,1,T1059.001,20261111_1403_set1_v3a/T1059.001_repeat3,True,True,False,False,0,,,TOO_NARROW
+qwen2.5-coder:7b v3a set 1,1,T1105,20261111_1403_set1_v3a/T1105_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 1,1,T1105,20261111_1403_set1_v3a/T1105_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 1,1,T1105,20261111_1403_set1_v3a/T1105_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 1,1,T1136.001,20261111_1403_set1_v3a/T1136.001_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 1,1,T1136.001,20261111_1403_set1_v3a/T1136.001_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 1,1,T1136.001,20261111_1403_set1_v3a/T1136.001_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 1,1,T1197,20261111_1403_set1_v3a/T1197_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 1,1,T1197,20261111_1403_set1_v3a/T1197_repeat2,True,True,False,False,0,,,TOO_NARROW
+qwen2.5-coder:7b v3a set 1,1,T1197,20261111_1403_set1_v3a/T1197_repeat3,True,True,False,False,0,,,TOO_NARROW
+qwen2.5-coder:7b v3a set 1,1,T1218.005,20261111_1403_set1_v3a/T1218.005_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 1,1,T1218.005,20261111_1403_set1_v3a/T1218.005_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 1,1,T1218.005,20261111_1403_set1_v3a/T1218.005_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 1,1,T1218.010,20261111_1403_set1_v3a/T1218.010_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 1,1,T1218.010,20261111_1403_set1_v3a/T1218.010_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 1,1,T1218.010,20261111_1403_set1_v3a/T1218.010_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 1,1,T1218.011,20261111_1403_set1_v3a/T1218.011_repeat1,True,True,False,False,0,,,TOO_NARROW
+qwen2.5-coder:7b v3a set 1,1,T1218.011,20261111_1403_set1_v3a/T1218.011_repeat2,True,True,False,False,0,,,TOO_NARROW
+qwen2.5-coder:7b v3a set 1,1,T1218.011,20261111_1403_set1_v3a/T1218.011_repeat3,True,True,False,False,0,,,TOO_NARROW
+qwen2.5-coder:7b v3a set 1,1,T1547.001,20261111_1403_set1_v3a/T1547.001_repeat1,True,True,False,False,0,,,TOO_NARROW
+qwen2.5-coder:7b v3a set 1,1,T1547.001,20261111_1403_set1_v3a/T1547.001_repeat2,True,True,False,False,0,,,TOO_NARROW
+qwen2.5-coder:7b v3a set 1,1,T1547.001,20261111_1403_set1_v3a/T1547.001_repeat3,True,True,False,False,0,,,TOO_NARROW
+qwen2.5-coder:14b v3b set 1,1,T1003.001,20261111_1413_set1_v3b/T1003.001_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 1,1,T1003.001,20261111_1413_set1_v3b/T1003.001_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 1,1,T1003.001,20261111_1413_set1_v3b/T1003.001_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 1,1,T1033,20261111_1413_set1_v3b/T1033_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 1,1,T1033,20261111_1413_set1_v3b/T1033_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 1,1,T1033,20261111_1413_set1_v3b/T1033_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 1,1,T1047,20261111_1413_set1_v3b/T1047_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 1,1,T1047,20261111_1413_set1_v3b/T1047_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 1,1,T1047,20261111_1413_set1_v3b/T1047_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 1,1,T1053.005,20261111_1413_set1_v3b/T1053.005_repeat1,True,True,True,True,0,,,NOISY
+qwen2.5-coder:14b v3b set 1,1,T1053.005,20261111_1413_set1_v3b/T1053.005_repeat2,True,True,True,True,0,,,NOISY
+qwen2.5-coder:14b v3b set 1,1,T1053.005,20261111_1413_set1_v3b/T1053.005_repeat3,True,True,True,True,0,,,NOISY
+qwen2.5-coder:14b v3b set 1,1,T1059.001,20261111_1413_set1_v3b/T1059.001_repeat1,True,True,False,False,0,,,TOO_NARROW
+qwen2.5-coder:14b v3b set 1,1,T1059.001,20261111_1413_set1_v3b/T1059.001_repeat2,True,True,False,False,0,,,TOO_NARROW
+qwen2.5-coder:14b v3b set 1,1,T1059.001,20261111_1413_set1_v3b/T1059.001_repeat3,True,True,False,False,0,,,TOO_NARROW
+qwen2.5-coder:14b v3b set 1,1,T1105,20261111_1413_set1_v3b/T1105_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 1,1,T1105,20261111_1413_set1_v3b/T1105_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 1,1,T1105,20261111_1413_set1_v3b/T1105_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 1,1,T1136.001,20261111_1413_set1_v3b/T1136.001_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 1,1,T1136.001,20261111_1413_set1_v3b/T1136.001_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 1,1,T1136.001,20261111_1413_set1_v3b/T1136.001_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 1,1,T1197,20261111_1413_set1_v3b/T1197_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 1,1,T1197,20261111_1413_set1_v3b/T1197_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 1,1,T1197,20261111_1413_set1_v3b/T1197_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 1,1,T1218.005,20261111_1413_set1_v3b/T1218.005_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 1,1,T1218.005,20261111_1413_set1_v3b/T1218.005_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 1,1,T1218.005,20261111_1413_set1_v3b/T1218.005_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 1,1,T1218.010,20261111_1413_set1_v3b/T1218.010_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 1,1,T1218.010,20261111_1413_set1_v3b/T1218.010_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 1,1,T1218.010,20261111_1413_set1_v3b/T1218.010_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 1,1,T1218.011,20261111_1413_set1_v3b/T1218.011_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 1,1,T1218.011,20261111_1413_set1_v3b/T1218.011_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 1,1,T1218.011,20261111_1413_set1_v3b/T1218.011_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 1,1,T1547.001,20261111_1413_set1_v3b/T1547.001_repeat1,True,True,True,True,1,,,NOISY
+qwen2.5-coder:14b v3b set 1,1,T1547.001,20261111_1413_set1_v3b/T1547.001_repeat2,True,True,True,True,1,,,NOISY
+qwen2.5-coder:14b v3b set 1,1,T1547.001,20261111_1413_set1_v3b/T1547.001_repeat3,True,True,True,True,1,,,NOISY
+qwen2.5-coder:14b v3b set 3,3,T1003.002,20261111_1500_set3_v3b/T1003.002_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1003.002,20261111_1500_set3_v3b/T1003.002_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1003.002,20261111_1500_set3_v3b/T1003.002_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1021.006,20261111_1500_set3_v3b/T1021.006_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1021.006,20261111_1500_set3_v3b/T1021.006_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1021.006,20261111_1500_set3_v3b/T1021.006_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1040,20261111_1500_set3_v3b/T1040_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1040,20261111_1500_set3_v3b/T1040_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1040,20261111_1500_set3_v3b/T1040_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1053.002,20261111_1500_set3_v3b/T1053.002_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1053.002,20261111_1500_set3_v3b/T1053.002_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1053.002,20261111_1500_set3_v3b/T1053.002_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1082,20261111_1500_set3_v3b/T1082_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1082,20261111_1500_set3_v3b/T1082_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1082,20261111_1500_set3_v3b/T1082_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1112,20261111_1500_set3_v3b/T1112_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1112,20261111_1500_set3_v3b/T1112_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1112,20261111_1500_set3_v3b/T1112_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1113,20261111_1500_set3_v3b/T1113_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1113,20261111_1500_set3_v3b/T1113_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1113,20261111_1500_set3_v3b/T1113_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1123,20261111_1500_set3_v3b/T1123_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1123,20261111_1500_set3_v3b/T1123_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1123,20261111_1500_set3_v3b/T1123_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1176.001,20261111_1500_set3_v3b/T1176.001_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1176.001,20261111_1500_set3_v3b/T1176.001_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1176.001,20261111_1500_set3_v3b/T1176.001_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1185,20261111_1500_set3_v3b/T1185_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1185,20261111_1500_set3_v3b/T1185_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1185,20261111_1500_set3_v3b/T1185_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1202,20261111_1500_set3_v3b/T1202_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1202,20261111_1500_set3_v3b/T1202_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1202,20261111_1500_set3_v3b/T1202_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1218,20261111_1500_set3_v3b/T1218_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1218,20261111_1500_set3_v3b/T1218_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1218,20261111_1500_set3_v3b/T1218_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1219.002,20261111_1500_set3_v3b/T1219.002_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1219.002,20261111_1500_set3_v3b/T1219.002_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1219.002,20261111_1500_set3_v3b/T1219.002_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1220,20261111_1500_set3_v3b/T1220_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1220,20261111_1500_set3_v3b/T1220_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1220,20261111_1500_set3_v3b/T1220_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1529,20261111_1500_set3_v3b/T1529_repeat1,True,True,False,False,0,,,TOO_NARROW
+qwen2.5-coder:14b v3b set 3,3,T1529,20261111_1500_set3_v3b/T1529_repeat2,True,True,False,False,0,,,TOO_NARROW
+qwen2.5-coder:14b v3b set 3,3,T1529,20261111_1500_set3_v3b/T1529_repeat3,True,True,False,False,0,,,TOO_NARROW
+qwen2.5-coder:14b v3b set 3,3,T1563.002,20261111_1500_set3_v3b/T1563.002_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1563.002,20261111_1500_set3_v3b/T1563.002_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1563.002,20261111_1500_set3_v3b/T1563.002_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1564.004,20261111_1500_set3_v3b/T1564.004_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1564.004,20261111_1500_set3_v3b/T1564.004_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1564.004,20261111_1500_set3_v3b/T1564.004_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1572,20261111_1500_set3_v3b/T1572_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1572,20261111_1500_set3_v3b/T1572_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1572,20261111_1500_set3_v3b/T1572_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1574,20261111_1500_set3_v3b/T1574_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1574,20261111_1500_set3_v3b/T1574_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1574,20261111_1500_set3_v3b/T1574_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1615,20261111_1500_set3_v3b/T1615_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1615,20261111_1500_set3_v3b/T1615_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:14b v3b set 3,3,T1615,20261111_1500_set3_v3b/T1615_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1003.002,20261111_1507_set3_v3a/T1003.002_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1003.002,20261111_1507_set3_v3a/T1003.002_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1003.002,20261111_1507_set3_v3a/T1003.002_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1021.006,20261111_1507_set3_v3a/T1021.006_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1021.006,20261111_1507_set3_v3a/T1021.006_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1021.006,20261111_1507_set3_v3a/T1021.006_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1040,20261111_1507_set3_v3a/T1040_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1040,20261111_1507_set3_v3a/T1040_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1040,20261111_1507_set3_v3a/T1040_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1053.002,20261111_1507_set3_v3a/T1053.002_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1053.002,20261111_1507_set3_v3a/T1053.002_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1053.002,20261111_1507_set3_v3a/T1053.002_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1082,20261111_1507_set3_v3a/T1082_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1082,20261111_1507_set3_v3a/T1082_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1082,20261111_1507_set3_v3a/T1082_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1112,20261111_1507_set3_v3a/T1112_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1112,20261111_1507_set3_v3a/T1112_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1112,20261111_1507_set3_v3a/T1112_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1113,20261111_1507_set3_v3a/T1113_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1113,20261111_1507_set3_v3a/T1113_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1113,20261111_1507_set3_v3a/T1113_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1123,20261111_1507_set3_v3a/T1123_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1123,20261111_1507_set3_v3a/T1123_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1123,20261111_1507_set3_v3a/T1123_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1176.001,20261111_1507_set3_v3a/T1176.001_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1176.001,20261111_1507_set3_v3a/T1176.001_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1176.001,20261111_1507_set3_v3a/T1176.001_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1185,20261111_1507_set3_v3a/T1185_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1185,20261111_1507_set3_v3a/T1185_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1185,20261111_1507_set3_v3a/T1185_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1202,20261111_1507_set3_v3a/T1202_repeat1,True,True,False,False,0,,,TOO_NARROW
+qwen2.5-coder:7b v3a set 3,3,T1202,20261111_1507_set3_v3a/T1202_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1202,20261111_1507_set3_v3a/T1202_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1218,20261111_1507_set3_v3a/T1218_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1218,20261111_1507_set3_v3a/T1218_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1218,20261111_1507_set3_v3a/T1218_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1219.002,20261111_1507_set3_v3a/T1219.002_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1219.002,20261111_1507_set3_v3a/T1219.002_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1219.002,20261111_1507_set3_v3a/T1219.002_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1220,20261111_1507_set3_v3a/T1220_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1220,20261111_1507_set3_v3a/T1220_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1220,20261111_1507_set3_v3a/T1220_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1529,20261111_1507_set3_v3a/T1529_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1529,20261111_1507_set3_v3a/T1529_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1563.002,20261111_1507_set3_v3a/T1563.002_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1563.002,20261111_1507_set3_v3a/T1563.002_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1563.002,20261111_1507_set3_v3a/T1563.002_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1564.004,20261111_1507_set3_v3a/T1564.004_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1564.004,20261111_1507_set3_v3a/T1564.004_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1564.004,20261111_1507_set3_v3a/T1564.004_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1572,20261111_1507_set3_v3a/T1572_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1572,20261111_1507_set3_v3a/T1572_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1572,20261111_1507_set3_v3a/T1572_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1574,20261111_1507_set3_v3a/T1574_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1574,20261111_1507_set3_v3a/T1574_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1574,20261111_1507_set3_v3a/T1574_repeat3,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1615,20261111_1507_set3_v3a/T1615_repeat1,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1615,20261111_1507_set3_v3a/T1615_repeat2,True,True,True,False,0,,,PASS
+qwen2.5-coder:7b v3a set 3,3,T1615,20261111_1507_set3_v3a/T1615_repeat3,True,True,True,False,0,,,PASS

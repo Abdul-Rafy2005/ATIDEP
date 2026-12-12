@@ -26,6 +26,7 @@ export const Header = ({ searchQuery, setSearchQuery, activeTab, theme, onToggle
     gate: 'Gate Validator',
     pipeline: 'Pipeline Studio',
     priority: 'Priority Backlog',
+    library: 'Rule Library',
   };
 
   return (

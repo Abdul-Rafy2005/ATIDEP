@@ -1,0 +1,6 @@
+Collection and capture
+
+On the jump host the intruder started a packet capture with
+"C:\Program Files\Wireshark\tshark.exe" -i 3 -w C:\Users\Public\c.pcapng
+and recorded the user's screen with C:\Windows\System32\psr.exe /start /gui 0 /output C:\Users\Public\s.zip.
+Audio was not captured.

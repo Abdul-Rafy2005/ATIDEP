@@ -1,0 +1,5 @@
+Hardening guidance
+
+Administrators can confirm a download is genuine with certutil -hashfile setup.exe SHA256.
+To see which group policies apply, run gpresult /r on the client.
+Neither command is malicious; they are listed here as good practice.

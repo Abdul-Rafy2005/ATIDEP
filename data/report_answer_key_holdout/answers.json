@@ -1,0 +1,10 @@
+{
+  "note": "Held-out answer key written by the ATIDEP team on 2026-12-12, after the extractor was changed on the development key and before it was run on these files. Run once; do not change the extractor to fit it. h02 lists harmless tool use and must give no techniques.",
+  "reports": {
+    "h01_sniffing.txt": [["T1040", "-w"], ["T1113", "/start"]],
+    "h02_benign_mentions.txt": [],
+    "h03_tunnel.html": [["T1572", "-R"], ["T1529", "/r"]],
+    "h04_proxy_exec.txt": [["T1218.011", ".sys"], ["T1220", ".xsl"]],
+    "h05_bits_takeown.txt": [["T1197", "/transfer"], ["T1222.001", "/r"]]
+  }
+}

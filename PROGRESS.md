@@ -763,3 +763,70 @@ Antigravity started on 2026-11-06
 - Files: dashboard/pipeline_service.py (find_saved_model_rule, new rule_source "saved_model"), dashboard/frontend/src/types/index.ts and views/PipelineView.tsx (label "Stored model rule (not drafted now)"), tests/test_gap_fixes.py (one test replaced by three), docs/JURY_QA.md (Q13). The note shows a short message instead of the raw Windows error. Frontend rebuilt.
 - Checks: simulated no Ollama (ATIDEP_OLLAMA_URL set to a dead port): Set 1 samples gave NOISY, TOO_NARROW, PASS, same as the live runs. Browser: badge "Stored model rule (not drafted now)" and the note were shown. Tests: 263 passed.
 - WARN: with ATIDEP_PIPELINE_LLM=0 (used by tests) the reference rule is still shown. The SRS, SDS, report and README still describe the old fallback and say 258 tests.
+
+### 2026-12-12: Task 44 - Set up the personal laptop (no Ollama)
+- Status: DONE (two items need the user, see WARN)
+- Machine: personal laptop, repo at D:\Projects\FYP\ATIDEP, Python 3.14.4 (not 3.13), Node 24.18.0, npm 11.16.0. No Ollama, by choice.
+- Installed: pytest (pip). Already present: pySigma 1.5.1, pySigma-backend-sqlite 2.0.0, splunk and kusto backends, PyYAML 6.0.3, Flask 3.1.3. Frontend: npm install in dashboard/frontend (package-lock.json unchanged).
+- Files changed: PROGRESS.md only.
+- Self-check:
+  | EXPECTED | ACTUAL | RESULT |
+  | pytest tests/ | 258 passed, 5 failed (all from the frozen hash check) | WARN |
+  | tools/check_frozen.py | 5 CHANGED, but hashes match once CRLF is turned back into LF | WARN |
+  | Frontend vite build (to a temp folder) and eslint | built, 0 lint problems | PASS |
+- WARN lines:
+  - git core.autocrlf=true on this laptop checks out files with CRLF, so the frozen SHA-256 hashes do not match and the Set 3 lock and 5 tests fail. File content is identical to the lab PC. Fix needs the frozen files checked out with LF on this laptop.
+  - Windows Defender flags data/sigmahq_test_logs/proc_creation_win_whoami_priv_discovery/97a80ec7-0e2f-4d05-9ef4-65760e634f6b.json (real SigmaHQ test log, harmless text) and removed it from disk. validator/test_real.py cannot run. Restore with git checkout after adding a Defender exclusion for the repo folder.
+  - Python here is 3.14, not 3.13. Results from this laptop must say so.
+  - npm audit reports 5 issues (1 critical in cross-spawn, a build tool dependency). Not fixed, to keep the lab PC lock file the same.
+
+### 2026-12-12: Task 44b - Laptop fixes (frozen hashes, Defender)
+- Status: DONE
+- The user added a Defender exclusion for data/ and restored data/sigmahq_test_logs with git checkout. validator/test_real.py and validator/test_set2_real_rules.py: all good.
+- Frozen hashes: FROZEN.md mixes line endings. 7 files were hashed with CRLF (v1.py, v2.py, runner.py, generate.py, techniques_set2.py, analyze_results.py, run_experiment.py) and 5 with LF (v2_1.py, v3a.py, v3b.py, techniques_set3.py, scoring.py). All 12 match the committed content. On this laptop the 5 LF files are checked out as LF through .git/info/attributes (local only, not committed). No tracked file changed.
+- Self-check:
+  | EXPECTED | ACTUAL | RESULT |
+  | tools/check_frozen.py | all 12 verified | PASS |
+  | pytest tests/ | 263 passed | PASS |
+  | Real SigmaHQ rule tests | all good | PASS |
+- WARN lines: on any new machine with core.autocrlf=true the same 5 files will fail the hash check unless the same .git/info/attributes lines are added.
+
+### 2026-12-12: Task 45 - FYP-II start: gate v2, rule library, report parsing
+- Status: DONE (EQL and YARA waiting for package install approval)
+- Summary and findings: docs/FYP2_PROGRESS.md
+- Files created: generator/hard_cases.py, validator/gate_v2.py, tools/rescore_gate_v2.py, library/__init__.py, library/rule_library.py, library/import_saved.py, dashboard/library_api.py, dashboard/frontend/src/views/RuleLibraryView.tsx, reports/__init__.py, reports/report_parser.py, tools/eval_extraction.py, data/report_answer_key/ (8 reports + answers.json), data/report_answer_key_holdout/ (5 reports + answers.json), tests/test_gate_v2.py (98), tests/test_rule_library.py (12), tests/test_report_parser.py (11), docs/FYP2_PROGRESS.md, .claude/launch.json, results/gate_v2/, results/extraction_eval/, results/extraction_eval_holdout/
+- Files changed: dashboard/app.py (registers the library routes, 3 lines), dashboard/frontend/src/App.tsx, components/Sidebar.tsx, components/Header.tsx (Rule Library tab), .gitignore (data/rule_library.db), PROGRESS.md. Frontend rebuilt. No frozen file, prompt, gate (runner.py, scoring.py) or test set changed.
+- Self-check:
+  | EXPECTED | ACTUAL | RESULT |
+  | pytest tests/ | 384 passed (263 + 121 new) | PASS |
+  | tools/check_frozen.py | all 12 verified | PASS |
+  | SigmaHQ rules under gate v2 (fairness) | 44 of 44 PASS, 0 fire on extra harmless lines | PASS |
+  | Copy-the-line rule under gate v2 | never PASS (test_copy_the_line_rule_is_too_narrow) | PASS |
+  | Gate v2 re-score of 911 saved rules | v1 PASS counts match FYP-I reports (57, 58, 47, 35, 21, 16) | PASS |
+  | Rule Library page in browser | loads, open, retire, restore work | PASS |
+  | Report extraction, held-out first run | 8/8 techniques, 2 false positives, 6/8 commands | WARN |
+- WARN lines:
+  - FYP-I gate matches plain field values case-sensitively (SQLite '='), against the Sigma standard. Gate v2 fixes this in its own code; FYP-I numbers are unchanged and still reproducible.
+  - No saved model rule uses OriginalFileName, so 0 model rules survive the renamed-program evasion.
+  - Extra harmless lines caught only 1 noisy rule; they need to be harder.
+  - Report extraction flags harmless tool mentions (2 false positives on the held-out key). Held-out numbers after the bug fixes are not clean.
+  - AGENTS.md FYP-II section and the pysigma-backend-elasticsearch / yara-python install were not done (need approval).
+  - Browser console shows "d3 is not defined" on the old Flask page at / (CDN not reachable offline). Not caused by this task.
+
+### 2026-12-12: Task 46 - Elastic EQL export and YARA generation
+- Status: DONE
+- Files created: export/eql_backend.py, export/eql_check.py, export/yara_gen.py, tools/eval_yara.py, tests/test_eql_export.py (52), tests/test_yara_gen.py (54), results/yara_eval/
+- Files changed: export/rule_export.py (eql and yara formats), dashboard/frontend/src/views/GateValidatorView.tsx (two export options), docs/FYP2_PROGRESS.md, PROGRESS.md. Frontend rebuilt.
+- Packages: yara-x 1.25.0 installed by the user. pysigma-backend-elasticsearch 2.2.1 was installed by the user but needs pySigma 2.x; pySigma 1.5.1 and PyYAML 6.0.3 were reinstalled (user site) and the Elastic package is not used.
+- Self-check:
+  | EXPECTED | ACTUAL | RESULT |
+  | pytest tests/ | 490 passed | PASS |
+  | tools/check_frozen.py | all 12 verified | PASS |
+  | Gate v2 re-score after package change | same counts (463, 462, 1, 0) | PASS |
+  | EQL vs SQL on same events | 352 + 6,896 checks, 0 differences | PASS |
+  | YARA from 44 SigmaHQ rules | 44 compile, 44 PASS on script test | PASS |
+  | Gate page export to EQL and YARA in browser | both shown | PASS |
+- WARN lines:
+  - C:\Program Files\Python314 still holds pySigma 2.4.0 and pysigma-backend-elasticsearch 2.2.1 (needs admin to remove). Python loads 1.5.1 from the user folder first; results unchanged.
+  - EQL not run on a real Elasticsearch; checked with our own evaluator only.
+  - YARA from Sigma is looser than the gate (no field boundaries): 6 noisy Set 1 rules from 14b v3b.

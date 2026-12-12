@@ -1,0 +1,4 @@
+The group is known for Scheduled Task (T1053.005) and BITS Jobs (T1197). In this
+campaign we only saw the scheduled task, created with
+schtasks /create /tn "MicrosoftEdgeUpdateCore" /tr "C:\Users\Public\edge.exe" /sc minute /mo 30 /f
+No BITS activity was observed.

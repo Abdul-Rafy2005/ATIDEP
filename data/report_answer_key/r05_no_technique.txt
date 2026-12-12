@@ -1,0 +1,5 @@
+Advisory: patch your VPN appliances
+
+Several vendors released fixes this month for flaws in remote access gateways.
+Administrators should update firmware, rotate certificates and review accounts.
+No malware samples or command lines were shared with this advisory.
