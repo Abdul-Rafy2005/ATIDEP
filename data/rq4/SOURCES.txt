@@ -1,0 +1,6 @@
+Fetched 2026-12-12 by tools/fetch_rq4_data.py
+https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json (ATT&CK 20.1) sha256 539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5
+https://ctid.mitre.org/mappings/data/kev/attack-15.1/kev-02.13.2025/enterprise/kev-02.13.2025_attack-15.1-enterprise_json.json sha256 38e34454ddcd9c50297dbed7d106c95ab98985ddfc13a420112606a792129a8b
+https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/{year}/{group}xxx/{cve}.json (296 records, 0 without CVSS: -)
+kev_cvss.csv sha256 7af513f27198fa9db0976e37656c5231c06462deac5db4c80342a85e07ad362e
+attack_ids.json sha256 899f70eada7a5d23bd242ac15aff77db87693e3f2c0e69589ae38ed13fc1fe26
