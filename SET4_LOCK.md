@@ -1,0 +1,32 @@
+# Set 4 Lock
+
+Set 4 test data, its SigmaHQ reference rules, prompt v4 and the gate v2 code.
+Hashes are SHA-256 of the file with CRLF turned into LF. Check with `python tools/lock_set4.py --verify`.
+
+| File | SHA-256 |
+| --- | --- |
+| generator/techniques_set4.py | 2fa614940fd87ccabfd95b73f41823ab0da42ce798d087dfac902442523896b9 |
+| results/techniques_set4.csv | 0933310bcc03e0b0cf3618f5622de29672394aa5360aa3e55a55d52439e4e0c8 |
+| generator/hard_cases.py | 4a91ef9a0d7307ba8cee3d749021d92cebf21c9fd09338ba27f5107ab0ddd644 |
+| validator/gate_v2.py | f41c80779b10b9121cd7c69475ddf20d5e4b5ec14841285b855c5a865ab93d07 |
+| llm/prompts/v4.py | 1998ae76dc9a1204a1d30e1050e3255061dbd8abb0aa00cae955c45eaca756a2 |
+| data/sigmahq_rules_set4/proc_creation_win_attrib_hiding_files.yml | 1880975d49992867918cc4fd72dfe3e71f09187e5ab85dc15bc7229b46cba34e |
+| data/sigmahq_rules_set4/proc_creation_win_auditpol_susp_execution.yml | 7f8cb4a8250f361f33bec9eb5d20e83d04de438338eca2d6dc611236ba6a4152 |
+| data/sigmahq_rules_set4/proc_creation_win_cmdkey_recon.yml | 6a77dd5a81537a8a8a4159cb1d8c7119fb89bf459303e86c1003704540bf2656 |
+| data/sigmahq_rules_set4/proc_creation_win_csvde_export.yml | b88c9156210cc05dcdd0d066420552eaa0e0bf85735cc20f1413fa1b17a7c55d |
+| data/sigmahq_rules_set4/proc_creation_win_esentutl_webcache.yml | dc21b45d9947e210b4cfdf764549bb5563bfc9ec305b439d7ceb441855ce75c3 |
+| data/sigmahq_rules_set4/proc_creation_win_findstr_gpp_passwords.yml | 918588cd1f98a01092dee6b4a0d5136cba6543a44fcf7c375e3ae1a64920c71c |
+| data/sigmahq_rules_set4/proc_creation_win_fsutil_usage.yml | 8f3b008bef1afeff35f8a727b7bdf45bcebccf3e24a4b779dd617e6d6f456b42 |
+| data/sigmahq_rules_set4/proc_creation_win_logman_disable_eventlog.yml | 44fd5e2f773bd6ea70090b8ef5c017433e8b70a73078573f085922a7346d7d6a |
+| data/sigmahq_rules_set4/proc_creation_win_mpcmdrun_remove_windows_defender_definition.yml | 5bd66d4e59e9c46acad57f7245e611f37d0d81d65f721ec81125a6f22f9f6c87 |
+| data/sigmahq_rules_set4/proc_creation_win_msiexec_install_remote.yml | e77483c1c03e6bdc1f45af7325b14b75226415edcb0620e294d24c28da69a04b |
+| data/sigmahq_rules_set4/proc_creation_win_nltest_recon.yml | cfc600f13fb40bf8ddffedd8db10105818a5d59d843822be92555dbc9650aa06 |
+| data/sigmahq_rules_set4/proc_creation_win_ntdsutil_susp_usage.yml | 1ca3b6390715b68df315eaef03b089d6b8419d3bd3a1cd24bb1c98bc92da1f14 |
+| data/sigmahq_rules_set4/proc_creation_win_pua_rclone_execution.yml | 440d1946cabf546fb9a18822aaa50e99f5a80ce0a780d4abde719d3eac811ded |
+| data/sigmahq_rules_set4/proc_creation_win_sc_create_service.yml | 59b24c516a54ae18a6ea8e47f710e608f069b7fb422659f83b8a1f40ff5bfdac |
+| data/sigmahq_rules_set4/proc_creation_win_sdbinst_shim_persistence.yml | 9a64aa9fb76216465685eba0c58ad02560141edd4d4c3669e819f3ecde56c9a7 |
+| data/sigmahq_rules_set4/proc_creation_win_setspn_spn_enumeration.yml | 3e56eea5faadbf5b7ae65a804609fb7b99da9f727f625e4421544e636267847f |
+| data/sigmahq_rules_set4/proc_creation_win_susp_eventlog_clear.yml | 5bda69fd3427060fb4457490674e55cdf982b8cdb4c56e9e109b0dcfdb3634c6 |
+| data/sigmahq_rules_set4/proc_creation_win_tar_compression.yml | 30b00053198de4eaed1579cf57c0954e4a4d10225171b179d26d24032504b348 |
+| data/sigmahq_rules_set4/proc_creation_win_vaultcmd_list_creds.yml | 439cc2635310c6105a2a00d7fd203354d106b058f5216697f5698be30fc120f0 |
+| data/sigmahq_rules_set4/proc_creation_win_w32tm.yml | 748d765395aef0ecf5236aa776cc5826896edda957cb5cfefd1db0eb16a8d22f |

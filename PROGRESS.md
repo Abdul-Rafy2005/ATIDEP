@@ -830,3 +830,23 @@ Antigravity started on 2026-11-06
   - C:\Program Files\Python314 still holds pySigma 2.4.0 and pysigma-backend-elasticsearch 2.2.1 (needs admin to remove). Python loads 1.5.1 from the user folder first; results unchanged.
   - EQL not run on a real Elasticsearch; checked with our own evaluator only.
   - YARA from Sigma is looser than the gate (no field boundaries): 6 noisy Set 1 rules from 14b v3b.
+
+### 2026-12-12: Task 47 - Lab PC kit: prompt v4, Set 4, one-command run
+- Status: DONE (no model run; the runs are for the lab PC, see docs/LAB_RUN.md)
+- Files created: llm/prompts/v4.py, generator/techniques_set4.py, data/sigmahq_rules_set4/ (20 rules, SigmaHQ commit 97a340da), results/techniques_set4.csv, tools/download_set4_rules.py, tools/lock_set4.py, SET4_LOCK.md, llm/run_v4.py, tests/test_set4_kit.py (53), docs/LAB_RUN.md
+- Files changed: generator/hard_cases.py and validator/gate_v2.py (read Set 4), docs/FYP2_PROGRESS.md, PROGRESS.md
+- Set 4 change while building (before lock, before any model): T1003.005 shown line changed from 'cmdkey.exe /list' (part of the variant) to 'cmdkey.exe /list:TERMSRV/*'; variant is now 'cmdkey.exe /list:Domain:target=fileserver01'.
+- Self-check:
+  | EXPECTED | ACTUAL | RESULT |
+  | pytest tests/ | 543 passed | PASS |
+  | tools/check_frozen.py | all 12 verified | PASS |
+  | tools/lock_set4.py --verify | all 25 files unchanged | PASS |
+  | 20 SigmaHQ rules on Set 4, FYP-I strict and gate v2 | 20 PASS / 20 PASS, 0 of 40 extra harmless fired | PASS |
+  | Copy-the-line rule on Set 4, both gates | TOO_NARROW for 20 of 20 | PASS |
+  | Copy-the-line rule in run_v4.py's own summary (fake model) | TOO_NARROW 144 of 144, PASS 0 | PASS |
+  | Gate v2 re-score of 911 saved rules after editing gate_v2 | unchanged (463, 462, 1, 0) | PASS |
+  | Set 4 rule files vs SigmaHQ commit 97a340da | 20 of 20 same | PASS |
+- WARN lines:
+  - No model has run prompt v4 or Set 4. Speed estimate in docs/LAB_RUN.md is a guess from FYP-I timing.
+  - Prompt v4 and Set 4 have the same author (with Claude). Set 4 was written after v4 and locked before any run.
+  - Set 4 FYP-I verdicts come from gate_v2.verdict_v1 (same ladder and matching code), not from the frozen llm/scoring.py, which knows only sets 1 to 3.

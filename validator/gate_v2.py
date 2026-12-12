@@ -34,6 +34,24 @@ for sub in ("validator", "generator", "llm"):
 from runner import rule_to_sql, FIELDS
 from scoring import score_rule
 from hard_cases import hard_events, EVASION_TYPES
+from runner import rule_matches
+
+
+def verdict_v1(set_id, technique, rule_text):
+    """FYP-I strict verdict. Sets 1 to 3 use the frozen llm/scoring.py.
+    Set 4 is newer than the frozen scorer, so the same ladder is applied here
+    with the same matching code (runner.rule_matches, case-sensitive '=')."""
+    if int(set_id) != 4:
+        return score_rule(set_id, technique, rule_text).verdict
+    rule_to_sql(rule_text)  # raises on a syntax error
+    ev = hard_events(4, technique)
+    if not rule_matches(rule_text, ev["shown"]):
+        return "MISSED_SHOWN"
+    if rule_matches(rule_text, ev["benign"]):
+        return "NOISY"
+    if not rule_matches(rule_text, ev["variant"]):
+        return "TOO_NARROW"
+    return "PASS"
 
 
 def matches_nocase(sql, event, fields=FIELDS):
@@ -51,11 +69,11 @@ def matches_nocase(sql, event, fields=FIELDS):
 def score_rule_v2(set_id, technique, rule_text):
     """Score one rule under gate v2. Returns a plain dict."""
     try:
-        verdict_v1 = score_rule(set_id, technique, rule_text).verdict
+        verdict_v1_ = verdict_v1(set_id, technique, rule_text)
     except Exception:
-        verdict_v1 = "SYNTAX_ERROR"
+        verdict_v1_ = "SYNTAX_ERROR"
     out = {
-        "verdict_v1": verdict_v1,
+        "verdict_v1": verdict_v1_,
         "verdict_v2": "SYNTAX_ERROR",
         "fires_shown": False,
         "fires_variant": False,

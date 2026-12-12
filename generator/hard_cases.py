@@ -24,6 +24,7 @@ not required to be caught by SigmaHQ rules; their result is reported as a
 baseline.
 
 This file does not change Sets 1 to 3 or the FYP-I gate.
+Set 4 (generator/techniques_set4.py) keeps its own extra harmless lines; this file reads them.
 """
 import os
 import sys
@@ -32,6 +33,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from generate import TECHNIQUES as TECH1, build_event, make_triple as make_triple1
 from techniques_set2 import TECHNIQUES2 as TECH2, make_triple as make_triple2
 from techniques_set3 import TECHNIQUES3 as TECH3, make_triple3
+from techniques_set4 import TECHNIQUES4 as TECH4, make_triple4
 
 S32 = r"C:\Windows\System32"
 RUBY = r"C:\Ruby30-x64\bin\ruby.exe"
@@ -142,19 +144,19 @@ RENAMED_IMAGE = r"C:\Users\Public\update_helper.exe"
 
 
 def _table(set_id):
-    return {1: TECH1, 2: TECH2, 3: TECH3}[int(set_id)]
+    return {1: TECH1, 2: TECH2, 3: TECH3, 4: TECH4}[int(set_id)]
 
 
 def set_of(technique):
-    """Return 1, 2 or 3 for a process creation technique id, or None."""
-    for n, t in ((1, TECH1), (2, TECH2), (3, TECH3)):
+    """Return 1, 2, 3 or 4 for a process creation technique id, or None."""
+    for n, t in ((1, TECH1), (2, TECH2), (3, TECH3), (4, TECH4)):
         if technique in t:
             return n
     return None
 
 
 def _triple(set_id, technique):
-    return {1: make_triple1, 2: make_triple2, 3: make_triple3}[int(set_id)](technique)
+    return {1: make_triple1, 2: make_triple2, 3: make_triple3, 4: make_triple4}[int(set_id)](technique)
 
 
 def split_program(command_line, image):
@@ -207,7 +209,8 @@ def hard_events(set_id, technique):
     """
     shown, variant, benign = _triple(set_id, technique)
     image = _table(set_id)[technique]["image"]
-    extra = [build_event(image, line) for line in EXTRA_BENIGN[technique]]
+    lines = EXTRA_BENIGN[technique] if int(set_id) != 4 else _table(4)[technique]["extra_benign"]
+    extra = [build_event(image, line) for line in lines]
     evasions = {}
     for kind, (img, line) in evasion_lines(set_id, technique).items():
         ev = build_event(img, line)

@@ -102,6 +102,28 @@ pySigma 1.5.1 and PyYAML 6.0.3 were reinstalled in the user folder, which Python
 frozen hashes and the gate v2 re-score give the same results as before. The 2.4.0 copy and the
 Elastic package are still in C:\Program Files and should be removed from an admin PowerShell.
 
-## 7. Not done yet
-- Registry, file and network prompts; Set 4; a prompt asking for OriginalFileName; user trial; real attack
-  logs; real public reports for a larger held-out extraction key (need the lab PC or the team).
+## 7. Lab PC kit: prompt v4 and Set 4 (2026-12-12)
+
+Files: llm/prompts/v4.py, generator/techniques_set4.py, data/sigmahq_rules_set4/ (20 rules),
+results/techniques_set4.csv, tools/download_set4_rules.py, tools/lock_set4.py, SET4_LOCK.md,
+llm/run_v4.py, tests/test_set4_kit.py (53 tests), docs/LAB_RUN.md.
+Small edits: generator/hard_cases.py and validator/gate_v2.py now also read Set 4.
+
+- Prompt v4 = v3b plus two changes from the gate v2 findings: match the program with Image|endswith
+  OR OriginalFileName, and one word or flag per value. Written before Set 4 existed.
+- Set 4: 20 techniques whose ids are not in sets 1 to 3 or the prompt examples; only findstr.exe was
+  used before. SigmaHQ reference rules come from commit 97a340da (checked with the download script).
+  All 20 PASS the FYP-I strict gate and gate v2 and fire on none of the 40 extra harmless lines.
+  A copy of the shown line is TOO_NARROW under both gates for all 20 techniques.
+- One change while building, before the lock and before any model: the T1003.005 shown line was
+  'cmdkey.exe /list', which is part of its variant, so a copied line would have passed. The shown line
+  became 'cmdkey.exe /list:TERMSRV/*' and the variant 'cmdkey.exe /list:Domain:target=fileserver01'.
+- The FYP-I scorer (llm/scoring.py) is frozen and knows only sets 1 to 3. For Set 4, gate_v2.verdict_v1
+  applies the same FYP-I ladder with the same matching code (runner.rule_matches).
+- llm/run_v4.py runs 4 configurations (14b v3b, 14b v4, 7b v3a, 7b v4) at the round 3 settings and
+  scores the first try with both gates. Tested only with a fake model.
+- Limitation: the same author (with Claude) wrote prompt v4 and Set 4.
+
+## 8. Not done yet
+- Run docs/LAB_RUN.md on the lab PC. Registry, file and network prompts; user trial; real attack logs;
+  real public reports for a larger held-out extraction key (need the lab PC or the team).
