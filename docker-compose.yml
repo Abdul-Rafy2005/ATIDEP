@@ -1,0 +1,46 @@
+# ATIDEP with Docker Compose (FYP-II): the dashboard and a local Ollama.
+#
+#   docker compose up -d --build
+#   docker compose exec ollama ollama pull qwen2.5-coder:14b
+#   open http://127.0.0.1:5000
+#
+# Ports are bound to 127.0.0.1 only. The rule library and coverage history are kept in
+# the atidep-data volume; Ollama models in the ollama-models volume.
+# GPU for Ollama (lab PC, NVIDIA): uncomment the deploy block below. Without it Ollama runs on CPU.
+# Module 5 (PyTorch): build with  docker compose build --build-arg WITH_ML=1
+
+services:
+  dashboard:
+    build:
+      context: .
+      args:
+        WITH_ML: "0"
+    image: atidep-dashboard
+    ports:
+      - "127.0.0.1:5000:5000"
+    environment:
+      ATIDEP_OLLAMA_URL: http://ollama:11434
+    volumes:
+      - atidep-data:/data
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama-models:/root/.ollama
+    restart: unless-stopped
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+volumes:
+  atidep-data:
+  ollama-models:

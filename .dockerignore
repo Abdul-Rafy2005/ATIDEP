@@ -1,0 +1,10 @@
+.git
+.claude
+.agents
+**/__pycache__
+**/*.pyc
+dashboard/frontend/node_modules
+dashboard/frontend/dist
+data/external
+data/rule_library.db
+data/coverage_history.db

@@ -1103,3 +1103,20 @@ Source: https://github.com/avast/avast-ctu-cape-dataset (MIT licence, paper arXi
   - Only process creation. Syslog sources without fields in Sigma (auth.log, sshd, sudo keyword rules) are not covered.
   - Field values are hand-written, not taken from a real Sysmon for Linux log.
   - No model run yet. Lab PC command: python llm/run_linux.py --model qwen2.5-coder:14b
+
+### 2026-12-13: Task 58 - Docker Compose deployment files
+- Status: DONE for the files and the start script. The image was NOT built: the Docker engine is not running on the laptop (docker CLI present, daemon refused). Build it on the lab PC.
+- Why: the proposal says the platform is "deployable through Docker Compose". There were no Docker files.
+- Files created: Dockerfile (stage 1 builds the React frontend with Node 24, stage 2 runs the dashboard on python:3.14-slim with requirements.txt; PyTorch only with --build-arg WITH_ML=1), docker-compose.yml (dashboard and ollama/ollama, ports bound to 127.0.0.1, volumes for the library database and Ollama models, GPU block commented for the lab PC), .dockerignore (no .git, node_modules, data/external or local databases), dashboard/serve.py (start without debug; ATIDEP_HOST and ATIDEP_PORT; fills a missing rule library once from saved files), tests/test_serve.py (3 tests)
+- dashboard/app.py is unchanged (its own start block stays for work on the laptop).
+
+| Check | EXPECTED | ACTUAL | Result |
+|---|---|---|---|
+| docker compose config | valid | exit 0 | PASS |
+| serve.py started on port 5099 with no library database | library filled, page served | 44 techniques covered, / returned 200, debug off | PASS |
+| serve.py tests | pass | 3 passed | PASS |
+| docker compose build and up | image builds, page on 127.0.0.1:5000 | not run (no Docker engine) | WARN |
+
+- WARN lines:
+  - Image build not tested. Wheels for Python 3.14 on Linux (pysigma, yara-x, numpy) were not checked inside the image.
+  - The mistral-rules model is a GGUF we converted; it is not pulled by "ollama pull" and has to be created in the container from its Modelfile if needed. qwen2.5-coder models pull normally.
