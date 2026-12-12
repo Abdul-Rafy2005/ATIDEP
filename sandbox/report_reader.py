@@ -93,6 +93,9 @@ def read_sandbox_report(source):
         "registry_written": _strings(summ.get("write_keys") or summ.get("regkey_written")),
         "mutexes": _strings(summ.get("mutexes") or summ.get("mutex")),
         "commands": _strings(summ.get("executed_commands")) or [p["command_line"] for p in procs if p["command_line"]],
+        # APIs the program looked up (CAPE summary). Weaker than calls: looking up is not calling.
+        "resolved_apis": sorted({a.rsplit(".", 1)[-1].lower() for a in _strings(summ.get("resolved_apis"))
+                                 if "." in a and not a.rsplit(".", 1)[-1].startswith("#")}),
         "domains": _strings(net.get("domains"), "domain"),
         "hosts": _strings(net.get("hosts"), "ip"),
     }

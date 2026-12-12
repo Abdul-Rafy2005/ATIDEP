@@ -1,0 +1,822 @@
+{
+ "date": "2026-12-12T22:20:15",
+ "dataset": "Avast-CTU Public CAPEv2, reduced reports",
+ "reports": 48976,
+ "no_label": 0,
+ "read_failures": [],
+ "families": {
+  "Qakbot": 4895,
+  "Swisyn": 12591,
+  "Emotet": 14429,
+  "Lokibot": 4191,
+  "Zeus": 2594,
+  "Trickbot": 4202,
+  "Ursnif": 1343,
+  "HarHar": 655,
+  "njRAT": 3372,
+  "Adload": 704
+ },
+ "events": {
+  "process_creation": 138637,
+  "process_creation_reports": 43471,
+  "registry_set": 560147,
+  "registry_set_reports": 33647,
+  "file_event": 183817,
+  "file_event_reports": 41521
+ },
+ "rules_loaded": {
+  "process_creation": 66,
+  "registry_set": 9,
+  "file_event": 5
+ },
+ "rules_skipped": [],
+ "rules_need_unknown_fields": {
+  "sigmahq_rules_set4/proc_creation_win_attrib_hiding_files.yml": [
+   "ParentImage",
+   "ParentCommandLine"
+  ],
+  "sigmahq_rules_set4/proc_creation_win_pua_rclone_execution.yml": [
+   "Description"
+  ],
+  "sigmahq_rules_set4/proc_creation_win_sc_create_service.yml": [
+   "ParentImage"
+  ],
+  "sigmahq_rules_set4/proc_creation_win_sdbinst_shim_persistence.yml": [
+   "ParentImage"
+  ],
+  "sigmahq_rules_set4/proc_creation_win_setspn_spn_enumeration.yml": [
+   "Description"
+  ],
+  "sigmahq_rules_set4/proc_creation_win_susp_eventlog_clear.yml": [
+   "ParentImage"
+  ],
+  "sigmahq_rules_events/registry_set_asep_reg_keys_modification_session_manager.yml": [
+   "Details"
+  ],
+  "sigmahq_rules_events/registry_set_disable_defender_firewall.yml": [
+   "Details"
+  ],
+  "sigmahq_rules_events/registry_set_hidden_extention.yml": [
+   "Details"
+  ],
+  "sigmahq_rules_events/registry_set_netsh_helper_dll_potential_persistence.yml": [
+   "Details",
+   "Image"
+  ],
+  "sigmahq_rules_events/registry_set_persistence_com_hijacking_builtin.yml": [
+   "Details"
+  ],
+  "sigmahq_rules_events/registry_set_susp_run_key_img_folder.yml": [
+   "Details",
+   "Image"
+  ],
+  "sigmahq_rules_events/registry_set_susp_shell_open_keys_modification_patterns.yml": [
+   "Details"
+  ],
+  "sigmahq_rules_events/registry_set_windows_defender_tamper.yml": [
+   "Details",
+   "Image"
+  ],
+  "sigmahq_rules_events/file_event_win_creation_system_file.yml": [
+   "Image"
+  ],
+  "sigmahq_rules_events/file_event_win_powershell_drop_binary_or_script.yml": [
+   "Image"
+  ],
+  "sigmahq_rules_events/file_event_win_susp_task_write.yml": [
+   "Image"
+  ]
+ },
+ "rule_hits": {
+  "sigmahq_rules_events/file_event_win_creation_system_file.yml": {
+   "Swisyn": 11977,
+   "njRAT": 484,
+   "Lokibot": 8,
+   "Zeus": 3,
+   "Emotet": 1
+  },
+  "sigmahq_rules_events/file_event_win_susp_startup_folder_persistence.yml": {
+   "Lokibot": 195,
+   "njRAT": 273,
+   "Zeus": 5
+  },
+  "sigmahq_rules/proc_creation_win_reg_add_run_key.yml": {
+   "njRAT": 9
+  },
+  "sigmahq_rules/proc_creation_win_wmic_process_creation.yml": {
+   "Zeus": 1
+  },
+  "sigmahq_rules_set2/proc_creation_win_cipher_overwrite_deleted_data.yml": {
+   "Zeus": 1
+  },
+  "sigmahq_rules_events/file_event_win_susp_double_extension.yml": {
+   "njRAT": 2
+  },
+  "sigmahq_rules/proc_creation_win_powershell_susp_download_patterns.yml": {
+   "njRAT": 1
+  },
+  "sigmahq_rules_set3/proc_creation_win_at_interactive_execution.yml": {
+   "Swisyn": 1
+  },
+  "sigmahq_rules_set4/proc_creation_win_attrib_hiding_files.yml": {
+   "njRAT": 1
+  }
+ },
+ "extractor_hits": {
+  "T1053.005": {
+   "Qakbot": 2732,
+   "njRAT": 303,
+   "Lokibot": 14,
+   "Trickbot": 2,
+   "Ursnif": 1,
+   "Emotet": 1
+  },
+  "T1489": {
+   "Trickbot": 1435,
+   "Zeus": 20,
+   "Swisyn": 19,
+   "Lokibot": 1,
+   "njRAT": 7
+  },
+  "T1033": {
+   "Qakbot": 3
+  },
+  "T1547.001": {
+   "njRAT": 23
+  },
+  "T1059.001": {
+   "njRAT": 12,
+   "Trickbot": 1
+  },
+  "T1197": {
+   "Trickbot": 17
+  },
+  "T1112": {
+   "njRAT": 7,
+   "Swisyn": 1,
+   "Lokibot": 7,
+   "Zeus": 1
+  },
+  "T1218.010": {
+   "njRAT": 4,
+   "Swisyn": 11,
+   "Lokibot": 3,
+   "Ursnif": 1
+  },
+  "T1218.011": {
+   "Qakbot": 1,
+   "Trickbot": 3,
+   "Zeus": 1
+  },
+  "T1047": {
+   "Zeus": 4
+  },
+  "T1485": {
+   "Zeus": 1
+  },
+  "T1490": {
+   "Zeus": 1
+  },
+  "T1105": {
+   "njRAT": 2,
+   "Trickbot": 2
+  },
+  "T1053.002": {
+   "Swisyn": 2
+  }
+ },
+ "api_hint_hits": {
+  "T1055": {
+   "Qakbot": 4836,
+   "Zeus": 1651,
+   "Lokibot": 1113,
+   "Emotet": 473,
+   "njRAT": 311,
+   "Trickbot": 677,
+   "Swisyn": 382,
+   "Ursnif": 52
+  },
+  "T1083": {
+   "Qakbot": 4855,
+   "Zeus": 1521,
+   "Ursnif": 1232,
+   "HarHar": 224,
+   "Lokibot": 561,
+   "Emotet": 868,
+   "njRAT": 695,
+   "Trickbot": 997,
+   "Swisyn": 376,
+   "Adload": 34
+  },
+  "T1622": {
+   "Qakbot": 4584,
+   "Trickbot": 1460,
+   "HarHar": 224,
+   "Lokibot": 216,
+   "Emotet": 841,
+   "Zeus": 1338,
+   "njRAT": 481,
+   "Swisyn": 71,
+   "Ursnif": 317,
+   "Adload": 2
+  },
+  "T1082": {
+   "Qakbot": 4830,
+   "Zeus": 1196,
+   "Emotet": 2675,
+   "HarHar": 224,
+   "Lokibot": 710,
+   "njRAT": 1735,
+   "Trickbot": 994,
+   "Adload": 581,
+   "Swisyn": 281,
+   "Ursnif": 108
+  },
+  "T1112": {
+   "Qakbot": 4838,
+   "Zeus": 1497,
+   "Ursnif": 804,
+   "Emotet": 331,
+   "Lokibot": 381,
+   "njRAT": 2066,
+   "Trickbot": 280,
+   "Swisyn": 359,
+   "Adload": 2,
+   "HarHar": 1
+  },
+  "T1012": {
+   "Qakbot": 4847,
+   "Emotet": 12180,
+   "Lokibot": 3330,
+   "Trickbot": 2096,
+   "Zeus": 1752,
+   "Ursnif": 1113,
+   "njRAT": 2849,
+   "Swisyn": 1074,
+   "HarHar": 125,
+   "Adload": 204
+  },
+  "T1057": {
+   "Qakbot": 4837,
+   "Swisyn": 12459,
+   "Zeus": 1524,
+   "Emotet": 350,
+   "njRAT": 409,
+   "HarHar": 124,
+   "Trickbot": 364,
+   "Lokibot": 121,
+   "Adload": 3,
+   "Ursnif": 39
+  },
+  "T1547.001": {
+   "Qakbot": 2772,
+   "Zeus": 882,
+   "njRAT": 1504,
+   "Lokibot": 448,
+   "Swisyn": 106,
+   "Ursnif": 260,
+   "Trickbot": 27,
+   "Emotet": 13
+  },
+  "T1056.001": {
+   "njRAT": 1719,
+   "Lokibot": 290,
+   "Swisyn": 105,
+   "Zeus": 8,
+   "Ursnif": 65,
+   "Adload": 6,
+   "Trickbot": 5,
+   "Emotet": 2
+  },
+  "T1105": {
+   "Lokibot": 29,
+   "njRAT": 7,
+   "Zeus": 9,
+   "Trickbot": 1,
+   "Swisyn": 6
+  }
+ },
+ "any_rule": {
+  "Qakbot": 0,
+  "Swisyn": 11978,
+  "Emotet": 1,
+  "Lokibot": 201,
+  "Zeus": 9,
+  "Trickbot": 0,
+  "Ursnif": 0,
+  "HarHar": 0,
+  "njRAT": 734,
+  "Adload": 0
+ },
+ "any_extractor": {
+  "Qakbot": 2736,
+  "Swisyn": 33,
+  "Emotet": 1,
+  "Lokibot": 15,
+  "Zeus": 25,
+  "Trickbot": 1458,
+  "Ursnif": 2,
+  "HarHar": 0,
+  "njRAT": 350,
+  "Adload": 0
+ },
+ "top_commands": [
+  {
+   "shape": "<userpath>",
+   "reports": 40858,
+   "example": "C:\\Users\\comp\\AppData\\Roaming\\Microsoft\\Tiafuzdii\\ikkzowxr.exe",
+   "found": {}
+  },
+  {
+   "shape": "c:\\windows\\system\\explorer.exe",
+   "reports": 10404,
+   "example": "c:\\windows\\system\\explorer.exe",
+   "found": {}
+  },
+  {
+   "shape": "<userpath> /c",
+   "reports": 8305,
+   "example": "C:\\Users\\comp\\AppData\\Local\\Temp\\00003D128A7EB859F65F.exe /C",
+   "found": {}
+  },
+  {
+   "shape": "c:\\windows\\system32\\cmd.exe /c ping.exe -n 6 127.0.0.1 & type c:\\windows\\system32\\calc.exe > <userpath>",
+   "reports": 4796,
+   "example": "\"C:\\Windows\\System32\\cmd.exe\"  /c ping.exe -n 6 127.0.0.1 &  type \"C:\\Windows\\System32\\calc.exe\" > \"C:\\Users\\comp\\AppData\\Local\\Temp\\00003D128A7EB859F65F.exe\"",
+   "found": {}
+  },
+  {
+   "shape": "cmd.exe /c ping.exe -n 6 127.0.0.1 & type c:\\windows\\system32\\calc.exe > <userpath>",
+   "reports": 4789,
+   "example": "cmd.exe /c ping.exe -n 6 127.0.0.1 &  type \"C:\\Windows\\System32\\calc.exe\" > \"C:\\Users\\comp\\AppData\\Local\\Temp\\00003D128A7EB859F65F.exe\"",
+   "found": {}
+  },
+  {
+   "shape": "ping.exe -n 6 127.0.0.1",
+   "reports": 4584,
+   "example": "ping.exe  -n 6 127.0.0.1",
+   "found": {}
+  },
+  {
+   "shape": "c:\\windows\\system32\\ping.exe ping.exe -n 6 127.0.0.1",
+   "reports": 4538,
+   "example": "C:\\Windows\\system32\\PING.EXE ping.exe  -n 6 127.0.0.1",
+   "found": {}
+  },
+  {
+   "shape": "c:\\windows\\syswow64\\explorer.exe",
+   "reports": 3507,
+   "example": "C:\\Windows\\SysWOW64\\explorer.exe",
+   "found": {}
+  },
+  {
+   "shape": "<userpath> /w",
+   "reports": 2743,
+   "example": "\"C:\\Users\\comp\\AppData\\Roaming\\Microsoft\\Tiafuzdii\\ikkzowxr.exe\" /W",
+   "found": {}
+  },
+  {
+   "shape": "c:\\windows\\system32\\schtasks.exe /create /tn <guid> /tr cmd.exe /c \\start /min c:\\windows\\system32\\cscript.exe //e:javas",
+   "reports": 2474,
+   "example": "\"C:\\Windows\\system32\\schtasks.exe\" /create /tn {9028B79B-9BA9-4F9B-A9A3-7A9DDC73B07E} /tr \"cmd.exe /C \\\"start /MIN C:\\Windows\\system32\\cscript.exe //E:javascript \\\"C:\\Users\\comp\\ikkzowxr.wpl\\\"\\\"\" /sc ",
+   "found": {
+    "extractor:T1053.005": 2474
+   }
+  },
+  {
+   "shape": "c:\\windows\\system32\\schtasks.exe /create /tn <guid> /tr \\<userpath> /sc hourly /mo 5 /f",
+   "reports": 2153,
+   "example": "\"C:\\Windows\\system32\\schtasks.exe\" /create /tn {9E554C6E-7D11-4FC0-AFA1-FF49DBC84412} /tr \"\\\"C:\\Users\\comp\\AppData\\Roaming\\Microsoft\\Tiafuzdii\\ikkzowxr.exe\\\"\" /sc HOURLY /mo 5 /F",
+   "found": {
+    "extractor:T1053.005": 2153
+   }
+  },
+  {
+   "shape": "c:\\windows\\system32\\cmd.exe /c <userpath>",
+   "reports": 1670,
+   "example": "C:\\Windows\\system32\\cmd.exe /c \"\"C:\\Users\\comp\\AppData\\Local\\Temp\\RarSFX0\\Decrypt.bat\" \"",
+   "found": {}
+  },
+  {
+   "shape": "c:\\windows\\resources\\themes\\explorer.exe",
+   "reports": 1568,
+   "example": "c:\\windows\\resources\\themes\\explorer.exe",
+   "found": {}
+  },
+  {
+   "shape": "c:\\windows\\system32\\cmd.exe /c powershell set-mppreference -disablerealtimemonitoring $true",
+   "reports": 1530,
+   "example": "C:\\Windows\\system32\\cmd.exe /c powershell Set-MpPreference -DisableRealtimeMonitoring $true",
+   "found": {}
+  },
+  {
+   "shape": "c:\\windows\\system32\\cmd.exe /c sc stop windefend",
+   "reports": 1488,
+   "example": "C:\\Windows\\system32\\cmd.exe /c sc stop WinDefend",
+   "found": {
+    "extractor:T1489": 1488
+   }
+  },
+  {
+   "shape": "c:\\windows\\system32\\cmd.exe /c sc delete windefend",
+   "reports": 1486,
+   "example": "C:\\Windows\\system32\\cmd.exe /c sc delete WinDefend",
+   "found": {}
+  },
+  {
+   "shape": "/c sc stop windefend",
+   "reports": 1434,
+   "example": "/c sc stop WinDefend",
+   "found": {
+    "extractor:T1489": 1434
+   }
+  },
+  {
+   "shape": "/c sc delete windefend",
+   "reports": 1433,
+   "example": "/c sc delete WinDefend",
+   "found": {}
+  },
+  {
+   "shape": "/c powershell set-mppreference -disablerealtimemonitoring $true",
+   "reports": 1433,
+   "example": "/c powershell Set-MpPreference -DisableRealtimeMonitoring $true",
+   "found": {}
+  },
+  {
+   "shape": "sc stop windefend",
+   "reports": 1422,
+   "example": "sc  stop WinDefend",
+   "found": {
+    "extractor:T1489": 1422
+   }
+  },
+  {
+   "shape": "sc delete windefend",
+   "reports": 1374,
+   "example": "sc  delete WinDefend",
+   "found": {}
+  },
+  {
+   "shape": "powershell set-mppreference -disablerealtimemonitoring $true",
+   "reports": 1319,
+   "example": "powershell  Set-MpPreference -DisableRealtimeMonitoring $true",
+   "found": {}
+  },
+  {
+   "shape": "--232c618a",
+   "reports": 802,
+   "example": "--232c618a",
+   "found": {}
+  },
+  {
+   "shape": "<userpath> --232c618a",
+   "reports": 801,
+   "example": "C:\\Users\\comp\\AppData\\Local\\scrnadjust\\scrnadjust.exe --232c618a",
+   "found": {}
+  },
+  {
+   "shape": "cmd.exe /c move /y <userpath> <userpath>",
+   "reports": 749,
+   "example": "cmd.exe /C move /Y \"C:\\Users\\comp\\AppData\\Local\\Temp\\002F7A0EE770C2AF3732.exe\" \"C:\\Users\\comp\\AppData\\Local\\Microsoft\\Windows\\scalaraccount.exe\"",
+   "found": {}
+  },
+  {
+   "shape": "--7e96ca0a",
+   "reports": 720,
+   "example": "--7e96ca0a",
+   "found": {}
+  },
+  {
+   "shape": "<userpath> --7e96ca0a",
+   "reports": 720,
+   "example": "C:\\Users\\comp\\AppData\\Local\\cplfsi\\cplfsi.exe --7e96ca0a",
+   "found": {}
+  },
+  {
+   "shape": "--95f1de16",
+   "reports": 571,
+   "example": "--95f1de16",
+   "found": {}
+  },
+  {
+   "shape": "<userpath> --95f1de16",
+   "reports": 570,
+   "example": "C:\\Users\\comp\\AppData\\Local\\dmibody\\dmibody.exe --95f1de16",
+   "found": {}
+  },
+  {
+   "shape": "c:\\windows\\system32\\schtasks.exe /create /tn <guid> /tr <userpath> /sc hourly /mo 5 /f",
+   "reports": 519,
+   "example": "\"C:\\Windows\\system32\\schtasks.exe\" /create /tn {E6A0862F-3475-49C1-8EE4-F81488D0885F} /tr \"\"C:\\Users\\comp\\AppData\\Roaming\\Microsoft\\Jxoqwnx\\jxoqwn.exe\"\" /sc HOURLY /mo 5 /F",
+   "found": {
+    "extractor:T1053.005": 519
+   }
+  },
+  {
+   "shape": "c:\\windows\\microsoft.net\\framework\\v2.0.50727\\regasm.exe",
+   "reports": 501,
+   "example": "\"C:\\Windows\\Microsoft.NET\\Framework\\v2.0.50727\\RegAsm.exe\"",
+   "found": {}
+  },
+  {
+   "shape": "c:\\windows\\syswow64\\svchost.exe -k netsvcs",
+   "reports": 500,
+   "example": "C:\\Windows\\SysWOW64\\svchost.exe -k netsvcs",
+   "found": {}
+  },
+  {
+   "shape": "c:\\windows\\system32\\svchost.exe",
+   "reports": 446,
+   "example": "C:\\Windows\\system32\\svchost.exe",
+   "found": {}
+  },
+  {
+   "shape": "<userpath> <userpath> <userpath>",
+   "reports": 441,
+   "example": "\"C:\\Users\\comp\\AppData\\Local\\Temp\\B474\\141A.bat\" \"C:\\Users\\comp\\AppData\\Roaming\\MICROS~1\\Bitsprop\\asfepcfg.exe\" \"C:\\Users\\comp\\AppData\\Local\\Temp\\021808~1.EXE\"",
+   "found": {}
+  },
+  {
+   "shape": "c:\\windows\\system32\\control.exe /?",
+   "reports": 436,
+   "example": "C:\\Windows\\system32\\control.exe /?",
+   "found": {}
+  },
+  {
+   "shape": "--8264150a",
+   "reports": 424,
+   "example": "--8264150a",
+   "found": {}
+  },
+  {
+   "shape": "<userpath> --8264150a",
+   "reports": 424,
+   "example": "C:\\Users\\comp\\AppData\\Local\\wrapmore\\wrapmore.exe --8264150a",
+   "found": {}
+  },
+  {
+   "shape": "c:\\windows\\syswow64\\svchost.exe",
+   "reports": 381,
+   "example": "C:\\Windows\\SysWOW64\\svchost.exe",
+   "found": {}
+  },
+  {
+   "shape": "netsh firewall add allowedprogram c:\\windows\\microsoft.net\\framework\\v2.0.50727\\regasm.exe regasm.exe enable",
+   "reports": 379,
+   "example": "netsh firewall add allowedprogram \"C:\\Windows\\Microsoft.NET\\Framework\\v2.0.50727\\RegAsm.exe\" \"RegAsm.exe\" ENABLE",
+   "found": {}
+  },
+  {
+   "shape": "c:\\windows\\system32\\eventvwr.exe",
+   "reports": 375,
+   "example": "\"C:\\Windows\\System32\\eventvwr.exe\"",
+   "found": {}
+  },
+  {
+   "shape": "eventvwr",
+   "reports": 373,
+   "example": "eventvwr",
+   "found": {}
+  },
+  {
+   "shape": "<userpath> <userpath>",
+   "reports": 363,
+   "example": "C:\\Users\\comp\\AppData\\Roaming\\uvh\\bhh.exe C:\\Users\\comp\\AppData\\Roaming\\uvh\\IJOEJ",
+   "found": {}
+  },
+  {
+   "shape": "c:\\windows\\resources\\themes\\icsys.icn.exe",
+   "reports": 321,
+   "example": "C:\\Windows\\Resources\\Themes\\icsys.icn.exe",
+   "found": {}
+  },
+  {
+   "shape": "--e2bb6d8a",
+   "reports": 294,
+   "example": "--e2bb6d8a",
+   "found": {}
+  },
+  {
+   "shape": "<userpath> --e2bb6d8a",
+   "reports": 293,
+   "example": "C:\\Users\\comp\\AppData\\Local\\wndpaint\\wndpaint.exe --e2bb6d8a",
+   "found": {}
+  },
+  {
+   "shape": "--aa9e550a",
+   "reports": 244,
+   "example": "--aa9e550a",
+   "found": {}
+  },
+  {
+   "shape": "<userpath> --aa9e550a",
+   "reports": 244,
+   "example": "C:\\Users\\comp\\AppData\\Local\\vscmouse\\vscmouse.exe --aa9e550a",
+   "found": {}
+  },
+  {
+   "shape": "c:\\windows\\system32\\explorer.exe",
+   "reports": 222,
+   "example": "c:\\windows\\system32\\explorer.exe",
+   "found": {}
+  },
+  {
+   "shape": "c:\\windows\\system32\\cmd.exe /c <userpath> <userpath> <userpath>",
+   "reports": 220,
+   "example": "C:\\Windows\\system32\\cmd.exe /c \"\"C:\\Users\\comp\\AppData\\Local\\Temp\\B474\\141A.bat\" \"C:\\Users\\comp\\AppData\\Roaming\\MICROS~1\\Bitsprop\\asfepcfg.exe\" \"C:\\Users\\comp\\AppData\\Local\\Temp\\021808~1.EXE\"\"",
+   "found": {}
+  },
+  {
+   "shape": "cmd /c <userpath> <userpath>",
+   "reports": 220,
+   "example": "cmd  /C \"\"C:\\Users\\comp\\AppData\\Roaming\\MICROS~1\\Bitsprop\\asfepcfg.exe\" \"C:\\Users\\comp\\AppData\\Local\\Temp\\021808~1.EXE\"\"",
+   "found": {}
+  },
+  {
+   "shape": "c:\\windows\\syswow64\\mobsync.exe",
+   "reports": 216,
+   "example": "C:\\Windows\\SysWOW64\\mobsync.exe",
+   "found": {}
+  },
+  {
+   "shape": "--29d82f8a",
+   "reports": 208,
+   "example": "--29d82f8a",
+   "found": {}
+  },
+  {
+   "shape": "<userpath> --29d82f8a",
+   "reports": 206,
+   "example": "C:\\Users\\comp\\AppData\\Local\\msptermtangent\\msptermtangent.exe --29d82f8a",
+   "found": {}
+  },
+  {
+   "shape": "c:\\windows\\system32\\wscript.exe <userpath>",
+   "reports": 196,
+   "example": "\"C:\\Windows\\System32\\WScript.exe\" \"C:\\Users\\comp\\AppData\\Local\\Temp\\vscript.vbs\"",
+   "found": {}
+  },
+  {
+   "shape": "msiexec.exe",
+   "reports": 194,
+   "example": "msiexec.exe",
+   "found": {}
+  },
+  {
+   "shape": "c:\\windows\\splwow64.exe 8192",
+   "reports": 171,
+   "example": "C:\\Windows\\splwow64.exe 8192",
+   "found": {}
+  },
+  {
+   "shape": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\regsvcs.exe",
+   "reports": 166,
+   "example": "\"C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319\\RegSvcs.exe\"",
+   "found": {}
+  },
+  {
+   "shape": "netsh firewall add allowedprogram <userpath> svchost.exe enable",
+   "reports": 158,
+   "example": "netsh firewall add allowedprogram \"C:\\Users\\comp\\AppData\\Roaming\\Svchost.exe\" \"Svchost.exe\" ENABLE",
+   "found": {}
+  },
+  {
+   "shape": "--6e9f4f4a",
+   "reports": 139,
+   "example": "--6e9f4f4a",
+   "found": {}
+  },
+  {
+   "shape": "<userpath> --6e9f4f4a",
+   "reports": 138,
+   "example": "C:\\Users\\comp\\AppData\\Local\\machinemachine\\machinemachine.exe --6e9f4f4a",
+   "found": {}
+  },
+  {
+   "shape": "svchost.exe",
+   "reports": 129,
+   "example": "svchost.exe",
+   "found": {}
+  },
+  {
+   "shape": "/scomma <userpath>",
+   "reports": 115,
+   "example": "/scomma \"C:\\Users\\comp\\AppData\\Local\\Temp\\tyi1DK5xZy.ini\"",
+   "found": {}
+  },
+  {
+   "shape": "c:\\program files (x86)\\internet explorer\\iexplore.exe",
+   "reports": 104,
+   "example": "\"C:\\Program Files (x86)\\Internet Explorer\\iexplore.exe\"",
+   "found": {}
+  },
+  {
+   "shape": "<userpath> del <userpath>",
+   "reports": 103,
+   "example": "\"C:\\Users\\comp\\AppData\\Local\\Temp\\The.Family.exe\" \"del\" C:\\Users\\comp\\AppData\\Local\\Temp\\0DDC355A2F1F59E1845F.exe",
+   "found": {}
+  },
+  {
+   "shape": "--c374c1ca",
+   "reports": 98,
+   "example": "--c374c1ca",
+   "found": {}
+  },
+  {
+   "shape": "<userpath> --c374c1ca",
+   "reports": 97,
+   "example": "C:\\Users\\comp\\AppData\\Local\\itemttls\\itemttls.exe --c374c1ca",
+   "found": {}
+  },
+  {
+   "shape": "netsh firewall add allowedprogram <userpath> server.exe enable",
+   "reports": 87,
+   "example": "netsh firewall add allowedprogram \"C:\\Users\\comp\\AppData\\Local\\Temp\\server.exe\" \"server.exe\" ENABLE",
+   "found": {}
+  },
+  {
+   "shape": "<userpath> loader.exe",
+   "reports": 85,
+   "example": "\"C:\\Users\\comp\\AppData\\Local\\Temp\\9272Cheat Loader.exe\"",
+   "found": {}
+  },
+  {
+   "shape": "c:\\program files\\google\\chrome\\application\\chrome.exe",
+   "reports": 81,
+   "example": "\"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\"",
+   "found": {}
+  },
+  {
+   "shape": "--d672cea2",
+   "reports": 77,
+   "example": "--d672cea2",
+   "found": {}
+  },
+  {
+   "shape": "<userpath> --d672cea2",
+   "reports": 77,
+   "example": "C:\\Users\\comp\\AppData\\Local\\tcgloan\\tcgloan.exe --d672cea2",
+   "found": {}
+  },
+  {
+   "shape": "<userpath> /scomma <userpath>",
+   "reports": 76,
+   "example": "C:\\Users\\comp\\AppData\\Local\\Temp\\00F7CFE5AD0F1D517992.exe /scomma \"C:\\Users\\comp\\AppData\\Local\\Temp\\tyi1DK5xZy.ini\"",
+   "found": {}
+  },
+  {
+   "shape": "c:\\windows\\system32\\rundll32.exe c:\\windows\\syswow64\\wininet.dll,dispatchapicall 1",
+   "reports": 71,
+   "example": "\"C:\\Windows\\system32\\rundll32.exe\" \"C:\\Windows\\syswow64\\WININET.dll\",DispatchAPICall 1",
+   "found": {}
+  },
+  {
+   "shape": "svchost.exe -k netsvcs",
+   "reports": 67,
+   "example": "svchost.exe -k netsvcs",
+   "found": {}
+  },
+  {
+   "shape": "explorer.exe",
+   "reports": 64,
+   "example": "explorer.exe",
+   "found": {}
+  },
+  {
+   "shape": "c:\\windows\\system32\\schtasks.exe /create /tn <guid> /tr \\<userpath> /sc hourly /mo 7 /f",
+   "reports": 60,
+   "example": "\"C:\\Windows\\system32\\schtasks.exe\" /create /tn {E6A0862F-3475-49C1-8EE4-F81488D0885F} /tr \"\\\"C:\\Users\\comp\\AppData\\Roaming\\Microsoft\\Jxoqwnx\\jxoqwn.exe\\\"\" /sc HOURLY /mo 7 /F",
+   "found": {
+    "extractor:T1053.005": 60
+   }
+  },
+  {
+   "shape": "cmd.exe /c powershell set-mppreference -disablerealtimemonitoring $true",
+   "reports": 58,
+   "example": "cmd.exe /c powershell Set-MpPreference -DisableRealtimeMonitoring $true",
+   "found": {}
+  },
+  {
+   "shape": "c:\\windows\\microsoft.net\\framework\\v2.0.50727\\installutil.exe",
+   "reports": 58,
+   "example": "\"C:\\Windows\\Microsoft.NET\\Framework\\v2.0.50727\\InstallUtil.exe\"",
+   "found": {}
+  },
+  {
+   "shape": "netsh firewall add allowedprogram <userpath> explorer.exe enable",
+   "reports": 57,
+   "example": "netsh firewall add allowedprogram \"C:\\Users\\comp\\AppData\\Local\\Temp\\explorer.exe\" \"explorer.exe\" ENABLE",
+   "found": {}
+  },
+  {
+   "shape": "c:\\windows\\syswow64\\schtasks.exe /create /tn advancedemojids /tr <userpath> /sc minute /mo 1 /f",
+   "reports": 54,
+   "example": "\"C:\\Windows\\SysWOW64\\schtasks.exe\" /create /tn AdvancedEmojiDS /tr \"C:\\Users\\comp\\bcdedit\\CloudExperienceHostBroker.exe\" /sc  minute /mo 1 /F",
+   "found": {
+    "extractor:T1053.005": 54
+   }
+  }
+ ],
+ "seconds": 1562.3
+}

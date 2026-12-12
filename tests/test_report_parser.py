@@ -74,4 +74,6 @@ def test_holdout_key_runs_and_known_false_positives(tmp_path):
     assert m["expected"] == 8 and m["found"] == 8
     # Known limit: harmless tool use named in a report is still reported (program name matching has no context).
     fps = {(r["report"], r["technique"]) for r in rows if r["expected"] == "no"}
-    assert fps == {("h02_benign_mentions.txt", "T1105"), ("h02_benign_mentions.txt", "T1615")}
+    # 2026-12-12: T1105 for "certutil -hashfile" is no longer reported. The T1105 argument rule (a URL,
+    # share path, -urlcache or -verifyctl) was added for real CAPE reports, not tuned on this key.
+    assert fps == {("h02_benign_mentions.txt", "T1615")}

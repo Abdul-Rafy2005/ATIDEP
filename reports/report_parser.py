@@ -167,7 +167,25 @@ ARG_RULES = {
     "T1547.001": (r"\\run(?:once)?(?:ex)?(?:[\\\"'\s]|$)", None),
     "T1563.002": (r"/shadow\b", None),
     "T1021.002": (r"\\\\[^\s\\]+\\\w*\$", r"\s/d(?:elete)?\b"),
+    # Added after the run on real CAPE reports (Avast-CTU): starting a browser or naming
+    # rar.exe (taskkill /im Rar.exe, "rar e" to extract) is not the technique.
+    "T1176.001": (r"--load-extension\b", None),
+    "T1185": (r"(?:^|\s)--?(?:start-debugger-server|remote-debugging-port)\b", None),
+    "T1560.001": (r"(?:rar|7z|7za|winrar)(?:\.exe)?\"?\s+a\s", None),
+    # rundll32 needs a DLL and entry point; the Windows-internal calls seen in every sandbox run are not proxy execution.
+    "T1218.011": (r"rundll32(?:\.exe)?\"?\s+\S[^\n]*,",
+                  r"wininet\.dll\"?,\s*dispatchapicall|shell32\.dll\"?,\s*(?:control_rundll|openas_rundll)"),
+    # regsvr32 needs a file to register, not only switches.
+    "T1218.010": (r"regsvr32(?:\.exe)?\"?\s+(?:[-/]\S+\s+)*\"?[^\s\"/-]|\s/i:\S", None),
+    # certutil -decode is T1140 (decode), not a download.
+    "T1105": (r"https?://|ftp://|\\\\\w|-urlcache|-verifyctl", None),
 }
+
+# Built-in Windows programs: the same file name outside C:\Windows is a look-alike, not the tool
+# (seen in real CAPE reports: C:\Users\comp\difx64\forfiles.exe, ...\RtkAudioService64\bcdedit.exe).
+_PATH_PROGRAM = re.compile(r'^\s*"?((?:[A-Za-z]:)?\\[^"]*?\\)[^\\"\s]+\.exe\b', re.IGNORECASE)
+# A program name given as the value of an option (schtasks /tn certutil, taskkill /im rar.exe) is not a command.
+_OPTION_VALUE = re.compile(r'(?:^|\s)/(?:tn|im|fi)\s+["\']?$', re.IGNORECASE)
 
 # Common real-world forms of supported techniques whose test-log program is a different tool.
 # Each pattern marks where the command starts; the score is fixed.
@@ -175,6 +193,8 @@ EXTRA_PATTERNS = {
     "T1003.002": [r"(?<![\w.\\/-])reg(?:\.exe)?\s+save\s+\S*hklm\\(?:sam|security|system)\b"],
     "T1112": [r"(?<![\w.\\/-])reg(?:\.exe)?\s+(?:add|delete)\s+\S*hk"],
     "T1003.001": [r"(?<![\w.\\/-])rundll32(?:\.exe)?\s+\S*comsvcs(?:\.dll)?[\s,]+(?:minidump|#24)"],
+    # sc stop <service>: seen in real CAPE reports (sc stop WinDefend).
+    "T1489": [r"(?<![\w.\\/-])sc(?:\.exe)?\s+stop\s+\S"],
 }
 EXTRA_SCORE = 2
 
@@ -202,7 +222,11 @@ def find_candidates(passage, supported, table=None):
 
     def offer(tid, start, score_of):
         cmd = _command_at(passage, start)
-        if not cmd or not _args_ok(tid, cmd):
+        if not cmd or not _args_ok(tid, cmd) or _OPTION_VALUE.search(passage[:start]):
+            return
+        m = _PATH_PROGRAM.match(cmd)
+        if m and supported[tid]["image"].lower().startswith("c:\\windows\\") \
+                and "\\windows\\" not in m.group(1).lower():
             return
         score = score_of(cmd)
         if start not in at or score > at[start][2]:

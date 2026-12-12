@@ -1,0 +1,268 @@
+{
+ "date": "2026-12-12T21:52:58",
+ "classes": [
+  "Adload",
+  "Emotet",
+  "HarHar",
+  "Lokibot",
+  "Qakbot",
+  "Swisyn",
+  "Trickbot",
+  "Ursnif",
+  "Zeus",
+  "njRAT"
+ ],
+ "split": {
+  "train": 37512,
+  "fit": 33937,
+  "validation": 3575,
+  "test": 11464,
+  "split_date": "2019-08-01",
+  "validation_from": "2019-06-01"
+ },
+ "candidates": [
+  {
+   "features": "behaviour",
+   "weight_decay": 1e-06,
+   "n_features": 70984,
+   "val_accuracy": 0.9838,
+   "val_macro_f1": 0.9357
+  },
+  {
+   "features": "behaviour",
+   "weight_decay": 1e-05,
+   "n_features": 70984,
+   "val_accuracy": 0.9776,
+   "val_macro_f1": 0.9349
+  },
+  {
+   "features": "behaviour",
+   "weight_decay": 0.0001,
+   "n_features": 70984,
+   "val_accuracy": 0.9706,
+   "val_macro_f1": 0.9167
+  },
+  {
+   "features": "all",
+   "weight_decay": 1e-06,
+   "n_features": 77362,
+   "val_accuracy": 0.9815,
+   "val_macro_f1": 0.9622
+  },
+  {
+   "features": "all",
+   "weight_decay": 1e-05,
+   "n_features": 77362,
+   "val_accuracy": 0.9801,
+   "val_macro_f1": 0.9513
+  },
+  {
+   "features": "all",
+   "weight_decay": 0.0001,
+   "n_features": 77362,
+   "val_accuracy": 0.9667,
+   "val_macro_f1": 0.9075
+  }
+ ],
+ "chosen": {
+  "features": "all",
+  "weight_decay": 1e-06,
+  "n_features": 77362,
+  "val_accuracy": 0.9815,
+  "val_macro_f1": 0.9622
+ },
+ "train": {
+  "accuracy": 0.9974,
+  "macro_f1": 0.9968
+ },
+ "test": {
+  "accuracy": 0.9491,
+  "macro_f1": 0.9243,
+  "per_family": {
+   "Adload": {
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "support": 5
+   },
+   "Emotet": {
+    "recall": 0.8646,
+    "precision": 0.9964,
+    "f1": 0.9258,
+    "support": 3529
+   },
+   "HarHar": {
+    "recall": 0.9855,
+    "precision": 1.0,
+    "f1": 0.9927,
+    "support": 69
+   },
+   "Lokibot": {
+    "recall": 0.9752,
+    "precision": 0.8156,
+    "f1": 0.8883,
+    "support": 685
+   },
+   "Qakbot": {
+    "recall": 0.9924,
+    "precision": 0.9898,
+    "f1": 0.9911,
+    "support": 393
+   },
+   "Swisyn": {
+    "recall": 0.9984,
+    "precision": 0.9998,
+    "f1": 0.9991,
+    "support": 4258
+   },
+   "Trickbot": {
+    "recall": 0.9626,
+    "precision": 0.9802,
+    "f1": 0.9713,
+    "support": 1336
+   },
+   "Ursnif": {
+    "recall": 0.9641,
+    "precision": 0.8403,
+    "f1": 0.898,
+    "support": 502
+   },
+   "Zeus": {
+    "recall": 0.9722,
+    "precision": 0.5983,
+    "f1": 0.7407,
+    "support": 144
+   },
+   "njRAT": {
+    "recall": 0.989,
+    "precision": 0.7237,
+    "f1": 0.8358,
+    "support": 543
+   }
+  },
+  "confusion": [
+   [
+    5,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    3051,
+    0,
+    139,
+    4,
+    0,
+    23,
+    88,
+    52,
+    172
+   ],
+   [
+    0,
+    0,
+    68,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    668,
+    0,
+    0,
+    0,
+    1,
+    2,
+    14
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    390,
+    0,
+    0,
+    1,
+    2,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    2,
+    0,
+    4251,
+    0,
+    1,
+    1,
+    2
+   ],
+   [
+    0,
+    4,
+    0,
+    6,
+    0,
+    0,
+    1286,
+    0,
+    34,
+    6
+   ],
+   [
+    0,
+    4,
+    0,
+    2,
+    0,
+    0,
+    2,
+    484,
+    1,
+    9
+   ],
+   [
+    0,
+    2,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    140,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    1,
+    1,
+    2,
+    537
+   ]
+  ]
+ },
+ "paper_test_accuracy": 0.945,
+ "seconds": 3109.6
+}

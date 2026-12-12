@@ -1,0 +1,345 @@
+{
+  "date": "2026-12-12T21:16:49",
+  "split": {
+    "train": 4976,
+    "validation": 1066,
+    "test": 1065,
+    "seed": 100
+  },
+  "candidates": {
+    "tfidf_lr": {
+      "val_macro_f1": 0.6519,
+      "weight_decay": 1e-05,
+      "features": 6470,
+      "seconds": 61.2
+    },
+    "cnn": {
+      "val_macro_f1": 0.6927,
+      "best_epoch": 19,
+      "history": [
+        {
+          "epoch": 1,
+          "val_accuracy": 0.4559,
+          "val_macro_f1": 0.4347
+        },
+        {
+          "epoch": 2,
+          "val_accuracy": 0.5591,
+          "val_macro_f1": 0.5654
+        },
+        {
+          "epoch": 3,
+          "val_accuracy": 0.5732,
+          "val_macro_f1": 0.5683
+        },
+        {
+          "epoch": 4,
+          "val_accuracy": 0.5966,
+          "val_macro_f1": 0.6118
+        },
+        {
+          "epoch": 5,
+          "val_accuracy": 0.576,
+          "val_macro_f1": 0.5813
+        },
+        {
+          "epoch": 6,
+          "val_accuracy": 0.6163,
+          "val_macro_f1": 0.6282
+        },
+        {
+          "epoch": 7,
+          "val_accuracy": 0.6107,
+          "val_macro_f1": 0.6194
+        },
+        {
+          "epoch": 8,
+          "val_accuracy": 0.6191,
+          "val_macro_f1": 0.6294
+        },
+        {
+          "epoch": 9,
+          "val_accuracy": 0.6379,
+          "val_macro_f1": 0.6341
+        },
+        {
+          "epoch": 10,
+          "val_accuracy": 0.6501,
+          "val_macro_f1": 0.6635
+        },
+        {
+          "epoch": 11,
+          "val_accuracy": 0.6557,
+          "val_macro_f1": 0.6668
+        },
+        {
+          "epoch": 12,
+          "val_accuracy": 0.6501,
+          "val_macro_f1": 0.6644
+        },
+        {
+          "epoch": 13,
+          "val_accuracy": 0.6538,
+          "val_macro_f1": 0.6691
+        },
+        {
+          "epoch": 14,
+          "val_accuracy": 0.6595,
+          "val_macro_f1": 0.6706
+        },
+        {
+          "epoch": 15,
+          "val_accuracy": 0.6679,
+          "val_macro_f1": 0.6838
+        },
+        {
+          "epoch": 16,
+          "val_accuracy": 0.6829,
+          "val_macro_f1": 0.6907
+        },
+        {
+          "epoch": 17,
+          "val_accuracy": 0.6689,
+          "val_macro_f1": 0.6814
+        },
+        {
+          "epoch": 18,
+          "val_accuracy": 0.6792,
+          "val_macro_f1": 0.6904
+        },
+        {
+          "epoch": 19,
+          "val_accuracy": 0.6811,
+          "val_macro_f1": 0.6927
+        },
+        {
+          "epoch": 20,
+          "val_accuracy": 0.6698,
+          "val_macro_f1": 0.6761
+        }
+      ],
+      "seconds": 533.8,
+      "vocab": 267
+    },
+    "bilstm_pool": {
+      "val_macro_f1": 0.6495,
+      "best_epoch": 20,
+      "history": [
+        {
+          "epoch": 1,
+          "val_accuracy": 0.3949,
+          "val_macro_f1": 0.2977
+        },
+        {
+          "epoch": 2,
+          "val_accuracy": 0.4381,
+          "val_macro_f1": 0.402
+        },
+        {
+          "epoch": 3,
+          "val_accuracy": 0.47,
+          "val_macro_f1": 0.4515
+        },
+        {
+          "epoch": 4,
+          "val_accuracy": 0.4991,
+          "val_macro_f1": 0.5102
+        },
+        {
+          "epoch": 5,
+          "val_accuracy": 0.5394,
+          "val_macro_f1": 0.5478
+        },
+        {
+          "epoch": 6,
+          "val_accuracy": 0.545,
+          "val_macro_f1": 0.5462
+        },
+        {
+          "epoch": 7,
+          "val_accuracy": 0.5591,
+          "val_macro_f1": 0.5631
+        },
+        {
+          "epoch": 8,
+          "val_accuracy": 0.5525,
+          "val_macro_f1": 0.5501
+        },
+        {
+          "epoch": 9,
+          "val_accuracy": 0.5769,
+          "val_macro_f1": 0.569
+        },
+        {
+          "epoch": 10,
+          "val_accuracy": 0.5901,
+          "val_macro_f1": 0.6025
+        },
+        {
+          "epoch": 11,
+          "val_accuracy": 0.5957,
+          "val_macro_f1": 0.605
+        },
+        {
+          "epoch": 12,
+          "val_accuracy": 0.6051,
+          "val_macro_f1": 0.6128
+        },
+        {
+          "epoch": 13,
+          "val_accuracy": 0.5985,
+          "val_macro_f1": 0.6136
+        },
+        {
+          "epoch": 14,
+          "val_accuracy": 0.6051,
+          "val_macro_f1": 0.6182
+        },
+        {
+          "epoch": 15,
+          "val_accuracy": 0.622,
+          "val_macro_f1": 0.634
+        },
+        {
+          "epoch": 16,
+          "val_accuracy": 0.6144,
+          "val_macro_f1": 0.6259
+        },
+        {
+          "epoch": 17,
+          "val_accuracy": 0.622,
+          "val_macro_f1": 0.6345
+        },
+        {
+          "epoch": 18,
+          "val_accuracy": 0.6257,
+          "val_macro_f1": 0.6378
+        },
+        {
+          "epoch": 19,
+          "val_accuracy": 0.6154,
+          "val_macro_f1": 0.6303
+        },
+        {
+          "epoch": 20,
+          "val_accuracy": 0.636,
+          "val_macro_f1": 0.6495
+        }
+      ],
+      "seconds": 1408.2,
+      "vocab": 267
+    }
+  },
+  "chosen": "cnn",
+  "test": {
+    "accuracy": 0.6732,
+    "macro_f1": 0.685,
+    "per_family_f1": {
+      "Adware": 0.7925,
+      "Backdoor": 0.6944,
+      "Downloader": 0.7692,
+      "Dropper": 0.6621,
+      "Spyware": 0.6265,
+      "Trojan": 0.5627,
+      "Virus": 0.8114,
+      "Worms": 0.5612
+    },
+    "confusion": [
+      [
+        42,
+        1,
+        4,
+        4,
+        1,
+        4,
+        0,
+        1
+      ],
+      [
+        0,
+        100,
+        2,
+        8,
+        7,
+        15,
+        3,
+        15
+      ],
+      [
+        3,
+        4,
+        110,
+        10,
+        3,
+        7,
+        0,
+        13
+      ],
+      [
+        2,
+        2,
+        3,
+        96,
+        13,
+        5,
+        3,
+        9
+      ],
+      [
+        0,
+        6,
+        7,
+        11,
+        78,
+        9,
+        1,
+        13
+      ],
+      [
+        2,
+        12,
+        5,
+        17,
+        4,
+        83,
+        7,
+        20
+      ],
+      [
+        0,
+        4,
+        0,
+        2,
+        2,
+        8,
+        114,
+        20
+      ],
+      [
+        0,
+        9,
+        5,
+        9,
+        16,
+        14,
+        3,
+        94
+      ]
+    ],
+    "n": 1065
+  },
+  "classes": [
+    "Adware",
+    "Backdoor",
+    "Downloader",
+    "Dropper",
+    "Spyware",
+    "Trojan",
+    "Virus",
+    "Worms"
+  ],
+  "round1_test": {
+    "accuracy": 0.4592,
+    "macro_f1": 0.4536
+  }
+}

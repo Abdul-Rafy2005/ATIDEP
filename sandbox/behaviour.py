@@ -62,15 +62,20 @@ RUN_KEY = "\\currentversion\\run"
 
 
 def api_hints(report):
+    """API-based technique hints. basis 'calls' when the report has API calls, else
+    'resolved' (the program only looked the APIs up, which is weaker evidence)."""
     calls = set(report["api_calls"])
+    basis = "calls"
+    if not calls and report.get("resolved_apis"):
+        calls, basis = set(report["resolved_apis"]), "resolved"
     out = []
     for tid, name, groups in API_HINTS:
         if all(calls & g for g in groups):
-            out.append({"technique": tid, "name": name,
+            out.append({"technique": tid, "name": name, "basis": basis,
                         "evidence": sorted(set().union(*[calls & g for g in groups]))})
     keys = [k for k in report["registry_written"] if RUN_KEY in k.lower()]
     if keys:
-        out.append({"technique": "T1547.001", "name": "Registry Run Keys", "evidence": keys[:3]})
+        out.append({"technique": "T1547.001", "name": "Registry Run Keys", "basis": "registry", "evidence": keys[:3]})
     return out
 
 

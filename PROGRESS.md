@@ -930,3 +930,60 @@ Antigravity started on 2026-11-06
   - The same person (with Claude) wrote E1 events and chose the reference rules; reference rules that pass were chosen, so E1 is shaped by what SigmaHQ covers.
   - Evasions are easy for the reference rules (all 14 robust); they mainly catch rules tied to one hive form, one user path or exact values.
   - No model has run on E1 yet (needs the lab PC).
+
+### 2026-12-12: Task 52 - Family classifier round 2 (Mal-API-2019)
+- Status: DONE
+- Files created: ml/family_round2.py (plan in its docstring, written before the run), tests/test_family_round2.py (4 tests), results/runs/20261212_2116_family_round2/ (metrics.json, metrics.md)
+- Protocol: same data and split as round 1 (stratified 70/15/15, seed 100). Three candidates compared on validation macro F1 only; the chosen one scored on test once.
+- Validation macro F1: TF-IDF + logistic regression 0.6519, CNN 0.6927, BiLSTM with max-pool 0.6495. Chosen: CNN.
+- Test (CNN): accuracy 0.6732, macro F1 0.6850. Round 1 LSTM on the same test split: 0.4592, 0.4536.
+- Defect found by a test before the run: a bidirectional LSTM on left-padded input reads the padding first in its forward pass, so a sample's result depended on the other samples in its batch. Fixed with two one-way LSTMs that each read the real calls first (test checks padded and unpadded give the same output).
+
+| Check | EXPECTED | ACTUAL | Result |
+|---|---|---|---|
+| Padding does not change CNN or BiLSTM output | equal | equal | PASS |
+| Test split scored once, after the choice | once | once | PASS |
+| Round 2 beats round 1 on test macro F1 | higher | 0.6850 vs 0.4536 | PASS |
+
+- WARN lines:
+  - Round 1 (ml/lstm_family.py) has a milder form of the padding issue (one-way LSTM reads zero padding before the calls, last state used). Its saved numbers stand as measured; the file is not changed because it backs results/runs/20261212_lstm_family.
+  - Best epochs were 19 (CNN) and 20 (BiLSTM) of 20, so longer training might score higher. Not tried: the plan fixed 20 epochs.
+  - Round 2 does not save a model; the sandbox page still uses the round 1 LSTM.
+  - One run, one seed.
+
+### 2026-12-12: Task 53 - Real sandbox reports (Avast-CTU public CAPEv2, 48,976 reduced reports)
+- Status: DONE
+- Data: data/external/avast_cape/ (not in git; text JSON only, no binaries). Download moved from Python urllib (about 18 KB/s) to curl (about 90 KB/s); tools/download_avast_cape.py still documents the source and SHA-256 step.
+- Files created: sandbox/summary_events.py (summary to Sysmon-style events, bulk rule matcher), tools/eval_avast_cape.py, ml/cape_family.py (plan in docstring before the run), data/sandbox_samples/sample_cape_reduced.json (hand-written, harmless), tests/test_summary_events.py (19), tests/test_cape_family.py (5)
+- Files changed: sandbox/report_reader.py (keeps resolved_apis), sandbox/behaviour.py (api_hints uses resolved APIs when there are no calls, each hint says its basis), reports/report_parser.py (argument and path rules below), tests/test_report_real.py (+25 cases), tests/test_report_parser.py (held-out known false positives: T1105 removed, see below)
+- Results: results/avast_cape_eval/20261212_213741 (extractor before the fixes), results/avast_cape_eval/20261212_222015 (after), results/runs/20261212_2152_cape_family, results/real_report_eval/20261212_215909 and _215924
+
+Gaps found on real reports and what was done:
+  1. Reduced CAPE reports have no process list, so to_events gave nothing and written keys and files were never checked. Fixed: summary_events builds process, registry and file events; all 80 SigmaHQ reference rules run on them.
+  2. Extractor false positives seen in real commands (hand check of every distinct command shape): chrome.exe with no arguments as T1176.001, Firefox.exe as T1185, any rar.exe mention as T1560.001, Windows-internal rundll32 calls (WININET DispatchAPICall, Control_RunDLL, OpenAs_RunDLL) as T1218.011, bare regsvr32.exe as T1218.010, certutil -decode as T1105, look-alike files named forfiles.exe or bcdedit.exe under C:\Users as built-in tools, and a task name after /tn read as a program. Fixed with argument rules, a rule that a built-in Windows program must not run from outside C:\Windows, and skipping names given after /tn, /im or /fi. Added sc stop as a T1489 form.
+  3. Reports flagged before -> after the fixes: T1218.011 103 -> 5, T1218.010 37 -> 19, T1105 6 -> 4, T1490 2 -> 1, T1059 1 -> 0, T1176.001 and T1560.001 to 0. Unchanged true findings: T1053.005 3,053 reports, T1489 1,482 (sc stop / net stop), T1197 17.
+
+| Check | EXPECTED | ACTUAL | Result |
+|---|---|---|---|
+| Reports read | 48,976, 0 failures | 48,976, 0 failures | PASS |
+| CISA real-report key 1 after the fixes | recall 1.0, 0 FP | 15/15, 0 FP | PASS |
+| CISA real-report key 2 after the fixes | recall 1.0, 0 FP | 19/19, 0 FP | PASS |
+| Development key (synthetic reports) | 18/18 found | 18/18 | PASS |
+| Held-out key false positives | not more than before | 1 (was 2: certutil -hashfile no longer T1105) | PASS |
+| Bulk matcher agrees with gate_events on E1 shown/variant/benign | 42/42 | 42/42 | PASS |
+| CAPE family test accuracy vs dataset paper (HMIL 0.945) | comparable | 0.9491 | PASS |
+
+Family classifier on real CAPE reports (ml/cape_family.py): the paper's time split (before 2019-08-01 train 37,512, later test 11,464, same counts as the paper). Choice on train-period validation (from 2019-06-01, 3,575 reports): behaviour plus static tokens, weight decay 1e-6, validation macro F1 0.9622. Test, scored once: accuracy 0.9491, macro F1 0.9243. Weakest: Emotet recall 0.8646 (paper 86.54%), confused with njRAT, Lokibot and Ursnif; Zeus precision 0.5983.
+
+Rule coverage on real malware (all reports are malware, so these are detections, not false positive rates):
+  - Any of our 80 SigmaHQ reference rules fired in 12,923 of 48,976 reports, almost all from file_event_win_creation_system_file (12,473: Swisyn and njRAT drop copies such as C:\Windows\system\explorer.exe) and the Startup-folder rule (473).
+  - The 66 process-creation rules fired in at most 9 reports each. The most common real behaviours have no rule in our sets: Set-MpPreference -DisableRealtimeMonitoring and sc stop / sc delete WinDefend (T1562.001, about 1,500 reports), schtasks /create /sc HOURLY from AppData (our only schtasks rule needs /sc once and \Temp\), ping -n 6 127.0.0.1 used as a delay.
+  - The 9 registry rules cannot fire: the reduced reports keep written key names but not the value written (Details) or the writing process (Image).
+
+- WARN lines:
+  - The extractor fixes were made after looking at these same reports, so the Avast extractor counts are development numbers. The CISA keys and the held-out key were not used to make them and still pass.
+  - No clean reports in this dataset, so no false positive rate for the rules or the extractor on real benign software.
+  - The extractor hand check was by one person, on command shapes, not on every report.
+  - The family classifier is one run, one seed. 0.9491 vs 0.945 is not a claim of beating the paper.
+  - CAPE summary keys use HKEY_CURRENT_USER; mapped to HKU\<placeholder SID> (the summary has no SID).
+  - Key 2 precision count went from 37 to 36: one "acceptable" item is no longer found (still 0 false positives).
