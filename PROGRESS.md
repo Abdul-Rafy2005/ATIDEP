@@ -1079,3 +1079,27 @@ Source: https://github.com/avast/avast-ctu-cape-dataset (MIT licence, paper arXi
   - The model knows only 10 Avast-CTU families (2017 to 2019). Any other family, including the four infostealers of RQ3, still gets one of the 10. The page calls it a guess and shows the score.
   - On the hand-written harmless sample report it says Trickbot with score 0.37. Low scores should be read as "not one of the 10".
   - Needs CAPE behavior.summary. Cuckoo reports without it get no guess.
+
+### 2026-12-13: Task 57 - Event set L1: Linux process creation (the "Syslog" part of the scope)
+- Status: DONE (built and locked; no model run yet, needs the lab PC)
+- Why: the proposal scope for synthetic validation is "Windows Event Log and Syslog". Every set so far was Windows. Sysmon for Linux writes process creation events (Event ID 1, same field names) to syslog, and SigmaHQ has rules for them (product linux, category process_creation).
+- Files created: generator/techniques_linux.py (12 techniques), validator/gate_linux.py, llm/prompts/linux_v1.py (frozen, written before any run), llm/run_linux.py, tools/download_linux_rules.py, tools/lock_linux.py, LINUX_LOCK.md (16 files), data/sigmahq_rules_linux/ (12 SigmaHQ rules, commit 97a340da as Set 4 and E1, SOURCES.txt with SHA-256), tests/test_linux_set.py (56 tests)
+- Built like E1: each technique has a shown event, a hidden variant (another tool, flag or file), a near-miss harmless event using the same program, 1 or 2 extra harmless events, and evasions (another install path, another tool). Gate ladder as E1, plus WRONG_LOGSOURCE for any rule that is not product linux, category process_creation.
+- Techniques: T1070.002, T1105, T1059.006, T1003.008, T1562.004, T1070.003, T1053.003, T1548.001, T1562.012, T1222.002, T1059.004, T1567.
+- Finding: SigmaHQ proc_creation_lnx_disable_ufw.yml says it covers "systemctl disable ufw", but it needs 'ufw ' with a space after it, so it misses that command when ufw ends the line. The L1 variant uses "ufw --force disable" instead (caught).
+- Change before the lock (no model had seen the set): the T1059.004 near-miss first used nc.openbsd, so a rule for /nc.traditional alone was not shown to be noisy. A test caught it; the near-miss now uses nc.traditional.
+
+| Check | EXPECTED | ACTUAL | Result |
+|---|---|---|---|
+| SigmaHQ reference rules on L1 | 12/12 PASS | 12/12 PASS, all robust | PASS |
+| Copy-the-line rule, gate and runner summary | 12/12 TOO_NARROW | 12/12 TOO_NARROW, "PASS first try 0/12" | PASS |
+| Program-only rule (Image endswith) | NOISY or NOISY_EXTRA for all 12 | all 12 | PASS |
+| Windows or file_event logsource | WRONG_LOGSOURCE | WRONG_LOGSOURCE | PASS |
+| Prompt examples valid Sigma, techniques not in L1 | yes | yes (T1033, T1136.001) | PASS |
+| Lock verify | all files unchanged | all files unchanged | PASS |
+
+- WARN lines:
+  - The events were written after reading the reference rules (as for E1), so reference PASS shows the events are fair to SigmaHQ, not that SigmaHQ rules generalise.
+  - Only process creation. Syslog sources without fields in Sigma (auth.log, sshd, sudo keyword rules) are not covered.
+  - Field values are hand-written, not taken from a real Sysmon for Linux log.
+  - No model run yet. Lab PC command: python llm/run_linux.py --model qwen2.5-coder:14b
