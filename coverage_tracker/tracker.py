@@ -40,6 +40,7 @@ ALIASES = {
     "T1562.002": "T1685.001",  # Disable or Modify Windows Event Log (auditpol)
     "T1562.001": "T1685",      # Disable or Modify Tools (MpCmdRun -RemoveDefinitions)
     "T1562.006": "T1685",      # SigmaHQ tags the logman trace rule t1685 and t1685.005; the parent is used
+    "T1562.004": "T1686.003",  # Disable or Modify System Firewall (event set E1; SigmaHQ tag t1686.003)
 }
 
 
@@ -63,7 +64,9 @@ def attack_techniques():
 
 def testable_techniques():
     from hard_cases import TECH1, TECH2, TECH3, TECH4
-    return {current_id(t) for t in set(TECH1) | set(TECH2) | set(TECH3) | set(TECH4)}
+    from techniques_events import items  # event set E1 (registry and file events)
+    ids = set(TECH1) | set(TECH2) | set(TECH3) | set(TECH4) | {tid for _, tid, _ in items()}
+    return {current_id(t) for t in ids}
 
 
 def current_coverage(library):

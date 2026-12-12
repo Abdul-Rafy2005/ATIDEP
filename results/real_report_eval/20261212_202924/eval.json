@@ -1,0 +1,309 @@
+{
+  "reports": {
+    "aa23-136a_bianlian.pdf": {
+      "hits": [
+        "T1003.001",
+        "T1033",
+        "T1053.005",
+        "T1059.001",
+        "T1112",
+        "T1482"
+      ],
+      "missed": [],
+      "ok_extra": [
+        "T1021.002",
+        "T1082",
+        "T1090",
+        "T1105",
+        "T1136.001",
+        "T1218.011"
+      ],
+      "ignored": [],
+      "false_pos": [
+        "T1489",
+        "T1546.007"
+      ],
+      "found": [
+        {
+          "technique": "T1003.001",
+          "method": "program",
+          "command": "rundll32.exe C:\\windows\\System32\\comsvcs.dll"
+        },
+        {
+          "technique": "T1021.002",
+          "method": "attack_id",
+          "command": ""
+        },
+        {
+          "technique": "T1033",
+          "method": "attack_id",
+          "command": ""
+        },
+        {
+          "technique": "T1053.005",
+          "method": "program",
+          "command": "schtasks.exe /RU SYSTEM /create /sc ONCE /<user> /tr \"cmd.exe /crundll32.exe c:\\programdata\\netsh.dll,Entry\" /ST 04:43 Creates a Scheduled Task run as SYSTEM at"
+        },
+        {
+          "technique": "T1059.001",
+          "method": "program",
+          "command": "PowerShell.exe -arg C:\\Users\\Public\\Music\\<file>.ps1 -"
+        },
+        {
+          "technique": "T1082",
+          "method": "attack_id",
+          "command": ""
+        },
+        {
+          "technique": "T1090",
+          "method": "attack_id",
+          "command": ""
+        },
+        {
+          "technique": "T1105",
+          "method": "attack_id",
+          "command": ""
+        },
+        {
+          "technique": "T1112",
+          "method": "program",
+          "command": "reg.exe add \"HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentCo ntrolSet\\Services\\Sophos Endpoint * Defense\\TamperProtection\\Config\" /t"
+        },
+        {
+          "technique": "T1136.001",
+          "method": "program",
+          "command": "net.exe localgroup \"Remote Desktop Users\" <user> /add Adds a user account"
+        },
+        {
+          "technique": "T1218.011",
+          "method": "program",
+          "command": "rundll32.exe"
+        },
+        {
+          "technique": "T1482",
+          "method": "attack_id",
+          "command": ""
+        },
+        {
+          "technique": "T1489",
+          "method": "program",
+          "command": "net.exe user <admin> <password> /domain Modifies the password"
+        },
+        {
+          "technique": "T1546.007",
+          "method": "program",
+          "command": "netsh.exe advfirewall firewall add rule \"name=allow RemoteDesktop\" dir=in * protocol=TCP localport=<port num> action=allow Adds a new rule"
+        }
+      ]
+    },
+    "aa23-319a_rhysida.pdf": {
+      "hits": [
+        "T1033",
+        "T1482"
+      ],
+      "missed": [],
+      "ok_extra": [
+        "T1059.001",
+        "T1112"
+      ],
+      "ignored": [],
+      "false_pos": [],
+      "found": [
+        {
+          "technique": "T1033",
+          "method": "attack_id",
+          "command": ""
+        },
+        {
+          "technique": "T1059.001",
+          "method": "program",
+          "command": "PowerShell.exe A native command line tool used"
+        },
+        {
+          "technique": "T1112",
+          "method": "attack_id",
+          "command": ""
+        },
+        {
+          "technique": "T1482",
+          "method": "attack_id",
+          "command": ""
+        }
+      ]
+    },
+    "aa24-060a_phobos.pdf": {
+      "hits": [
+        "T1047",
+        "T1218.005",
+        "T1490"
+      ],
+      "missed": [],
+      "ok_extra": [
+        "T1003.001",
+        "T1082",
+        "T1105"
+      ],
+      "ignored": [
+        "T1547.001"
+      ],
+      "false_pos": [],
+      "found": [
+        {
+          "technique": "T1003.001",
+          "method": "attack_id",
+          "command": ""
+        },
+        {
+          "technique": "T1047",
+          "method": "attack_id",
+          "command": ""
+        },
+        {
+          "technique": "T1082",
+          "method": "attack_id",
+          "command": ""
+        },
+        {
+          "technique": "T1105",
+          "method": "attack_id",
+          "command": ""
+        },
+        {
+          "technique": "T1218.005",
+          "method": "attack_id",
+          "command": ""
+        },
+        {
+          "technique": "T1490",
+          "method": "program",
+          "command": "bcdedit /set {default} recoveryenabled no [T1490]"
+        },
+        {
+          "technique": "T1547.001",
+          "method": "attack_id",
+          "command": ""
+        }
+      ]
+    },
+    "aa24-109a_akira.pdf": {
+      "hits": [
+        "T1003.001",
+        "T1059.001",
+        "T1222.001",
+        "T1482",
+        "T1490",
+        "T1560.001",
+        "T1572"
+      ],
+      "missed": [],
+      "ok_extra": [
+        "T1003.002",
+        "T1082",
+        "T1090",
+        "T1105",
+        "T1136.001"
+      ],
+      "ignored": [],
+      "false_pos": [],
+      "found": [
+        {
+          "technique": "T1003.001",
+          "method": "program",
+          "command": "rundll32.exe c:\\Windows\\System32\\comsvcs.dll"
+        },
+        {
+          "technique": "T1003.002",
+          "method": "attack_id",
+          "command": ""
+        },
+        {
+          "technique": "T1059.001",
+          "method": "program",
+          "command": "powershell.exe -Command \"Get-WmiObject Win32_Shadowcopy | Remove-WmiObject\" [T1490]"
+        },
+        {
+          "technique": "T1082",
+          "method": "attack_id",
+          "command": ""
+        },
+        {
+          "technique": "T1090",
+          "method": "attack_id",
+          "command": ""
+        },
+        {
+          "technique": "T1105",
+          "method": "attack_id",
+          "command": ""
+        },
+        {
+          "technique": "T1136.001",
+          "method": "attack_id",
+          "command": ""
+        },
+        {
+          "technique": "T1222.001",
+          "method": "attack_id",
+          "command": ""
+        },
+        {
+          "technique": "T1482",
+          "method": "attack_id",
+          "command": ""
+        },
+        {
+          "technique": "T1490",
+          "method": "attack_id",
+          "command": ""
+        },
+        {
+          "technique": "T1560.001",
+          "method": "attack_id",
+          "command": ""
+        },
+        {
+          "technique": "T1572",
+          "method": "attack_id",
+          "command": ""
+        }
+      ]
+    },
+    "aa24-242a_ransomhub.pdf": {
+      "hits": [
+        "T1490"
+      ],
+      "missed": [],
+      "ok_extra": [
+        "T1047",
+        "T1059.001"
+      ],
+      "ignored": [],
+      "false_pos": [],
+      "found": [
+        {
+          "technique": "T1047",
+          "method": "attack_id",
+          "command": ""
+        },
+        {
+          "technique": "T1059.001",
+          "method": "attack_id",
+          "command": ""
+        },
+        {
+          "technique": "T1490",
+          "method": "attack_id",
+          "command": ""
+        }
+      ]
+    }
+  },
+  "expected": 19,
+  "hits": 19,
+  "found_counted": 39,
+  "correct": 37,
+  "recall": 1.0,
+  "precision": 0.949,
+  "false_pos": 2,
+  "date": "2026-12-12T20:29:24"
+}

@@ -886,3 +886,47 @@ Antigravity started on 2026-11-06
   - Sandbox reports used are hand-written examples; no real CAPE or Cuckoo report has been read yet.
   - SigmaHQ T1033 and T1053.005 rules do not fire on the CAPE sample's own whoami and schtasks commands.
   - pysigma-backend-elasticsearch still installed in Program Files (old WARN).
+
+### 2026-12-12: Task 50 - Real threat reports (CISA advisory PDFs): answer keys, extractor rules
+- Status: DONE. Committed keys before their runs (4f08010, d07ce29); code not committed yet.
+- Files created: data/report_real/ (3 PDFs + answers.json), data/report_real_2/ (5 PDFs + answers.json), tools/eval_real_reports.py, tests/test_report_real.py (20 tests), tools/download_avast_cape.py
+- Files changed: reports/report_parser.py (ARG_RULES and EXTRA_PATTERNS in find_candidates)
+- Clean results (key frozen and committed before the run, extractor not changed for it):
+  - Key 1 (AA23-144A, AA24-038A, AA25-071A), extractor as of 7fa2018: recall 13/15 = 0.867, precision 29/34 = 0.853, 5 false positives.
+  - Key 2 (AA23-136A, AA23-319A, AA24-060A, AA24-109A, AA24-242A), extractor after the key 1 fixes: recall 19/19 = 1.0, precision 37/39 = 0.949, 2 false positives.
+- Development results after the fixes (keys already seen): key 1 15/15, 0 FP; key 2 19/19, 0 FP; old development key 18/18, held-out key 8/8 (unchanged).
+- Fixes (general, not report-specific): sub-command rules for shared programs (net user /add, net stop, netsh add helper, netsh portproxy, net use \\host\X$ without /delete, mstsc /shadow, reg add on a Run key), and patterns for reg save hklm\sam, reg add on other keys, rundll32 comsvcs MiniDump.
+
+| Check | EXPECTED | ACTUAL | Result |
+|---|---|---|---|
+| Key frozen before first run | committed first | 4f08010, d07ce29 before runs | PASS |
+| Old answer keys unchanged | 18/18, 8/8 | 18/18, 8/8 | PASS |
+| Rule unit tests | pass | 20 passed | PASS |
+
+- WARN lines:
+  - Labels were written by one person (with Claude); no second labeller. 8 reports, all from CISA, so the style is similar.
+  - Many expected items name the ATT&CK id in the text, which the extractor finds by id alone; commands without ids are the harder case and are fewer.
+  - Precision counts "acceptable" finds (the report says the actor used it) as correct.
+
+### 2026-12-12: Task 51 - Event set E1 (registry and file events) with SigmaHQ reference rules, gate, lock
+- Status: DONE (model run is for the lab PC: python llm/run_events.py --model qwen2.5-coder:14b, and 7b).
+- Files created: generator/techniques_events.py (9 registry_set + 5 file_event techniques), validator/event_match.py, validator/gate_events.py, tools/download_events_rules.py, data/sigmahq_rules_events/ (14 rules, SigmaHQ 97a340da, SOURCES.txt), llm/run_events.py, tools/lock_events.py, EVENTS_LOCK.md (19 files), tests/test_events_set.py (55 tests)
+- Files changed: coverage_tracker/tracker.py (E1 techniques count as testable; alias T1562.004 -> T1686.003)
+- Findings that led to E1:
+  - The November registry and file sets were never checked with real SigmaHQ rules. Checked 2026-12-12: only 6 of 16 techniques have a SigmaHQ rule that passes them (scope differences, plus realism problems: user keys written HKCU\ instead of Sysmon's HKU\<SID>\; task file written by schtasks.exe, which real logs show as svchost.exe). Those files are not changed (they back the November runs).
+  - validator/runner.py has no REGEXP function, so any Sigma rule with |re crashes there. validator/event_match.py adds it (runner.py is frozen and not changed).
+  - SigmaHQ rule registry_set_susp_run_key_img_folder (commit 97a340da) has a quoting typo (:\ProgramData') so ProgramData paths never match; E1 does not depend on that value.
+- Gate (validator/gate_events.py): SYNTAX_ERROR, WRONG_LOGSOURCE, MISSED_SHOWN, NOISY, NOISY_EXTRA, TOO_NARROW, PASS; robust = PASS and all evasions caught.
+
+| Check | EXPECTED | ACTUAL | Result |
+|---|---|---|---|
+| 14 SigmaHQ reference rules | PASS and robust | 14/14 PASS, 14/14 robust | PASS |
+| Copy of the shown event, gate | TOO_NARROW | 14/14 TOO_NARROW | PASS |
+| Copy rule in the runner's own summary (fake:copy) | 0 PASS | PASS first try 0/14 | PASS |
+| HKCU-prefix rule on Sysmon-form events | MISSED_SHOWN | MISSED_SHOWN | PASS |
+| EVENTS_LOCK verify | unchanged | unchanged | PASS |
+
+- WARN lines:
+  - The same person (with Claude) wrote E1 events and chose the reference rules; reference rules that pass were chosen, so E1 is shaped by what SigmaHQ covers.
+  - Evasions are easy for the reference rules (all 14 robust); they mainly catch rules tied to one hive form, one user path or exact values.
+  - No model has run on E1 yet (needs the lab PC).

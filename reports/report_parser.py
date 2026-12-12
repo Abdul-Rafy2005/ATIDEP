@@ -154,27 +154,69 @@ def _sub_of(cmd, stem):
     return m.group(1).lower() if m else ""
 
 
+# Arguments a command must (and must not) have to count as the technique. Added 2026-12-12 after
+# the first run on real CISA reports: "net user" alone is a listing, not account creation;
+# "reg add" to a non-Run key is not a Run key; "mstsc /v" without /shadow is plain RDP;
+# "net use ... /delete" removes a share mapping.
+ARG_RULES = {
+    "T1136.001": (r"\buser\b.*\s/add\b", r"\s/dom(?:ain)?\b"),
+    # Shared programs (net, netsh): the sub-command must be the technique's own (second real-report run).
+    "T1489": (r"\bstop\b", None),
+    "T1546.007": (r"\badd\s+helper\b", None),
+    "T1090": (r"\bportproxy\b", None),
+    "T1547.001": (r"\\run(?:once)?(?:ex)?(?:[\\\"'\s]|$)", None),
+    "T1563.002": (r"/shadow\b", None),
+    "T1021.002": (r"\\\\[^\s\\]+\\\w*\$", r"\s/d(?:elete)?\b"),
+}
+
+# Common real-world forms of supported techniques whose test-log program is a different tool.
+# Each pattern marks where the command starts; the score is fixed.
+EXTRA_PATTERNS = {
+    "T1003.002": [r"(?<![\w.\\/-])reg(?:\.exe)?\s+save\s+\S*hklm\\(?:sam|security|system)\b"],
+    "T1112": [r"(?<![\w.\\/-])reg(?:\.exe)?\s+(?:add|delete)\s+\S*hk"],
+    "T1003.001": [r"(?<![\w.\\/-])rundll32(?:\.exe)?\s+\S*comsvcs(?:\.dll)?[\s,]+(?:minidump|#24)"],
+}
+EXTRA_SCORE = 2
+
+
+def _args_ok(tid, cmd):
+    rule = ARG_RULES.get(tid)
+    if not rule:
+        return True
+    need, forbid = rule
+    if need and not re.search(need, cmd, re.IGNORECASE):
+        return False
+    return not (forbid and re.search(forbid, cmd, re.IGNORECASE))
+
+
 def find_candidates(passage, supported, table=None):
     """Every (technique, command, score) found in one passage.
 
     When several techniques use the same program at the same place
     (net use / net user / net stop), only the best match is kept: the one
     whose sub-command matches, then the one sharing the most words.
+    A command that fails the technique's ARG_RULES is not a candidate.
     """
     table = table or {tid: _program_info(info) for tid, info in supported.items()}
     at = {}
+
+    def offer(tid, start, score_of):
+        cmd = _command_at(passage, start)
+        if not cmd or not _args_ok(tid, cmd):
+            return
+        score = score_of(cmd)
+        if start not in at or score > at[start][2]:
+            at[start] = (tid, cmd, score)
+
     for tid, info in supported.items():
         stem, sub = table[tid]
         for pat in _patterns(stem, sub):
             for m in re.finditer(pat, passage, re.IGNORECASE):
-                cmd = _command_at(passage, m.start())
-                if not cmd:
-                    continue
-                sub_ok = bool(sub) and _sub_of(cmd, stem) == sub.lower()
-                score = _overlap(cmd, info) + (3 if sub_ok else 0)
-                key = m.start()
-                if key not in at or score > at[key][2]:
-                    at[key] = (tid, cmd, score)
+                offer(tid, m.start(), lambda cmd, info=info, stem=stem, sub=sub: _overlap(cmd, info) + (
+                    3 if sub and _sub_of(cmd, stem) == sub.lower() else 0))
+        for pat in EXTRA_PATTERNS.get(tid, []):
+            for m in re.finditer(pat, passage, re.IGNORECASE):
+                offer(tid, m.start(), lambda cmd: EXTRA_SCORE)
     return list(at.values())
 
 
