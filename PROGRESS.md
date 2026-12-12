@@ -1025,3 +1025,35 @@ Source: https://github.com/avast/avast-ctu-cape-dataset (MIT licence, paper arXi
 - WARN lines:
   - The full download from Google Drive was not re-run end to end with the new script (the files were already on disk). The curl command it runs is the one that completed the download on 2026-12-12.
   - Google Drive may ask for a confirmation page or limit downloads; then download by hand from the dataset README link into data/external/avast_cape/ and run step 1 again (it skips the download when the file size matches).
+
+### 2026-12-12: Task 55 - RQ4 prioritisation test (threat-informed vs CVSS vs random)
+- Status: DONE
+- Protocol: plan, ground truth and data frozen and committed first (commit 7280040, data/rq4/PLAN.md), then run once: results/rq4/20261212_224916/
+- Files created: data/rq4/ (PLAN.md, ground_truth.json, attack_ids.json, kev_attack_mappings.json, kev_cvss.csv, SOURCES.txt), tools/fetch_rq4_data.py, tools/eval_rq4.py, tests/test_rq4.py (8 tests). data/external/attack/enterprise-attack.json (55 MB, not in git; refetch with tools/fetch_rq4_data.py)
+- What is tested: the threat-informed score in export/prioritisation.py (distinct MITRE groups using a technique, groups_cache.json saved 2026-12-03), over the 227 parent techniques of ATT&CK 20.1.
+- Ground truth (independent of MITRE group data): Red Canary 2026 Threat Detection Report top 10 (customer detections in 2025) and Picus Red Report 2026 top 10 (about 1.08 million malicious files in 2025).
+- CVSS baseline: highest CVSS v3 of the CISA KEV CVEs mapped to each technique by MITRE CTID (296 CVEs, all with a CVSS v3 score: 128 from the vendor record, 168 from CISA Vulnrichment). 97 of 227 techniques have one.
+
+| Ground truth | Threat-informed AUC | CVSS AUC | Random AUC (95% range) | Threat-informed p vs random |
+|---|---|---|---|---|
+| Red Canary 2026 (9 parents) | 0.8884 | 0.7821 | 0.50 (0.31 to 0.69) | < 0.0001 |
+| Picus 2026 (10 parents) | 0.8620 | 0.7975 | 0.50 (0.32 to 0.68) | < 0.0001 |
+| Both (18 parents) | 0.8813 | 0.7915 | 0.50 (0.36 to 0.64) | < 0.0001 |
+
+- Decision (rule fixed in the plan): better than CVSS: yes. Better than random: yes. RQ4 answered yes for the threat-informed score.
+- Extra check, not in the plan: paired sign test on the 18 techniques, threat-informed ranks 15 higher and 3 lower than CVSS, two-sided p = 0.0075.
+- Shipped backlog order (our coverage first, then groups): AUC 0.6514 (Red Canary, p = 0.063), 0.8318 (Picus). Lower because techniques we already cover go last on purpose (WMI rank 216, Ingress Tool Transfer 214). It orders remaining work, not threat relevance.
+
+| Check | EXPECTED | ACTUAL | Result |
+|---|---|---|---|
+| Plan and ground truth committed before the run | yes | 7280040, then one run | PASS |
+| All ground-truth, group and KEV IDs map to ATT&CK 20.1 | 0 dropped | 0 dropped | PASS |
+| Random AUC centres on 0.5 | 0.5 | 0.5010, 0.5011, 0.5004 | PASS |
+| AUC, ties and folding on hand-made cases | correct | 8 tests pass | PASS |
+
+- WARN lines:
+  - Each ground-truth list has 9 or 10 techniques; the CVSS margin (about 0.07 to 0.11 AUC) rests on few items.
+  - MITRE group mappings and the vendors' lists may share some public sources, so they are not fully independent.
+  - Group data (2026-12-03) is newer than the ground-truth year (2025).
+  - Picus T1562 Impair Defenses was revoked in ATT&CK 20.1; MITRE's revoked-by link maps it to T1685 Disable or Modify Tools, which is what is scored.
+  - Weak spots of the group score: cloud and sandbox-evasion techniques (Data from Cloud Storage rank 124.5, Virtualization/Sandbox Evasion 97.5). The proposal's other inputs (active campaigns, engineering effort) are not in the score yet.
