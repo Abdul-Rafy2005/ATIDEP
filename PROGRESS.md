@@ -987,3 +987,41 @@ Rule coverage on real malware (all reports are malware, so these are detections,
   - The family classifier is one run, one seed. 0.9491 vs 0.945 is not a claim of beating the paper.
   - CAPE summary keys use HKEY_CURRENT_USER; mapped to HKU\<placeholder SID> (the summary has no SID).
   - Key 2 precision count went from 37 to 36: one "acceptable" item is no longer found (still 0 false positives).
+
+### 2026-12-12: Pushed main to origin (4ed3ad6..3556cb2, 5 commits), at the user's request.
+
+
+### 2026-12-12: Task 54 - Dataset download steps recorded (Avast-CTU CAPE, for the lab PC)
+- Status: DONE
+- Why: data/external/ is ignored by git, so the 566 MB Avast-CTU dataset is not in the repo. Tasks 53 (sandbox evaluation) and the CAPE family classifier need it on any new machine.
+- Files changed: tools/download_avast_cape.py (now downloads with curl when available, checks SHA-256, unpacks, writes DOWNLOAD_INFO.txt; --check verifies only). Files created: tests/test_download_avast.py (2 tests)
+- Before this change the script only downloaded (slowly, about 18 KB/s with urllib), never unpacked (it named tools/unpack_avast_cape.py, which did not exist; the unpack was done by hand), and recorded no hash.
+
+How to get the dataset on a new machine (Windows PowerShell, from the repo folder):
+  1. python tools/download_avast_cape.py
+     Downloads Public_Avast_CTU_CAPEv2_Dataset_Small.zip (592,988,050 bytes) into data/external/avast_cape/,
+     checks it, unpacks public_labels.csv, public_small_reports.zip and ReadMe.md, writes DOWNLOAD_INFO.txt.
+     Took about 1.5 hours on the laptop with curl. If it stops, run it again: curl resumes.
+  2. python tools/download_avast_cape.py --check
+     Must print "Avast-CTU dataset: all files match".
+  3. python -m ml.cape_family   (first run also builds tokens_v1.jsonl.gz, about 10 minutes)
+     python tools/eval_avast_cape.py   (about 38 minutes on the laptop)
+
+Recorded SHA-256 (2026-12-12):
+| File | SHA-256 |
+|---|---|
+| Public_Avast_CTU_CAPEv2_Dataset_Small.zip | 1ea1706019547d0fa2a268ce783725d6090bb3acf992726d08f4637c46531433 |
+| public_labels.csv | e4be954df724aa05d2df7b0d38fbb5e6c33f5bfa289274105ab14fd224375b1e |
+| public_small_reports.zip | 41ba9993f37ccb85aeea791b29d7e6a290c089c5878464022488c228eb0cfc47 |
+
+Source: https://github.com/avast/avast-ctu-cape-dataset (MIT licence, paper arXiv 2209.03188), Google Drive file id 1xujiSqV0sUv4GinS2xq8XFRpZLvvs1um. Text reports only; no malware files.
+
+| Check | EXPECTED | ACTUAL | Result |
+|---|---|---|---|
+| Script run on the files already on the laptop | all files match, exit 0 | all files match, exit 0 | PASS |
+| --check | all files match | all files match | PASS |
+| Missing or changed file is reported | WARN lines | 3 missing, 1 changed reported | PASS |
+
+- WARN lines:
+  - The full download from Google Drive was not re-run end to end with the new script (the files were already on disk). The curl command it runs is the one that completed the download on 2026-12-12.
+  - Google Drive may ask for a confirmation page or limit downloads; then download by hand from the dataset README link into data/external/avast_cape/ and run step 1 again (it skips the download when the file size matches).
