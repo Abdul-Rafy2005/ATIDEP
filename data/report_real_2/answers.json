@@ -1,0 +1,61 @@
+{
+  "note": "Second real-report answer key (clean test), written by reading each PDF on 2026-12-12 BEFORE any extractor run on these files, after the extractor was changed on data/report_real. Run once with: python tools/eval_real_reports.py --key data/report_real_2. Do not change the extractor to fit it, and do not change this key after the first run. Same labelling rule as data/report_real, with one clarification written before the run: a tool name directly followed by its ATT&CK id (for example 'whoami [T1033]') counts as shown, so it is expected. A label the report gives to a command that is clearly a different technique goes to ignore (Phobos: bcdedit bootstatuspolicy marked T1547.001).",
+  "sources": {
+    "aa23-136a_bianlian.pdf": {"url": "https://www.cisa.gov/sites/default/files/2024-11/aa23-136a-joint-csa-stopransomware-bianlian-ransomware-group.pdf", "sha256": "13310d72b9954f9086e8bc33a2430d165c90d2f581c104e487ca1171b076493c"},
+    "aa23-319a_rhysida.pdf": {"url": "https://www.cisa.gov/sites/default/files/2025-04/aa23-319a-stopransomware-rhysida-ransomware_2.pdf", "sha256": "fb840fc24c95b633e40a800b61c79526df1874f165a4788763b512ba40a88a24"},
+    "aa24-060a_phobos.pdf": {"url": "https://www.cisa.gov/sites/default/files/2024-02/aa24-060a-stopransomware-phobos-ransomware_1.pdf", "sha256": "3304bfed64519621cb1401f8a6d3ba6982ecb79ab8685ded5d790b412553f1a7"},
+    "aa24-109a_akira.pdf": {"url": "https://www.cisa.gov/sites/default/files/2025-12/aa24-109a-stopransomware-akira-ransomware.pdf", "sha256": "e9bfc0fb11c743ce865f860cd5e0eeddfaea0fbdf235e67acc31b324bc95ea1d"},
+    "aa24-242a_ransomhub.pdf": {"url": "https://www.cisa.gov/sites/default/files/2024-09/aa24-242a-stopransomware-ransomhub-ransomware_1.pdf", "sha256": "cdb6a5c6a39f0f527b10a79fb7fcfa6fab114e1dc8f48f4180cfaa5ba32d3644"}
+  },
+  "reports": {
+    "aa23-136a_bianlian.pdf": {
+      "expected": {
+        "T1003.001": "rundll32.exe C:\\windows\\System32\\comsvcs.dll, MiniDump ^%B ... full",
+        "T1112": "reg.exe add \"HKEY_LOCAL_MACHINE\\SYSTEM\\...\\Terminal Server\\WinStations\\RDP-Tcp\" /v UserAuthentication ...",
+        "T1053.005": "schtasks.exe /RU SYSTEM /create /sc ONCE ... /tr ...",
+        "T1059.001": "start-process PowerShell.exe -arg C:\\Users\\Public\\Music\\<file>.ps1 -WindowStyle Hidden",
+        "T1482": "nltest /domain_trusts",
+        "T1033": "cmd.exe /Q /c quser 1> ..."
+      },
+      "acceptable": ["T1218.011", "T1136.001", "T1021.002", "T1105", "T1082", "T1090", "T1047", "T1059"],
+      "ignore": []
+    },
+    "aa23-319a_rhysida.pdf": {
+      "expected": {
+        "T1033": "whoami [T1033]",
+        "T1482": "nltest [T1482]"
+      },
+      "acceptable": ["T1059.001", "T1112", "T1021.002", "T1059", "T1219.002"],
+      "ignore": []
+    },
+    "aa24-060a_phobos.pdf": {
+      "expected": {
+        "T1490": "vssadmin delete shadows /all /quiet [T1490]",
+        "T1218.005": "mshta C:\\%USERPROFILE%\\Desktop\\info.hta [T1218.005]",
+        "T1047": "wmic shadowcopy delete"
+      },
+      "acceptable": ["T1003.001", "T1082", "T1105", "T1560.001", "T1059"],
+      "ignore": ["T1547.001"]
+    },
+    "aa24-109a_akira.pdf": {
+      "expected": {
+        "T1003.001": "rundll32.exe c:\\Windows\\System32\\comsvcs.dll, MiniDump ... [T1003.001]",
+        "T1482": "nltest /DOMAIN_TRUSTS [T1482]",
+        "T1490": "powershell.exe -Command \"Get-WmiObject Win32_Shadowcopy | Remove-WmiObject\" [T1490]",
+        "T1059.001": "powershell.exe -Command ...",
+        "T1560.001": "WinRAR ... [T1560.001]",
+        "T1572": "Ngrok ... [T1572]",
+        "T1222.001": "takedown/icacls ... T1222.001"
+      },
+      "acceptable": ["T1136.001", "T1003.002", "T1090", "T1105", "T1082", "T1047", "T1059", "T1021.002", "T1219.002"],
+      "ignore": []
+    },
+    "aa24-242a_ransomhub.pdf": {
+      "expected": {
+        "T1490": "vssadmin.exe program to delete volume shadow copies [T1490]"
+      },
+      "acceptable": ["T1047", "T1059.001", "T1197", "T1021.002", "T1136.001", "T1003.001", "T1059"],
+      "ignore": []
+    }
+  }
+}
