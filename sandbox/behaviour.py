@@ -1,4 +1,4 @@
-﻿"""
+"""
 Turn a sandbox report into techniques and rules (FYP-II, proposal Module 5).
 
 analyse(report, library) returns:
@@ -11,6 +11,8 @@ analyse(report, library) returns:
   techniques       the union, with the source of each
   yara             a YARA rule for the network indicators and mutexes, or ''
   family           the LSTM family guess, if a trained model folder is given
+  cape_family      the closest of the 10 Avast-CTU families (ml/cape_family_model.py), if that
+                   model folder is given and the raw report has behavior.summary
   pipeline         if a rule model is given: the executed commands go through
                    the report-to-rules pipeline (pipeline/run_report.py), so the
                    model writes a Sigma rule per technique and gate v2 checks it
@@ -120,9 +122,22 @@ def behaviour_yara(report, name):
     return text
 
 
-def analyse(report, library=None, model_dir=None, name="sandbox_report", rule_model=None, prompt="v4"):
+def _raw_json(source):
+    """Path or JSON text to a dict, the same way read_sandbox_report reads it."""
+    s = str(source)
+    if s.lower().endswith(".json") and Path(s).exists():
+        s = Path(s).read_text(encoding="utf-8-sig")
+    return json.loads(s.lstrip("﻿"))
+
+
+def analyse(report, library=None, model_dir=None, name="sandbox_report", rule_model=None, prompt="v4",
+            cape_model_dir=None, raw=None):
+    """raw: the report as the sandbox wrote it (dict), needed for cape_family when report is
+    already read."""
     if not isinstance(report, dict) or "processes" not in report:
-        report = read_sandbox_report(report)
+        if raw is None:
+            raw = report if isinstance(report, dict) else _raw_json(report)
+        report = read_sandbox_report(raw)
     hits = library_hits(report, library) if library is not None else []
     cmd = extract_all("\n".join(report["commands"])) if report["commands"] else []
     hints = api_hints(report)
@@ -137,6 +152,10 @@ def analyse(report, library=None, model_dir=None, name="sandbox_report", rule_mo
     if model_dir and report["api_calls"]:
         from ml.lstm_family import load_model, predict
         family = predict(load_model(model_dir), report["api_calls"])
+    cape_family = None
+    if cape_model_dir and isinstance(raw, dict):
+        from ml import cape_family_model as cfm
+        cape_family = cfm.predict(cfm.load_model(cape_model_dir), raw)
     pipeline = None
     if rule_model is not None and report["commands"] and library is not None:
         from pipeline.run_report import process_report
@@ -150,6 +169,7 @@ def analyse(report, library=None, model_dir=None, name="sandbox_report", rule_mo
         "techniques": [{"technique": t, "sources": sorted(s)} for t, s in sorted(techniques.items())],
         "yara": behaviour_yara(report, name),
         "family": family,
+        "cape_family": cape_family,
         "pipeline": pipeline,
     }
 
@@ -163,6 +183,10 @@ def write_summary(result, out_dir):
     if result["family"]:
         f = result["family"]
         lines += [f"LSTM family guess: {f['family']} (score {f['score']:.2f}). This is a model guess, not a verdict.", ""]
+    if result.get("cape_family"):
+        c = result["cape_family"]
+        lines += [f"Closest Avast-CTU family: {c['family']} (score {c['score']:.2f}, {c['known_tokens']} known "
+                  "behaviour tokens). The model knows only 10 families, so this is a guess, not a verdict.", ""]
     lines += ["| Technique | Sources |", "|---|---|"]
     lines += [f"| {t['technique']} | {', '.join(t['sources'])} |" for t in result["techniques"]]
     lines += ["", "Sources: library_rule = a ready library rule fired on a process event; command = the report "
@@ -183,6 +207,7 @@ def main(argv=None):
     ap.add_argument("report")
     ap.add_argument("--library", default=None, help="rule library db (default: data/rule_library.db)")
     ap.add_argument("--model-dir", default=None, help="trained LSTM folder from ml/lstm_family.py")
+    ap.add_argument("--cape-model-dir", default=None, help="saved model from ml/cape_family_model.py")
     ap.add_argument("--rule-model", default=None, help="write rules for the commands with this model")
     ap.add_argument("--prompt", default="v4", choices=["v3a", "v3b", "v4"])
     ap.add_argument("--out", default=os.path.join(REPO, "results", "sandbox_runs"))
@@ -197,7 +222,7 @@ def main(argv=None):
         if not model.available():
             print(f"Rule model {a.rule_model} is not available.")
             return 2
-    result = analyse(a.report, lib, a.model_dir, name, model, a.prompt)
+    result = analyse(a.report, lib, a.model_dir, name, model, a.prompt, a.cape_model_dir)
     out = Path(a.out) / f"{datetime.datetime.now():%Y%m%d_%H%M%S}_{name}"
     write_summary(result, out)
     print((out / "summary.md").read_text(encoding="utf-8"))

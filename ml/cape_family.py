@@ -184,6 +184,7 @@ def train_lr(X, n_feat, y, fit_idx, n_class, wd, epochs=12, log=None):
                 xb = torch.sparse_coo_tensor([r, c], v, (len(part), n_feat))
                 out.extend((torch.sparse.mm(xb, W) + b).argmax(1).tolist())
         return out
+    predict.weights = (W, b)  # read by ml/cape_family_model.py to save the model
     return predict
 
 

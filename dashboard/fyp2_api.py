@@ -71,6 +71,18 @@ def _lstm_dir():
     return d if d and os.path.exists(os.path.join(d, "model.pt")) else None
 
 
+def _cape_dir():
+    """ATIDEP_CAPE_FAMILY_DIR, else the newest results/runs/*_cape_family_model with a model."""
+    import os
+    from pathlib import Path
+    d = os.environ.get("ATIDEP_CAPE_FAMILY_DIR")
+    if d:
+        return d if (Path(d) / "model.npz").exists() else None
+    runs = Path(__file__).resolve().parent.parent / "results" / "runs"
+    found = sorted(p for p in runs.glob("*_cape_family_model") if (p / "model.npz").exists())
+    return str(found[-1]) if found else None
+
+
 @bp.route("/api/fyp2/sandbox", methods=["POST"])
 def api_fyp2_sandbox():
     from sandbox.behaviour import analyse
@@ -81,7 +93,8 @@ def api_fyp2_sandbox():
     except (ValueError, TypeError) as e:
         return jsonify({"error": str(e)}), 400
     model = get_model("fake:reference") if data.get("write_rules") else None
-    res = analyse(report, lib(), _lstm_dir(), data.get("name") or "dashboard sandbox report", model)
+    res = analyse(report, lib(), _lstm_dir(), data.get("name") or "dashboard sandbox report", model,
+                  cape_model_dir=_cape_dir(), raw=data.get("report"))
     return jsonify(res)
 
 

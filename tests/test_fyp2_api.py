@@ -71,3 +71,15 @@ def test_sandbox_route(client):
     assert {"T1105", "T1622", "T1547.001"} <= techs
     assert r["pipeline"]["items"] and "198.51.100.23" in r["yara"]
     assert client.post("/api/fyp2/sandbox", json={"report": {"x": 1}}).status_code == 400
+
+
+def test_sandbox_route_cape_family(client, tmp_path, monkeypatch):
+    from test_cape_family_model import _data
+    from ml import cape_family_model as cfm
+    raws, rows = _data()
+    cfm.train_and_save(tmp_path / "m", rows=rows, log=lambda s: None)
+    monkeypatch.setenv("ATIDEP_CAPE_FAMILY_DIR", str(tmp_path / "m"))
+    r = client.post("/api/fyp2/sandbox", json={"report": raws[2]}).get_json()
+    assert r["cape_family"]["family"] == "gamma"
+    monkeypatch.setenv("ATIDEP_CAPE_FAMILY_DIR", str(tmp_path / "missing"))
+    assert client.post("/api/fyp2/sandbox", json={"report": raws[2]}).get_json()["cape_family"] is None

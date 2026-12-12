@@ -1057,3 +1057,25 @@ Source: https://github.com/avast/avast-ctu-cape-dataset (MIT licence, paper arXi
   - Group data (2026-12-03) is newer than the ground-truth year (2025).
   - Picus T1562 Impair Defenses was revoked in ATT&CK 20.1; MITRE's revoked-by link maps it to T1685 Disable or Modify Tools, which is what is scored.
   - Weak spots of the group score: cloud and sandbox-evasion techniques (Data from Cloud Storage rank 124.5, Virtualization/Sandbox Evasion 97.5). The proposal's other inputs (active campaigns, engineering effort) are not in the score yet.
+
+### 2026-12-13: Task 56 - CAPE family classifier saved and shown on the Sandbox Report page
+- Status: DONE
+- Why: the sandbox page only had the Mal-API LSTM guess (test macro F1 0.4536). The CAPE family classifier (Task 53, test accuracy 0.9491) kept no weights, so it could not be used outside the experiment.
+- Files created: ml/cape_family_model.py, tests/test_cape_family_model.py (4 tests), results/runs/20261213_cape_family_model/ (model.npz, meta.json, about 6.8 MB together; the vocabulary is text tokens from reports, no malware)
+- Files changed: ml/cape_family.py (train_lr keeps its weights on the returned function, nothing else), sandbox/behaviour.py (new cape_family field, --cape-model-dir), dashboard/fyp2_api.py (uses ATIDEP_CAPE_FAMILY_DIR or the newest results/runs/*_cape_family_model), dashboard/frontend/src/views/SandboxView.tsx (card "Closest Avast-CTU family"), tests/test_fyp2_api.py (1 test). Frontend rebuilt.
+- Same setting as the measured run (all features, weight decay 1e-6, seed 100, trained on the 37,512 train-period reports). No new choice was made on test data.
+- Also added (for RQ3, Task 57): tools/check_rq3_yarax.py and tests/test_check_rq3_yarax.py (2 tests). yara-x is already installed (sandbox/behaviour.py uses it), so the RQ3 rule files can be checked with a real YARA engine.
+
+| Check | EXPECTED | ACTUAL | Result |
+|---|---|---|---|
+| Saved model reproduces the measured test accuracy | 0.9491 | 0.9491 | PASS |
+| Saved features equal the experiment's (vocabulary, idf, L2 norm) | equal | equal (test) | PASS |
+| Loaded model predicts the same family as the trained one | same | same (test) | PASS |
+| Too little known behaviour gives no guess | None | None (fewer than 5 known tokens) | PASS |
+| Our YARA matcher vs yara-x on written rules | 0 differences | 0 (test, incl. upper case and quotes) | PASS |
+| Related tests (cape model, fyp2 api, summary events, yara-x check) | pass | 34 passed | PASS |
+
+- WARN lines:
+  - The model knows only 10 Avast-CTU families (2017 to 2019). Any other family, including the four infostealers of RQ3, still gets one of the 10. The page calls it a guess and shows the score.
+  - On the hand-written harmless sample report it says Trickbot with score 0.37. Low scores should be read as "not one of the 10".
+  - Needs CAPE behavior.summary. Cuckoo reports without it get no guess.

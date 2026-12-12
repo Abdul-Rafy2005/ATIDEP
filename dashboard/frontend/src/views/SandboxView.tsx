@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { Box, Upload, Play, AlertTriangle } from 'lucide-react';
 import { MetricCard } from '../components/ui/metric-card';
 import { VerdictBadge } from '../components/ui/verdict-badge';
@@ -10,6 +10,7 @@ interface Result {
   library_hits: { technique: string; rule_id: number; title: string; commands: string[] }[];
   yara: string;
   family: { family: string; score: number; unknown_api_share: number } | null;
+  cape_family: { family: string; score: number; known_tokens: number; top3: [string, number][] } | null;
   pipeline: { items: { technique: string; verdict_v2: string; status: string; fires_on_report_line: boolean }[] } | null;
 }
 
@@ -75,12 +76,14 @@ export const SandboxView = () => {
 
       {result && (
         <>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
             <MetricCard label="Techniques" value={result.techniques.length} detail={`${result.sandbox} report`} />
             <MetricCard label="Processes" value={result.processes} detail={`${result.api_calls} API calls`} />
             <MetricCard label="Library rules fired" value={result.library_hits.length} detail="ready rules only" />
             <MetricCard label="LSTM family guess" value={result.family ? result.family.family : 'n/a'}
               detail={result.family ? `score ${result.family.score.toFixed(2)}, a guess, not a verdict` : 'no trained model set (ATIDEP_LSTM_DIR)'} />
+            <MetricCard label="Closest Avast-CTU family" value={result.cape_family ? result.cape_family.family : 'n/a'}
+              detail={result.cape_family ? `score ${result.cape_family.score.toFixed(2)}; knows only 10 families, a guess` : 'no saved model, or too little known behaviour'} />
           </div>
 
           <div className="bg-panel rounded-2xl border border-edge overflow-hidden">
