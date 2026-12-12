@@ -18,3 +18,7 @@ data/enterprise-attack-taxii.json
 
 # FYP-II rule library database (rebuild with: python library/import_saved.py)
 data/rule_library.db
+data/coverage_history.db
+
+# Public datasets fetched by tools/download_*.py (not stored in git)
+data/external/

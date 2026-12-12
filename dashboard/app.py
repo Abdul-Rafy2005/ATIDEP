@@ -34,6 +34,9 @@ app = Flask(
 # FYP-II rule library routes (/api/library...).
 from dashboard.library_api import bp as library_bp  # noqa: E402
 app.register_blueprint(library_bp)
+# FYP-II pipeline and coverage history routes (/api/fyp2/..., /api/coverage/...).
+from dashboard.fyp2_api import bp as fyp2_bp  # noqa: E402
+app.register_blueprint(fyp2_bp)
 
 # TAXII downloads take minutes and MITRE rate-limits repeated calls (HTTP 429),
 # so successful TAXII-based results are kept in memory for this long.

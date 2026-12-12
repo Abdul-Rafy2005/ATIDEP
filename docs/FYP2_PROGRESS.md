@@ -1,4 +1,4 @@
-# ATIDEP FYP-II progress
+﻿# ATIDEP FYP-II progress
 
 Started 2026-12-12 on the personal laptop (Python 3.14.4, no Ollama). No model was run for anything below:
 every number comes from rules already saved by the FYP-I runs, or from code and data in this repository.
@@ -124,6 +124,53 @@ Small edits: generator/hard_cases.py and validator/gate_v2.py now also read Set 
   scores the first try with both gates. Tested only with a fake model.
 - Limitation: the same author (with Claude) wrote prompt v4 and Set 4.
 
-## 8. Not done yet
+## 8. Dependencies tracked for the lab PC (2026-12-12)
+requirements.txt (all pinned) and requirements-ml.txt (torch CPU build) list every package the code uses.
+tools/check_env.py compares what is installed with the pins. docs/LAB_RUN.md step 1 installs from them.
+New packages approved by the user: pypdf 7.3.1 (PDF reports) and torch 2.15.0+cpu (LSTM).
+
+## 9. Report to rules, end to end (proposal Modules 1 to 3 and 7)
+pipeline/run_report.py: report (text or PDF) -> techniques -> model writes a rule -> gate v2 -> library
+(ready or quarantined). tools/eval_pipeline.py runs both report answer keys and counts found, ready,
+fires on the report's own line, and the RQ2 view (readable rules that would ship with no gate but fail
+gate v2). Tested with fake models only; the real model run is step 6 of docs/LAB_RUN.md.
+- fake:reference (SigmaHQ rules): development key 18/18 found, 18 ready, 15 fire on the report line;
+  held-out key 8/8 found, 8 ready, 7 fire, 2 unexpected techniques.
+- fake:copy (copies the line): 0 ready; all 28 readable rules would have shipped with no gate.
+- PDF reading (reports/pdf_text.py, pypdf): findings from a PDF equal the text findings for all 8
+  development reports. The test PDFs are simple generated ones; real published PDFs are not tested yet.
+
+## 10. Coverage history and regression alerts (proposal Module 7)
+coverage_tracker/tracker.py: coverage of all 706 ATT&CK techniques from the rule library, saved as
+snapshots in data/coverage_history.db; a technique whose status gets worse is a regression, with the
+latest library history note as the reason. Current library: 44 covered (21 robust, 23 validated).
+WARN: data/attack_lookup.json is a newer ATT&CK release in which T1070.001, T1562.001, T1562.002 and
+T1562.006 moved to T1685.x. Set 4 is locked and keeps the old ids; the tracker maps them (ALIASES).
+
+## 11. Sandbox reports and the LSTM family classifier (proposal Module 5)
+No sandbox and no malware are run on this laptop. The code reads the JSON a sandbox writes.
+- sandbox/report_reader.py reads CAPE and Cuckoo 2 reports: processes, API calls, files, registry keys,
+  mutexes, domains, hosts. to_events() gives process creation events in our log format.
+- sandbox/behaviour.py: ready library rules run on those events; the report parser runs on the executed
+  commands; a fixed table of API patterns gives technique hints (marked "not validated"); a YARA rule is
+  built from URLs, public IPs, domains and mutexes; optionally the commands go through the pipeline so
+  a model writes rules and gate v2 checks them. CLI: python -m sandbox.behaviour REPORT.json.
+- data/sandbox_samples/ has two hand-written harmless reports (one per layout). On the CAPE sample with
+  fake:reference, the SigmaHQ rules for T1033 and T1053.005 pass gate v2 but do not fire on the
+  sample's own whoami and schtasks commands; the T1105 rule does.
+- Dataset: Mal-API-2019 (github.com/ocatak/malware_api_class, MIT, commit 446f0c7), 7107 API-call
+  sequences, 8 families, text only. tools/download_malapi.py fetches it into data/external/ (not in git)
+  and records SHA-256 values. Approved by the user (text dataset only).
+- ml/lstm_family.py: LSTM (embedding 64, LSTM 128, first 400 calls after collapsing repeats), stratified
+  70/15/15 split, seed 100, best of 15 epochs by validation macro F1 (epoch 12), test set used once.
+  Result (2026-12-12, CPU, torch 2.15.0+cpu, one run, one seed, results/runs/20261212_lstm_family/):
+  test accuracy 0.4592, macro F1 0.4536. Nearest-centroid baseline on API counts, same split: 0.4000 and
+  0.3960. Best families: Adware 0.64, Downloader 0.62; worst: Spyware 0.18, Trojan 0.31 (often confused
+  with Backdoor and Dropper). The family guess is shown as a guess, not a verdict.
+- Dashboard: Report to Rules, Coverage History and Sandbox Report pages; routes in dashboard/fyp2_api.py.
+- Design change: the proposal named Spring Boot for the backend; the project stays on Flask, which
+  already serves every page and API.
+
+## 12. Not done yet
 - Run docs/LAB_RUN.md on the lab PC. Registry, file and network prompts; user trial; real attack logs;
   real public reports for a larger held-out extraction key (need the lab PC or the team).

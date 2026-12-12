@@ -18,11 +18,19 @@ extra harmless lines; a copy of the shown line is TOO_NARROW for all 20 techniqu
 ## Steps on the lab PC
 Run each line on its own in PowerShell, from the repo folder.
 
-1. Get the fyp2-modules branch onto the lab PC, then check the Python packages:
+1. Run `git pull` on main, then install the Python packages from the tracked lists and check them:
    ```powershell
-   python -m pip show pysigma pysigma-backend-sqlite pyyaml
+   python -m pip install -r requirements.txt
    ```
-   pySigma must be 1.5.1. If it is 2.x, run `python -m pip install "pysigma==1.5.1"`.
+   ```powershell
+   python -m pip install -r requirements-ml.txt
+   ```
+   ```powershell
+   python tools/check_env.py
+   ```
+   Every line must say OK. pySigma must be 1.5.1; never install pysigma-backend-elasticsearch.
+   The versions were pinned on the laptop (Python 3.14); the lab PC has Python 3.13, so if pip
+   finds no build of a pinned version for 3.13, write down the version used and update the file.
 2. Check the code and the locks:
    ```powershell
    python -m pytest tests -q
@@ -43,6 +51,16 @@ Run each line on its own in PowerShell, from the repo folder.
    ```powershell
    python llm/run_v4.py final --reason "FYP-II final test of prompt v4 against the frozen prompts"
    ```
+
+6. End-to-end pipeline on the report answer keys (26 expected techniques), once per model:
+   ```powershell
+   python tools/eval_pipeline.py --model qwen2.5-coder:14b --prompt v4
+   ```
+   ```powershell
+   python tools/eval_pipeline.py --model qwen2.5-coder:7b --prompt v4
+   ```
+   Temperature 0, seed 100. Results go to results/pipeline_eval/; the rule library used is
+   inside that folder, so data/rule_library.db is not changed.
 
 Time: FYP-I measured about 6 seconds per rule for both qwen models, so a rough guess is
 15 to 30 minutes for step 4 and 25 to 45 minutes for step 5. Not measured for v4.

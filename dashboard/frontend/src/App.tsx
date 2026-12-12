@@ -8,8 +8,11 @@ import { GateValidatorView } from './views/GateValidatorView';
 import { PipelineView } from './views/PipelineView';
 import { PriorityBacklogView } from './views/PriorityBacklogView';
 import { RuleLibraryView } from './views/RuleLibraryView';
+import { ReportPipelineView } from './views/ReportPipelineView';
+import { CoverageHistoryView } from './views/CoverageHistoryView';
+import { SandboxView } from './views/SandboxView';
 
-const VALID_TABS = ['overview', 'coverage', 'runs', 'gate', 'pipeline', 'priority', 'library'] as const;
+const VALID_TABS = ['overview', 'coverage', 'runs', 'gate', 'pipeline', 'priority', 'library', 'reports', 'history', 'sandbox'] as const;
 
 const getTabFromHash = (): string => {
   const hash = window.location.hash.replace(/^#\/?/, '').trim();
@@ -70,6 +73,9 @@ function App() {
             {activeTab === 'pipeline' && <PipelineView />}
             {activeTab === 'priority' && <PriorityBacklogView />}
             {activeTab === 'library' && <RuleLibraryView />}
+            {activeTab === 'reports' && <ReportPipelineView />}
+            {activeTab === 'history' && <CoverageHistoryView />}
+            {activeTab === 'sandbox' && <SandboxView />}
           </div>
         </main>
       </div>

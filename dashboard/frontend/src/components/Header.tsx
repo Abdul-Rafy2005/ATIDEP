@@ -27,6 +27,9 @@ export const Header = ({ searchQuery, setSearchQuery, activeTab, theme, onToggle
     pipeline: 'Pipeline Studio',
     priority: 'Priority Backlog',
     library: 'Rule Library',
+  reports: 'Report to Rules',
+  history: 'Coverage History',
+  sandbox: 'Sandbox Report',
   };
 
   return (

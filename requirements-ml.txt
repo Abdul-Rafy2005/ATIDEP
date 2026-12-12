@@ -1,0 +1,4 @@
+# Module 5 (behavioural profiling, LSTM). CPU build of PyTorch; the training data is small.
+# Install after requirements.txt:  python -m pip install -r requirements-ml.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu

@@ -850,3 +850,39 @@ Antigravity started on 2026-11-06
   - No model has run prompt v4 or Set 4. Speed estimate in docs/LAB_RUN.md is a guess from FYP-I timing.
   - Prompt v4 and Set 4 have the same author (with Claude). Set 4 was written after v4 and locked before any run.
   - Set 4 FYP-I verdicts come from gate_v2.verdict_v1 (same ladder and matching code), not from the frozen llm/scoring.py, which knows only sets 1 to 3.
+
+### 2026-12-12: Task 48 - Dependencies, end-to-end pipeline, PDF reports, coverage history, dashboard pages
+- Status: PARTIAL (stopped at the usage limit). Done: steps below. Not started: Module 5 (sandbox reports, LSTM, rules). Not committed.
+- Files created: requirements.txt, requirements-ml.txt, tools/check_env.py, pipeline/ (models.py, run_report.py), tools/eval_pipeline.py, reports/pdf_text.py, coverage_tracker/ (tracker.py), dashboard/fyp2_api.py, dashboard/frontend/src/views/ReportPipelineView.tsx and CoverageHistoryView.tsx, tests/test_pipeline.py, test_pdf_reports.py, test_coverage_tracker.py, test_fyp2_api.py
+- Files changed: dashboard/app.py (register fyp2 routes), App.tsx, Sidebar.tsx, Header.tsx, .gitignore (coverage_history.db), docs/LAB_RUN.md (install from requirements, pipeline eval step)
+- Installed (approved by user): pypdf 7.3.1, torch 2.15.0+cpu. Pinned in requirements*.txt.
+- Self-check: pytest tests/ -> 575 passed in 90.03s (0:01:30) ; check_frozen and Set 4 lock verified; Report to Rules and Coverage History pages checked in the browser.
+- WARN lines:
+  - 4 Set 4 ids (T1070.001, T1562.001, T1562.002, T1562.006) were moved to T1685.x in the newer ATT&CK in data/attack_lookup.json. Set 4 kept as locked; coverage_tracker maps them to the current ids (from SigmaHQ tags).
+  - SigmaHQ reference rules fire on the report's own command line for only 15 of 18 (development key) and 7 of 8 (held-out key) techniques.
+  - PDF tests use simple generated PDFs; real published PDFs not tested yet.
+  - The browser check ran the pipeline with fake:reference on the real library (same SigmaHQ rule text, so nothing new stored if already present).
+
+### 2026-12-12: Task 49 - Module 5: sandbox reports, LSTM family classifier, sandbox dashboard page
+- Status: DONE. Not committed.
+- Files created: tools/download_malapi.py, sandbox/ (__init__.py, report_reader.py, behaviour.py), ml/ (__init__.py, lstm_family.py), data/sandbox_samples/sample_cape.json and sample_cuckoo.json (hand-written, harmless), tests/test_sandbox.py (16 tests), dashboard/frontend/src/views/SandboxView.tsx, results/runs/20261212_lstm_family/ (model.pt, vocab.json, metrics.json, metrics.md)
+- Files changed: dashboard/fyp2_api.py (POST /api/fyp2/sandbox), tests/test_fyp2_api.py (1 test), App.tsx, Sidebar.tsx, Header.tsx, .gitignore (data/external/), docs/FYP2_PROGRESS.md (sections 8 to 12)
+- Data: Mal-API-2019 text dataset (MIT, commit 446f0c7), downloaded to data/external/mal_api_2019/ with SHA-256 in DOWNLOAD_INFO.txt. No malware files. No new packages.
+- LSTM result (Mal-API-2019, 70/15/15 split, seed 100, CPU, torch 2.15.0+cpu, one run, 2026-12-12): test accuracy 0.4592, macro F1 0.4536; nearest-centroid baseline 0.4000 and 0.3960.
+
+| Check | EXPECTED | ACTUAL | Result |
+|---|---|---|---|
+| pytest tests/ | all pass | 592 passed | PASS |
+| check_frozen | 12 hashes match | 12 match | PASS |
+| lock_set4 --verify | unchanged | unchanged | PASS |
+| check_env | 12 of 12 | 12 of 12 | PASS |
+| Copy rules from a sandbox report | all quarantined | all quarantined | PASS |
+| LSTM beats simple baseline | higher macro F1 | 0.4536 vs 0.3960 | PASS |
+| Sandbox page in browser | renders, route 200 | renders, 200 | PASS |
+
+- WARN lines:
+  - LSTM accuracy is modest (0.46 over 8 families); Spyware F1 0.18. One run, one seed; not tuned on the test set.
+  - API technique hints come from a fixed table that has not been measured against labelled data.
+  - Sandbox reports used are hand-written examples; no real CAPE or Cuckoo report has been read yet.
+  - SigmaHQ T1033 and T1053.005 rules do not fire on the CAPE sample's own whoami and schtasks commands.
+  - pysigma-backend-elasticsearch still installed in Program Files (old WARN).

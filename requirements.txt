@@ -1,0 +1,34 @@
+# ATIDEP Python packages, exact versions (laptop, Python 3.14, 2026-12-12).
+# Install:  python -m pip install -r requirements.txt
+# Check:    python tools/check_env.py
+# Add every new package here, with its version, in the same change that starts using it.
+#
+# Do NOT install pysigma-backend-elasticsearch: it needs pySigma 2.x, which breaks the
+# SQLite backend the gate uses. Elastic EQL export is our own code (export/eql_backend.py).
+
+# Gate and rule conversion (FYP-I)
+pysigma==1.5.1
+pysigma-backend-sqlite==2.0.0
+pysigma-backend-splunk==2.1.0
+pysigma-backend-kusto==1.0.1
+pysigma-backend-microsoft365defender==0.3.2
+PyYAML==6.0.3
+
+# Dashboard
+Flask==3.1.3
+
+# FYP-II: YARA generation (export/yara_gen.py)
+yara-x==1.25.0
+
+# FYP-II: PDF threat reports (reports/)
+pypdf==7.3.1
+
+# FYP-II: Module 5 data handling
+numpy==2.4.4
+
+# Tests
+pytest==9.2.0
+
+# Optional: live MITRE TAXII pull (data/taxii_connector.py). The code falls back to the
+# cached files in data/ when it is missing. Not installed on the laptop.
+# taxii2-client

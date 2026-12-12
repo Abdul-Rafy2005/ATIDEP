@@ -1,0 +1,15 @@
+﻿{
+  "_note": "Hand-written harmless example in the Cuckoo 2 report layout. No real sample was run.",
+  "target": {"file": {"name": "keyhelper.exe"}},
+  "behavior": {
+    "processes": [
+      {"pid": 2200, "ppid": 600, "process_name": "keyhelper.exe",
+       "process_path": "C:\\Users\\student\\AppData\\Local\\Temp\\keyhelper.exe",
+       "command_line": "C:\\Users\\student\\AppData\\Local\\Temp\\keyhelper.exe",
+       "calls": [{"api": "SetWindowsHookExW"}, {"api": "GetAsyncKeyState"}, {"api": "OpenProcess"},
+                 {"api": "WriteProcessMemory"}, {"api": "CreateRemoteThread"}, {"api": "URLDownloadToFileW"}]}
+    ],
+    "summary": {"file_written": [], "regkey_written": [], "mutex": ["kh_single"]}
+  },
+  "network": {"domains": [], "hosts": ["203.0.113.9"]}
+}
