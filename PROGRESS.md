@@ -1144,3 +1144,27 @@ Source: https://github.com/avast/avast-ctu-cape-dataset (MIT licence, paper arXi
   - The rubric is a choice, not a measurement. The score order was NOT tested against the RQ4 ground truth: the RQ4 plan was frozen and run once, and comparing a new score on the same ground truth afterwards would not be a fair test.
   - No technique gets "high": every live technique in ATT&CK 20.1 has a detection strategy. Effort only separates low from medium.
   - Campaign data is small (57 campaigns, 1,213 links), so most techniques have 0 recent campaigns and the score is mostly the group count.
+
+### 2026-12-13: Task 60 - Implicit TTP layer and its test (proposal Module 1), built and frozen, not run
+- Status: DONE (code, key, plan). BLOCKED for the result: needs Ollama on the lab PC.
+- What it does: reports/implicit_ttp.py asks the local LLM (frozen prompt llm/prompts/implicit_v1.py) for "T<id> | quote" lines per text chunk and keeps an answer only if the id is an ATT&CK 20.1 Enterprise technique (old ids mapped) and the quote is in the text. Made-up ids and made-up quotes are dropped and counted.
+- Test design (data/report_implicit/PLAN.md, frozen before any run): the 8 CISA advisories already in the repo; key = the ids CISA itself wrote in each advisory (308 report-technique pairs, mapped to ATT&CK 20.1; one Mobile id T1604 dropped). Condition A: ids and ATT&CK links removed. Condition B: also every multi-word ATT&CK technique name removed. Baseline: our command-line extractor on the same text. Decision rule written in the plan.
+- Files created: reports/implicit_ttp.py, llm/prompts/implicit_v1.py, tools/build_implicit_key.py, tools/eval_implicit.py, data/report_implicit/ (PLAN.md, key.json, 16 masked texts with SHA-256 in the key), tests/test_implicit_ttp.py (7 tests)
+- Lab PC commands (one model at a time, about 205 calls per condition, so 410 per model):
+  python tools/eval_implicit.py --model qwen2.5-coder:14b
+  python tools/eval_implicit.py --model qwen2.5-coder:7b
+
+| Check | EXPECTED | ACTUAL | Result |
+|---|---|---|---|
+| No T id or ATT&CK link left in any masked text | 0 | 0 (16 texts) | PASS |
+| Key ids are live ATT&CK 20.1 techniques | all | all 308 | PASS |
+| Answer check drops unknown id, quote not in text, short quote; maps old id | yes | yes (test) | PASS |
+| Scoring with an oracle fake model | precision 1, recall 1 | 1.0 / 1.0, 0 dropped | PASS |
+| Changed masked text is refused | refused | refused (hash check) | PASS |
+| Long lines are split, no text lost | yes | yes (test) | PASS |
+
+- WARN lines:
+  - No model result yet. Nothing about LLM inference quality is claimed.
+  - CISA's key is incomplete (an advisory can describe a technique without tagging it), so some false positives may be right; the plan asks for a separate hand check of 30.
+  - Public models may have read these advisories in training.
+  - Condition B also masks plain words that are technique names ("scheduled task").
