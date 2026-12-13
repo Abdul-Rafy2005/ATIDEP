@@ -1,0 +1,66 @@
+{
+ "source": "NextronSystems/evtx-baseline v0.8.5",
+ "header_repairs": {
+  "win10-client": {
+   "before": {
+    "first_chunk": 0,
+    "last_chunk": 11893,
+    "next_record": 1573778,
+    "chunk_count": 11894,
+    "flags": 1
+   },
+   "after": {
+    "first_chunk": 0,
+    "last_chunk": 12191,
+    "next_record": 1591074,
+    "chunk_count": 12192,
+    "flags": 0
+   }
+  },
+  "win11-client-2023": {
+   "before": {
+    "first_chunk": 0,
+    "last_chunk": 35600,
+    "next_record": 1425589,
+    "chunk_count": 35601,
+    "flags": 1
+   },
+   "after": {
+    "first_chunk": 0,
+    "last_chunk": 35993,
+    "next_record": 1441178,
+    "chunk_count": 35994,
+    "flags": 0
+   }
+  }
+ },
+ "files": {
+  "file": {
+   "file": "data/external/evtx_baseline/file.jsonl",
+   "sha256": "620b6be038b9a1d1fdac900223e216845186cd315833ba88e2d615a65fbe11e9",
+   "events": {
+    "win10-client": 112423,
+    "win11-client-2023": 120401
+   },
+   "total": 232824
+  },
+  "network": {
+   "file": "data/external/evtx_baseline/network.jsonl",
+   "sha256": "4d826bfb71b7a82e3bd5a071ecde3b4ae8c719145443a590ff42bae71c132a8c",
+   "events": {
+    "win10-client": 1792,
+    "win11-client-2023": 5479
+   },
+   "total": 7271
+  },
+  "registry": {
+   "file": "data/external/evtx_baseline/registry.jsonl",
+   "sha256": "ea4a7693e356b9633a572e9493bd2dcd62d959a474c582a2b985525979d284d6",
+   "events": {
+    "win10-client": 476572,
+    "win11-client-2023": 488940
+   },
+   "total": 965512
+  }
+ }
+}
