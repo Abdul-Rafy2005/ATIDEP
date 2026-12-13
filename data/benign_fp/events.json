@@ -1,0 +1,44 @@
+{
+ "source": "NextronSystems/evtx-baseline v0.8.5",
+ "file": "data/external/evtx_baseline/process_creation.jsonl",
+ "sha256": "6f1496d4981f6e2ad063f5b4479115ccde29bd812c812ce14e68be3e32934647",
+ "events": {
+  "win10-client": 2215,
+  "win11-client-2023": 2323
+ },
+ "header_repairs": {
+  "win10-client": {
+   "before": {
+    "first_chunk": 0,
+    "last_chunk": 11893,
+    "next_record": 1573778,
+    "chunk_count": 11894,
+    "flags": 1
+   },
+   "after": {
+    "first_chunk": 0,
+    "last_chunk": 12191,
+    "next_record": 1591074,
+    "chunk_count": 12192,
+    "flags": 0
+   }
+  },
+  "win11-client-2023": {
+   "before": {
+    "first_chunk": 0,
+    "last_chunk": 35600,
+    "next_record": 1425589,
+    "chunk_count": 35601,
+    "flags": 1
+   },
+   "after": {
+    "first_chunk": 0,
+    "last_chunk": 35993,
+    "next_record": 1441178,
+    "chunk_count": 35994,
+    "flags": 0
+   }
+  }
+ },
+ "total": 4538
+}
