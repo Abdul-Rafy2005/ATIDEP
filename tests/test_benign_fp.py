@@ -143,3 +143,23 @@ def test_parse_event_keeps_fields_and_skips_other_ids():
     assert C.parse_event(one) == {"Image": "C:\\a.exe", "CommandLine": "a.exe\n/x", "User": "", "record": 7}
     assert C.parse_event(one.replace("<EventID>1<", "<EventID>7<")) is None
     assert C.split_records("a\x1e\x1eb\x1e") == ["a", "b"]
+
+
+def test_exposure_counts_program_events():
+    events = [{"Image": "C:\\Windows\\System32\\reg.exe"}, {"Image": "C:\\x\\REG.EXE"}, {"Image": "c:\\a\\net.exe"}]
+    rows = [{"technique": "T1", "status": "ok", "verdict": "PASS", "main": {"events": 2}},
+            {"technique": "T1", "status": "ok", "verdict": "TOO_NARROW", "main": {"events": 0}},
+            {"technique": "T2", "status": "syntax_error", "verdict": "SYNTAX_ERROR"}]
+    ex = B.exposure(events, {"T1": "C:\\Windows\\reg.exe", "T2": "C:\\w\\mshta.exe"}, rows)
+    assert ex["T1"] == {"program": "reg.exe", "baseline_events": 2, "rules": 2, "fire": 1,
+                        "pass_rules": 1, "pass_fire": 1}
+    assert ex["T2"]["baseline_events"] == 0 and ex["T2"]["rules"] == 0
+
+
+def test_set1_runs_and_images():
+    rules = B.model_rules(["20261111_1403_set1_v3a", "20261111_1413_set1_v3b"], set_id=1)
+    assert len(rules) == 144
+    imgs = B.shown_images(1)
+    assert len(imgs) == 12 and B.program(imgs["T1053.005"]) == "schtasks.exe"
+    with pytest.raises(ValueError):
+        B.model_rules(["20261111_1403_set1_v3a"], set_id=3)

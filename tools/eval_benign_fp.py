@@ -13,6 +13,8 @@ holding every event (main count: SQLite default comparisons as in the gate's tab
 COLLATE NOCASE). Output: results/benign_fp/<run>/results.json, rules.csv, summary.md.
 
 Usage: python tools/eval_benign_fp.py --out results/benign_fp/run1
+       python tools/eval_benign_fp.py --out results/benign_fp/run2 --set 1 \
+           --runs 20261111_1403_set1_v3a 20261111_1413_set1_v3b      (plan: data/benign_fp/PLAN_run2.md)
 """
 import argparse
 import csv
@@ -108,14 +110,14 @@ def run_rule(rule_text, tables):
     return out
 
 
-def model_rules(runs=MODEL_RUNS, base=REPO / "results" / "runs"):
+def model_rules(runs=MODEL_RUNS, base=REPO / "results" / "runs", set_id=3):
     """[(run, model, prompt, technique, repeat, path)] for the rules_final files of each run."""
     out = []
     for run in runs:
         folder = Path(base) / run
         settings = json.loads((folder / "settings.json").read_text(encoding="utf-8"))
-        if int(settings["set"]) != 3:
-            raise ValueError(f"{run} is not a Set 3 run")
+        if int(settings["set"]) != set_id:
+            raise ValueError(f"{run} is not a Set {set_id} run")
         for model in settings["models"]:
             mdir = folder / "rules_final" / model.replace(":", "_").replace("/", "_")
             for f in sorted(mdir.glob("*.yml")):
@@ -138,6 +140,37 @@ def reference_rules(dirs=REFERENCE_DIRS, base=REPO / "data"):
             seen.add(rid)
             out.append((f"{d}/{f.name}", text))
     return out
+
+
+def program(image):
+    return str(image).lower().replace("/", "\\").rsplit("\\", 1)[-1]
+
+
+def exposure(events, tech_images, model_rows, count="main"):
+    """Per technique: baseline events whose program (file name of Image) is the one in the gate's
+    shown event, and how many of the technique's runnable rules fire."""
+    progs = {}
+    for e in events:
+        progs[program(e.get("Image", ""))] = progs.get(program(e.get("Image", "")), 0) + 1
+    out = {}
+    for tech, image in sorted(tech_images.items()):
+        rows = [r for r in model_rows if r["technique"] == tech and r["status"] == "ok"]
+        out[tech] = {"program": program(image), "baseline_events": progs.get(program(image), 0),
+                     "rules": len(rows), "fire": sum(r[count]["events"] > 0 for r in rows),
+                     "pass_rules": sum(r["verdict"] == "PASS" for r in rows),
+                     "pass_fire": sum(r["verdict"] == "PASS" and r[count]["events"] > 0 for r in rows)}
+    return out
+
+
+def shown_images(set_id):
+    """{technique: Image of the gate's shown event} for Set 1 or Set 3."""
+    if set_id == 1:
+        from generate import make_pair, TECHNIQUES
+        return {t: make_pair(t)[0]["Image"] for t in TECHNIQUES}
+    if set_id == 3:
+        from techniques_set3 import make_triple3, TECHNIQUES3
+        return {t: make_triple3(t)[0]["Image"] for t in TECHNIQUES3}
+    raise ValueError(set_id)
 
 
 # ---------- statistics ----------
@@ -276,6 +309,17 @@ def summary_md(res):
         am = g["all_model"]
         L += ["", f"Model rules not run: {am['not_process_creation']} not process_creation, "
               f"{am['syntax_error']} syntax error, {am['cannot_run']} cannot run.", ""]
+    if res.get("exposure"):
+        L += ["## Exposure: does the technique's program run in the baseline? (main count)", "",
+              "| Technique | Program | Baseline events | Rules run | Fire | PASS rules | PASS fire |",
+              "|---|---|---|---|---|---|---|"]
+        for t, v in res["exposure"].items():
+            L.append(f"| {t} | {v['program']} | {v['baseline_events']} | {v['rules']} | {v['fire']} | "
+                     f"{v['pass_rules']} | {v['pass_fire']} |")
+        ex = [v for v in res["exposure"].values() if v["baseline_events"]]
+        L += ["", f"Techniques whose program runs in the baseline: {len(ex)} of {len(res['exposure'])}; "
+              f"their gate-PASS rules: {sum(v['pass_rules'] for v in ex)}, of which fire: "
+              f"{sum(v['pass_fire'] for v in ex)}.", ""]
     L += ["## Gate-PASS model rules that fire (main count)", ""]
     for r in res["model_rules"]:
         if r["verdict"] == "PASS" and r["status"] == "ok" and r["main"]["events"]:
@@ -294,10 +338,15 @@ def summary_md(res):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
+    ap.add_argument("--set", type=int, default=3, choices=[1, 3])
+    ap.add_argument("--runs", nargs="+", default=MODEL_RUNS)
     args = ap.parse_args(argv)
     from scoring import score_rule
     events = load_events()
-    res = evaluate(events, model_rules(), reference_rules(), lambda t, x: score_rule(3, t, x).verdict)
+    res = evaluate(events, model_rules(args.runs, set_id=args.set), reference_rules(),
+                   lambda t, x: score_rule(args.set, t, x).verdict)
+    res["set"], res["runs"] = args.set, args.runs
+    res["exposure"] = exposure(events, shown_images(args.set), res["model_rules"])
     write(res, args.out)
     for count in ("main", "nocase"):
         g = res["groups"][count]
