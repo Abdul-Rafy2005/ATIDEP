@@ -1,0 +1,165 @@
+{
+ "note": "Added after run 1 with the same exposure() code as run 2; results.json is unchanged.",
+ "exposure": {
+  "T1003.002": {
+   "program": "pypykatz.exe",
+   "baseline_events": 0,
+   "rules": 18,
+   "fire": 0,
+   "pass_rules": 15,
+   "pass_fire": 0
+  },
+  "T1021.006": {
+   "program": "ruby.exe",
+   "baseline_events": 0,
+   "rules": 18,
+   "fire": 0,
+   "pass_rules": 16,
+   "pass_fire": 0
+  },
+  "T1040": {
+   "program": "tshark.exe",
+   "baseline_events": 0,
+   "rules": 18,
+   "fire": 0,
+   "pass_rules": 18,
+   "pass_fire": 0
+  },
+  "T1053.002": {
+   "program": "at.exe",
+   "baseline_events": 0,
+   "rules": 18,
+   "fire": 0,
+   "pass_rules": 15,
+   "pass_fire": 0
+  },
+  "T1082": {
+   "program": "dtrace.exe",
+   "baseline_events": 0,
+   "rules": 18,
+   "fire": 0,
+   "pass_rules": 12,
+   "pass_fire": 0
+  },
+  "T1112": {
+   "program": "vboxdrvinst.exe",
+   "baseline_events": 0,
+   "rules": 18,
+   "fire": 0,
+   "pass_rules": 18,
+   "pass_fire": 0
+  },
+  "T1113": {
+   "program": "psr.exe",
+   "baseline_events": 0,
+   "rules": 18,
+   "fire": 0,
+   "pass_rules": 15,
+   "pass_fire": 0
+  },
+  "T1123": {
+   "program": "soundrecorder.exe",
+   "baseline_events": 0,
+   "rules": 18,
+   "fire": 0,
+   "pass_rules": 18,
+   "pass_fire": 0
+  },
+  "T1176.001": {
+   "program": "chrome.exe",
+   "baseline_events": 304,
+   "rules": 18,
+   "fire": 0,
+   "pass_rules": 18,
+   "pass_fire": 0
+  },
+  "T1185": {
+   "program": "firefox.exe",
+   "baseline_events": 32,
+   "rules": 18,
+   "fire": 0,
+   "pass_rules": 18,
+   "pass_fire": 0
+  },
+  "T1202": {
+   "program": "runscripthelper.exe",
+   "baseline_events": 0,
+   "rules": 17,
+   "fire": 0,
+   "pass_rules": 11,
+   "pass_fire": 0
+  },
+  "T1218": {
+   "program": "dsacls.exe",
+   "baseline_events": 0,
+   "rules": 18,
+   "fire": 0,
+   "pass_rules": 18,
+   "pass_fire": 0
+  },
+  "T1219.002": {
+   "program": "amazon-ssm-agent.exe",
+   "baseline_events": 0,
+   "rules": 18,
+   "fire": 0,
+   "pass_rules": 18,
+   "pass_fire": 0
+  },
+  "T1220": {
+   "program": "msxsl.exe",
+   "baseline_events": 0,
+   "rules": 18,
+   "fire": 0,
+   "pass_rules": 11,
+   "pass_fire": 0
+  },
+  "T1529": {
+   "program": "shutdown.exe",
+   "baseline_events": 0,
+   "rules": 17,
+   "fire": 0,
+   "pass_rules": 2,
+   "pass_fire": 0
+  },
+  "T1563.002": {
+   "program": "mstsc.exe",
+   "baseline_events": 0,
+   "rules": 18,
+   "fire": 0,
+   "pass_rules": 18,
+   "pass_fire": 0
+  },
+  "T1564.004": {
+   "program": "printbrm.exe",
+   "baseline_events": 0,
+   "rules": 18,
+   "fire": 0,
+   "pass_rules": 15,
+   "pass_fire": 0
+  },
+  "T1572": {
+   "program": "ssh.exe",
+   "baseline_events": 0,
+   "rules": 18,
+   "fire": 0,
+   "pass_rules": 18,
+   "pass_fire": 0
+  },
+  "T1574": {
+   "program": "register-cimprovider.exe",
+   "baseline_events": 0,
+   "rules": 18,
+   "fire": 0,
+   "pass_rules": 18,
+   "pass_fire": 0
+  },
+  "T1615": {
+   "program": "gpresult.exe",
+   "baseline_events": 0,
+   "rules": 18,
+   "fire": 0,
+   "pass_rules": 14,
+   "pass_fire": 0
+  }
+ }
+}

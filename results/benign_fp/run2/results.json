@@ -1,0 +1,5668 @@
+{
+ "events": 4538,
+ "model_rules": [
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1003.001",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1003.001_repeat1.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1003.001",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1003.001_repeat2.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1003.001",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1003.001_repeat3.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1033",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1033_repeat1.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1033",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1033_repeat2.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1033",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1033_repeat3.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1047",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1047_repeat1.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1047",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1047_repeat2.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1047",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1047_repeat3.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1053.005",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1053.005_repeat1.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1053.005",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1053.005_repeat2.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1053.005",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1053.005_repeat3.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1059.001",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1059.001_repeat1.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1059.001",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1059.001_repeat2.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1059.001",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1059.001_repeat3.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1105",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1105_repeat1.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1105",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1105_repeat2.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1105",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1105_repeat3.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1136.001",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1136.001_repeat1.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1136.001",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1136.001_repeat2.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1136.001",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1136.001_repeat3.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1197",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1197_repeat1.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1197",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1197_repeat2.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1197",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1197_repeat3.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1218.005",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1218.005_repeat1.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1218.005",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1218.005_repeat2.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1218.005",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1218.005_repeat3.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1218.010",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1218.010_repeat1.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1218.010",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1218.010_repeat2.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1218.010",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1218.010_repeat3.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1218.011",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1218.011_repeat1.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1218.011",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1218.011_repeat2.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1218.011",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1218.011_repeat3.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1547.001",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1547.001_repeat1.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 1,
+    "distinct": 1,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Discord /d \"C:\\Users\\User\\AppData\\Local\\Discord\\Update.exe --processStart Discord.exe\" /f",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 1,
+    "distinct": 1,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Discord /d \"C:\\Users\\User\\AppData\\Local\\Discord\\Update.exe --processStart Discord.exe\" /f",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1547.001",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1547.001_repeat2.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 1,
+    "distinct": 1,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Discord /d \"C:\\Users\\User\\AppData\\Local\\Discord\\Update.exe --processStart Discord.exe\" /f",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 1,
+    "distinct": 1,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Discord /d \"C:\\Users\\User\\AppData\\Local\\Discord\\Update.exe --processStart Discord.exe\" /f",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3a",
+   "technique": "T1547.001",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_7b\\T1547.001_repeat3.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 1,
+    "distinct": 1,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Discord /d \"C:\\Users\\User\\AppData\\Local\\Discord\\Update.exe --processStart Discord.exe\" /f",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 1,
+    "distinct": 1,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Discord /d \"C:\\Users\\User\\AppData\\Local\\Discord\\Update.exe --processStart Discord.exe\" /f",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1003.001",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1003.001_repeat1.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1003.001",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1003.001_repeat2.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1003.001",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1003.001_repeat3.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1033",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1033_repeat1.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1033",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1033_repeat2.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1033",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1033_repeat3.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1047",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1047_repeat1.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1047",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1047_repeat2.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1047",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1047_repeat3.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1053.005",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1053.005_repeat1.yml",
+   "verdict": "NOISY",
+   "status": "ok",
+   "main": {
+    "events": 2,
+    "distinct": 2,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\schtasks.exe",
+      "command_line": "\"C:\\Windows\\System32\\schtasks.exe\" /Create /F /RU System /SC WEEKLY /TN AviraSystemSpeedupVerify /TR \"\\\"C:\\Program Files (x86)\\Avira\\System Speedup\\setup\\avira_speedup_setup.exe\\\" /VERIFY /VERYSILENT /NOSTART /NODOTNET /NORESTART\" /RL HIGHEST",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\schtasks.exe",
+      "command_line": "C:\\Windows\\system32\\schtasks /Create /TN TVInstallRestore /TR \"\\\"C:\\Program Files\\TeamViewer\\RollbackTemp\\TeamViewer_.exe\\\" /RESTORE\" /RU SYSTEM /SC ONLOGON /F",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 2,
+    "distinct": 2,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\schtasks.exe",
+      "command_line": "\"C:\\Windows\\System32\\schtasks.exe\" /Create /F /RU System /SC WEEKLY /TN AviraSystemSpeedupVerify /TR \"\\\"C:\\Program Files (x86)\\Avira\\System Speedup\\setup\\avira_speedup_setup.exe\\\" /VERIFY /VERYSILENT /NOSTART /NODOTNET /NORESTART\" /RL HIGHEST",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\schtasks.exe",
+      "command_line": "C:\\Windows\\system32\\schtasks /Create /TN TVInstallRestore /TR \"\\\"C:\\Program Files\\TeamViewer\\RollbackTemp\\TeamViewer_.exe\\\" /RESTORE\" /RU SYSTEM /SC ONLOGON /F",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1053.005",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1053.005_repeat2.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 1,
+    "distinct": 1,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\schtasks.exe",
+      "command_line": "C:\\Windows\\system32\\schtasks /Create /TN TVInstallRestore /TR \"\\\"C:\\Program Files\\TeamViewer\\RollbackTemp\\TeamViewer_.exe\\\" /RESTORE\" /RU SYSTEM /SC ONLOGON /F",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 1,
+    "distinct": 1,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\schtasks.exe",
+      "command_line": "C:\\Windows\\system32\\schtasks /Create /TN TVInstallRestore /TR \"\\\"C:\\Program Files\\TeamViewer\\RollbackTemp\\TeamViewer_.exe\\\" /RESTORE\" /RU SYSTEM /SC ONLOGON /F",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1053.005",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1053.005_repeat3.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 1,
+    "distinct": 1,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\schtasks.exe",
+      "command_line": "C:\\Windows\\system32\\schtasks /Create /TN TVInstallRestore /TR \"\\\"C:\\Program Files\\TeamViewer\\RollbackTemp\\TeamViewer_.exe\\\" /RESTORE\" /RU SYSTEM /SC ONLOGON /F",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 1,
+    "distinct": 1,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\schtasks.exe",
+      "command_line": "C:\\Windows\\system32\\schtasks /Create /TN TVInstallRestore /TR \"\\\"C:\\Program Files\\TeamViewer\\RollbackTemp\\TeamViewer_.exe\\\" /RESTORE\" /RU SYSTEM /SC ONLOGON /F",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1059.001",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1059.001_repeat1.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1059.001",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1059.001_repeat2.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1059.001",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1059.001_repeat3.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1105",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1105_repeat1.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1105",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1105_repeat2.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1105",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1105_repeat3.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1136.001",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1136.001_repeat1.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1136.001",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1136.001_repeat2.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1136.001",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1136.001_repeat3.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1197",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1197_repeat1.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1197",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1197_repeat2.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1197",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1197_repeat3.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1218.005",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1218.005_repeat1.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1218.005",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1218.005_repeat2.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1218.005",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1218.005_repeat3.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1218.010",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1218.010_repeat1.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1218.010",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1218.010_repeat2.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1218.010",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1218.010_repeat3.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1218.011",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1218.011_repeat1.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1218.011",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1218.011_repeat2.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1218.011",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1218.011_repeat3.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1547.001",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1547.001_repeat1.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 1,
+    "distinct": 1,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Discord /d \"C:\\Users\\User\\AppData\\Local\\Discord\\Update.exe --processStart Discord.exe\" /f",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 1,
+    "distinct": 1,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Discord /d \"C:\\Users\\User\\AppData\\Local\\Discord\\Update.exe --processStart Discord.exe\" /f",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1547.001",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1547.001_repeat2.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 1,
+    "distinct": 1,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Discord /d \"C:\\Users\\User\\AppData\\Local\\Discord\\Update.exe --processStart Discord.exe\" /f",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 1,
+    "distinct": 1,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Discord /d \"C:\\Users\\User\\AppData\\Local\\Discord\\Update.exe --processStart Discord.exe\" /f",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261111_1403_set1_v3a",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3a",
+   "technique": "T1547.001",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1403_set1_v3a\\rules_final\\qwen2.5-coder_14b\\T1547.001_repeat3.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 1,
+    "distinct": 1,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Discord /d \"C:\\Users\\User\\AppData\\Local\\Discord\\Update.exe --processStart Discord.exe\" /f",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 1,
+    "distinct": 1,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Discord /d \"C:\\Users\\User\\AppData\\Local\\Discord\\Update.exe --processStart Discord.exe\" /f",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1003.001",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1003.001_repeat1.yml",
+   "verdict": "NOISY",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1003.001",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1003.001_repeat2.yml",
+   "verdict": "NOISY",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1003.001",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1003.001_repeat3.yml",
+   "verdict": "NOISY",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1033",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1033_repeat1.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1033",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1033_repeat2.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1033",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1033_repeat3.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1047",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1047_repeat1.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1047",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1047_repeat2.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1047",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1047_repeat3.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1053.005",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1053.005_repeat1.yml",
+   "verdict": "NOISY",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1053.005",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1053.005_repeat2.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1053.005",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1053.005_repeat3.yml",
+   "verdict": "NOISY",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1059.001",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1059.001_repeat1.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1059.001",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1059.001_repeat2.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1059.001",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1059.001_repeat3.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1105",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1105_repeat1.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1105",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1105_repeat2.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1105",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1105_repeat3.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1136.001",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1136.001_repeat1.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1136.001",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1136.001_repeat2.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1136.001",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1136.001_repeat3.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1197",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1197_repeat1.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1197",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1197_repeat2.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1197",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1197_repeat3.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1218.005",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1218.005_repeat1.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1218.005",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1218.005_repeat2.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1218.005",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1218.005_repeat3.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1218.010",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1218.010_repeat1.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1218.010",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1218.010_repeat2.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1218.010",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1218.010_repeat3.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1218.011",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1218.011_repeat1.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1218.011",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1218.011_repeat2.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1218.011",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1218.011_repeat3.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1547.001",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1547.001_repeat1.yml",
+   "verdict": "NOISY",
+   "status": "ok",
+   "main": {
+    "events": 4,
+    "distinct": 4,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord /ve /d \"URL:Discord Protocol\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord\\DefaultIcon /ve /d \"\\\"C:\\Users\\User\\AppData\\Local\\Discord\\app-1.0.9005\\Discord.exe\\\",-1\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord\\shell\\open\\command /ve /d \"\\\"C:\\Users\\User\\AppData\\Local\\Discord\\app-1.0.9005\\Discord.exe\\\" --url -- \\\"%%1\\\"\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Discord /d \"C:\\Users\\User\\AppData\\Local\\Discord\\Update.exe --processStart Discord.exe\" /f",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 4,
+    "distinct": 4,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord /ve /d \"URL:Discord Protocol\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord\\DefaultIcon /ve /d \"\\\"C:\\Users\\User\\AppData\\Local\\Discord\\app-1.0.9005\\Discord.exe\\\",-1\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord\\shell\\open\\command /ve /d \"\\\"C:\\Users\\User\\AppData\\Local\\Discord\\app-1.0.9005\\Discord.exe\\\" --url -- \\\"%%1\\\"\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Discord /d \"C:\\Users\\User\\AppData\\Local\\Discord\\Update.exe --processStart Discord.exe\" /f",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1547.001",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1547.001_repeat2.yml",
+   "verdict": "NOISY",
+   "status": "ok",
+   "main": {
+    "events": 4,
+    "distinct": 4,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord /ve /d \"URL:Discord Protocol\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord\\DefaultIcon /ve /d \"\\\"C:\\Users\\User\\AppData\\Local\\Discord\\app-1.0.9005\\Discord.exe\\\",-1\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord\\shell\\open\\command /ve /d \"\\\"C:\\Users\\User\\AppData\\Local\\Discord\\app-1.0.9005\\Discord.exe\\\" --url -- \\\"%%1\\\"\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Discord /d \"C:\\Users\\User\\AppData\\Local\\Discord\\Update.exe --processStart Discord.exe\" /f",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 4,
+    "distinct": 4,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord /ve /d \"URL:Discord Protocol\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord\\DefaultIcon /ve /d \"\\\"C:\\Users\\User\\AppData\\Local\\Discord\\app-1.0.9005\\Discord.exe\\\",-1\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord\\shell\\open\\command /ve /d \"\\\"C:\\Users\\User\\AppData\\Local\\Discord\\app-1.0.9005\\Discord.exe\\\" --url -- \\\"%%1\\\"\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Discord /d \"C:\\Users\\User\\AppData\\Local\\Discord\\Update.exe --processStart Discord.exe\" /f",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "v3b",
+   "technique": "T1547.001",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_7b\\T1547.001_repeat3.yml",
+   "verdict": "NOISY",
+   "status": "ok",
+   "main": {
+    "events": 4,
+    "distinct": 4,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord /ve /d \"URL:Discord Protocol\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord\\DefaultIcon /ve /d \"\\\"C:\\Users\\User\\AppData\\Local\\Discord\\app-1.0.9005\\Discord.exe\\\",-1\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord\\shell\\open\\command /ve /d \"\\\"C:\\Users\\User\\AppData\\Local\\Discord\\app-1.0.9005\\Discord.exe\\\" --url -- \\\"%%1\\\"\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Discord /d \"C:\\Users\\User\\AppData\\Local\\Discord\\Update.exe --processStart Discord.exe\" /f",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 4,
+    "distinct": 4,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord /ve /d \"URL:Discord Protocol\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord\\DefaultIcon /ve /d \"\\\"C:\\Users\\User\\AppData\\Local\\Discord\\app-1.0.9005\\Discord.exe\\\",-1\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord\\shell\\open\\command /ve /d \"\\\"C:\\Users\\User\\AppData\\Local\\Discord\\app-1.0.9005\\Discord.exe\\\" --url -- \\\"%%1\\\"\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Discord /d \"C:\\Users\\User\\AppData\\Local\\Discord\\Update.exe --processStart Discord.exe\" /f",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1003.001",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1003.001_repeat1.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1003.001",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1003.001_repeat2.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1003.001",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1003.001_repeat3.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1033",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1033_repeat1.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1033",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1033_repeat2.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1033",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1033_repeat3.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1047",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1047_repeat1.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1047",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1047_repeat2.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1047",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1047_repeat3.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1053.005",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1053.005_repeat1.yml",
+   "verdict": "NOISY",
+   "status": "ok",
+   "main": {
+    "events": 2,
+    "distinct": 2,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\schtasks.exe",
+      "command_line": "\"C:\\Windows\\System32\\schtasks.exe\" /Create /F /RU System /SC WEEKLY /TN AviraSystemSpeedupVerify /TR \"\\\"C:\\Program Files (x86)\\Avira\\System Speedup\\setup\\avira_speedup_setup.exe\\\" /VERIFY /VERYSILENT /NOSTART /NODOTNET /NORESTART\" /RL HIGHEST",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\schtasks.exe",
+      "command_line": "C:\\Windows\\system32\\schtasks /Create /TN TVInstallRestore /TR \"\\\"C:\\Program Files\\TeamViewer\\RollbackTemp\\TeamViewer_.exe\\\" /RESTORE\" /RU SYSTEM /SC ONLOGON /F",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 2,
+    "distinct": 2,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\schtasks.exe",
+      "command_line": "\"C:\\Windows\\System32\\schtasks.exe\" /Create /F /RU System /SC WEEKLY /TN AviraSystemSpeedupVerify /TR \"\\\"C:\\Program Files (x86)\\Avira\\System Speedup\\setup\\avira_speedup_setup.exe\\\" /VERIFY /VERYSILENT /NOSTART /NODOTNET /NORESTART\" /RL HIGHEST",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\schtasks.exe",
+      "command_line": "C:\\Windows\\system32\\schtasks /Create /TN TVInstallRestore /TR \"\\\"C:\\Program Files\\TeamViewer\\RollbackTemp\\TeamViewer_.exe\\\" /RESTORE\" /RU SYSTEM /SC ONLOGON /F",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1053.005",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1053.005_repeat2.yml",
+   "verdict": "NOISY",
+   "status": "ok",
+   "main": {
+    "events": 2,
+    "distinct": 2,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\schtasks.exe",
+      "command_line": "\"C:\\Windows\\System32\\schtasks.exe\" /Create /F /RU System /SC WEEKLY /TN AviraSystemSpeedupVerify /TR \"\\\"C:\\Program Files (x86)\\Avira\\System Speedup\\setup\\avira_speedup_setup.exe\\\" /VERIFY /VERYSILENT /NOSTART /NODOTNET /NORESTART\" /RL HIGHEST",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\schtasks.exe",
+      "command_line": "C:\\Windows\\system32\\schtasks /Create /TN TVInstallRestore /TR \"\\\"C:\\Program Files\\TeamViewer\\RollbackTemp\\TeamViewer_.exe\\\" /RESTORE\" /RU SYSTEM /SC ONLOGON /F",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 2,
+    "distinct": 2,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\schtasks.exe",
+      "command_line": "\"C:\\Windows\\System32\\schtasks.exe\" /Create /F /RU System /SC WEEKLY /TN AviraSystemSpeedupVerify /TR \"\\\"C:\\Program Files (x86)\\Avira\\System Speedup\\setup\\avira_speedup_setup.exe\\\" /VERIFY /VERYSILENT /NOSTART /NODOTNET /NORESTART\" /RL HIGHEST",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\schtasks.exe",
+      "command_line": "C:\\Windows\\system32\\schtasks /Create /TN TVInstallRestore /TR \"\\\"C:\\Program Files\\TeamViewer\\RollbackTemp\\TeamViewer_.exe\\\" /RESTORE\" /RU SYSTEM /SC ONLOGON /F",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1053.005",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1053.005_repeat3.yml",
+   "verdict": "NOISY",
+   "status": "ok",
+   "main": {
+    "events": 2,
+    "distinct": 2,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\schtasks.exe",
+      "command_line": "\"C:\\Windows\\System32\\schtasks.exe\" /Create /F /RU System /SC WEEKLY /TN AviraSystemSpeedupVerify /TR \"\\\"C:\\Program Files (x86)\\Avira\\System Speedup\\setup\\avira_speedup_setup.exe\\\" /VERIFY /VERYSILENT /NOSTART /NODOTNET /NORESTART\" /RL HIGHEST",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\schtasks.exe",
+      "command_line": "C:\\Windows\\system32\\schtasks /Create /TN TVInstallRestore /TR \"\\\"C:\\Program Files\\TeamViewer\\RollbackTemp\\TeamViewer_.exe\\\" /RESTORE\" /RU SYSTEM /SC ONLOGON /F",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 2,
+    "distinct": 2,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\schtasks.exe",
+      "command_line": "\"C:\\Windows\\System32\\schtasks.exe\" /Create /F /RU System /SC WEEKLY /TN AviraSystemSpeedupVerify /TR \"\\\"C:\\Program Files (x86)\\Avira\\System Speedup\\setup\\avira_speedup_setup.exe\\\" /VERIFY /VERYSILENT /NOSTART /NODOTNET /NORESTART\" /RL HIGHEST",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\schtasks.exe",
+      "command_line": "C:\\Windows\\system32\\schtasks /Create /TN TVInstallRestore /TR \"\\\"C:\\Program Files\\TeamViewer\\RollbackTemp\\TeamViewer_.exe\\\" /RESTORE\" /RU SYSTEM /SC ONLOGON /F",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1059.001",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1059.001_repeat1.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1059.001",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1059.001_repeat2.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1059.001",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1059.001_repeat3.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1105",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1105_repeat1.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1105",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1105_repeat2.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1105",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1105_repeat3.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1136.001",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1136.001_repeat1.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1136.001",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1136.001_repeat2.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1136.001",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1136.001_repeat3.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1197",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1197_repeat1.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1197",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1197_repeat2.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1197",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1197_repeat3.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1218.005",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1218.005_repeat1.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1218.005",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1218.005_repeat2.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1218.005",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1218.005_repeat3.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1218.010",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1218.010_repeat1.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1218.010",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1218.010_repeat2.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1218.010",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1218.010_repeat3.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1218.011",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1218.011_repeat1.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 4,
+    "distinct": 4,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\rundll32.exe",
+      "command_line": "rundll32.exe \"C:\\Windows\\Installer\\MSI3793.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5912500 696 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SystrayCustomActions.StopOldSystray",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\rundll32.exe",
+      "command_line": "rundll32.exe \"C:\\Windows\\Installer\\MSI3D41.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5913953 703 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SystrayCustomActions.StopSystray",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\rundll32.exe",
+      "command_line": "rundll32.exe \"C:\\Windows\\Installer\\MSIC339.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5948250 818 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SystrayCustomActions.StopSystray",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\rundll32.exe",
+      "command_line": "rundll32.exe \"C:\\Windows\\Installer\\MSIEEDC.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_8581718 2 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SystrayCustomActions.StopSystray",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 4,
+    "distinct": 4,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\rundll32.exe",
+      "command_line": "rundll32.exe \"C:\\Windows\\Installer\\MSI3793.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5912500 696 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SystrayCustomActions.StopOldSystray",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\rundll32.exe",
+      "command_line": "rundll32.exe \"C:\\Windows\\Installer\\MSI3D41.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5913953 703 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SystrayCustomActions.StopSystray",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\rundll32.exe",
+      "command_line": "rundll32.exe \"C:\\Windows\\Installer\\MSIC339.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5948250 818 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SystrayCustomActions.StopSystray",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\rundll32.exe",
+      "command_line": "rundll32.exe \"C:\\Windows\\Installer\\MSIEEDC.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_8581718 2 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SystrayCustomActions.StopSystray",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1218.011",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1218.011_repeat2.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 4,
+    "distinct": 4,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\rundll32.exe",
+      "command_line": "rundll32.exe \"C:\\Windows\\Installer\\MSI3793.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5912500 696 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SystrayCustomActions.StopOldSystray",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\rundll32.exe",
+      "command_line": "rundll32.exe \"C:\\Windows\\Installer\\MSI3D41.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5913953 703 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SystrayCustomActions.StopSystray",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\rundll32.exe",
+      "command_line": "rundll32.exe \"C:\\Windows\\Installer\\MSIC339.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5948250 818 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SystrayCustomActions.StopSystray",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\rundll32.exe",
+      "command_line": "rundll32.exe \"C:\\Windows\\Installer\\MSIEEDC.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_8581718 2 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SystrayCustomActions.StopSystray",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 4,
+    "distinct": 4,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\rundll32.exe",
+      "command_line": "rundll32.exe \"C:\\Windows\\Installer\\MSI3793.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5912500 696 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SystrayCustomActions.StopOldSystray",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\rundll32.exe",
+      "command_line": "rundll32.exe \"C:\\Windows\\Installer\\MSI3D41.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5913953 703 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SystrayCustomActions.StopSystray",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\rundll32.exe",
+      "command_line": "rundll32.exe \"C:\\Windows\\Installer\\MSIC339.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5948250 818 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SystrayCustomActions.StopSystray",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\rundll32.exe",
+      "command_line": "rundll32.exe \"C:\\Windows\\Installer\\MSIEEDC.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_8581718 2 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SystrayCustomActions.StopSystray",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1218.011",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1218.011_repeat3.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "main": {
+    "events": 4,
+    "distinct": 4,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\rundll32.exe",
+      "command_line": "rundll32.exe \"C:\\Windows\\Installer\\MSI3793.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5912500 696 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SystrayCustomActions.StopOldSystray",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\rundll32.exe",
+      "command_line": "rundll32.exe \"C:\\Windows\\Installer\\MSI3D41.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5913953 703 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SystrayCustomActions.StopSystray",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\rundll32.exe",
+      "command_line": "rundll32.exe \"C:\\Windows\\Installer\\MSIC339.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5948250 818 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SystrayCustomActions.StopSystray",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\rundll32.exe",
+      "command_line": "rundll32.exe \"C:\\Windows\\Installer\\MSIEEDC.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_8581718 2 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SystrayCustomActions.StopSystray",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 4,
+    "distinct": 4,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\rundll32.exe",
+      "command_line": "rundll32.exe \"C:\\Windows\\Installer\\MSI3793.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5912500 696 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SystrayCustomActions.StopOldSystray",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\rundll32.exe",
+      "command_line": "rundll32.exe \"C:\\Windows\\Installer\\MSI3D41.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5913953 703 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SystrayCustomActions.StopSystray",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\rundll32.exe",
+      "command_line": "rundll32.exe \"C:\\Windows\\Installer\\MSIC339.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5948250 818 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SystrayCustomActions.StopSystray",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\rundll32.exe",
+      "command_line": "rundll32.exe \"C:\\Windows\\Installer\\MSIEEDC.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_8581718 2 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SystrayCustomActions.StopSystray",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1547.001",
+   "repeat": 1,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1547.001_repeat1.yml",
+   "verdict": "NOISY",
+   "status": "ok",
+   "main": {
+    "events": 4,
+    "distinct": 4,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord /ve /d \"URL:Discord Protocol\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord\\DefaultIcon /ve /d \"\\\"C:\\Users\\User\\AppData\\Local\\Discord\\app-1.0.9005\\Discord.exe\\\",-1\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord\\shell\\open\\command /ve /d \"\\\"C:\\Users\\User\\AppData\\Local\\Discord\\app-1.0.9005\\Discord.exe\\\" --url -- \\\"%%1\\\"\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Discord /d \"C:\\Users\\User\\AppData\\Local\\Discord\\Update.exe --processStart Discord.exe\" /f",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 4,
+    "distinct": 4,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord /ve /d \"URL:Discord Protocol\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord\\DefaultIcon /ve /d \"\\\"C:\\Users\\User\\AppData\\Local\\Discord\\app-1.0.9005\\Discord.exe\\\",-1\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord\\shell\\open\\command /ve /d \"\\\"C:\\Users\\User\\AppData\\Local\\Discord\\app-1.0.9005\\Discord.exe\\\" --url -- \\\"%%1\\\"\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Discord /d \"C:\\Users\\User\\AppData\\Local\\Discord\\Update.exe --processStart Discord.exe\" /f",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1547.001",
+   "repeat": 2,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1547.001_repeat2.yml",
+   "verdict": "NOISY",
+   "status": "ok",
+   "main": {
+    "events": 4,
+    "distinct": 4,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord /ve /d \"URL:Discord Protocol\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord\\DefaultIcon /ve /d \"\\\"C:\\Users\\User\\AppData\\Local\\Discord\\app-1.0.9005\\Discord.exe\\\",-1\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord\\shell\\open\\command /ve /d \"\\\"C:\\Users\\User\\AppData\\Local\\Discord\\app-1.0.9005\\Discord.exe\\\" --url -- \\\"%%1\\\"\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Discord /d \"C:\\Users\\User\\AppData\\Local\\Discord\\Update.exe --processStart Discord.exe\" /f",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 4,
+    "distinct": 4,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord /ve /d \"URL:Discord Protocol\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord\\DefaultIcon /ve /d \"\\\"C:\\Users\\User\\AppData\\Local\\Discord\\app-1.0.9005\\Discord.exe\\\",-1\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord\\shell\\open\\command /ve /d \"\\\"C:\\Users\\User\\AppData\\Local\\Discord\\app-1.0.9005\\Discord.exe\\\" --url -- \\\"%%1\\\"\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Discord /d \"C:\\Users\\User\\AppData\\Local\\Discord\\Update.exe --processStart Discord.exe\" /f",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261111_1413_set1_v3b",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "v3b",
+   "technique": "T1547.001",
+   "repeat": 3,
+   "file": "results\\runs\\20261111_1413_set1_v3b\\rules_final\\qwen2.5-coder_14b\\T1547.001_repeat3.yml",
+   "verdict": "NOISY",
+   "status": "ok",
+   "main": {
+    "events": 4,
+    "distinct": 4,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord /ve /d \"URL:Discord Protocol\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord\\DefaultIcon /ve /d \"\\\"C:\\Users\\User\\AppData\\Local\\Discord\\app-1.0.9005\\Discord.exe\\\",-1\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord\\shell\\open\\command /ve /d \"\\\"C:\\Users\\User\\AppData\\Local\\Discord\\app-1.0.9005\\Discord.exe\\\" --url -- \\\"%%1\\\"\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Discord /d \"C:\\Users\\User\\AppData\\Local\\Discord\\Update.exe --processStart Discord.exe\" /f",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 4,
+    "distinct": 4,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord /ve /d \"URL:Discord Protocol\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord\\DefaultIcon /ve /d \"\\\"C:\\Users\\User\\AppData\\Local\\Discord\\app-1.0.9005\\Discord.exe\\\",-1\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Classes\\Discord\\shell\\open\\command /ve /d \"\\\"C:\\Users\\User\\AppData\\Local\\Discord\\app-1.0.9005\\Discord.exe\\\" --url -- \\\"%%1\\\"\" /f",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Discord /d \"C:\\Users\\User\\AppData\\Local\\Discord\\Update.exe --processStart Discord.exe\" /f",
+      "count": 1
+     }
+    ]
+   }
+  }
+ ],
+ "reference_rules": [
+  {
+   "file": "sigmahq_rules/proc_creation_win_bitsadmin_download_susp_extensions.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules/proc_creation_win_certutil_download.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules/proc_creation_win_mshta_javascript.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules/proc_creation_win_net_user_add.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules/proc_creation_win_powershell_susp_download_patterns.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules/proc_creation_win_reg_add_run_key.yml",
+   "status": "ok",
+   "main": {
+    "events": 1,
+    "distinct": 1,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Discord /d \"C:\\Users\\User\\AppData\\Local\\Discord\\Update.exe --processStart Discord.exe\" /f",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 1,
+    "distinct": 1,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\reg.exe",
+      "command_line": "C:\\Windows\\System32\\reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Discord /d \"C:\\Users\\User\\AppData\\Local\\Discord\\Update.exe --processStart Discord.exe\" /f",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "file": "sigmahq_rules/proc_creation_win_regsvr32_http_ip_pattern.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules/proc_creation_win_rundll32_sys.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules/proc_creation_win_schtasks_creation_temp_folder.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules/proc_creation_win_sysinternals_procdump_lsass.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules/proc_creation_win_whoami_priv_discovery.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules/proc_creation_win_wmic_process_creation.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set2/proc_creation_win_bcdedit_boot_conf_tamper.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set2/proc_creation_win_cipher_overwrite_deleted_data.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set2/proc_creation_win_dsquery_domain_trust_discovery.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set2/proc_creation_win_forfiles_proxy_execution_.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set2/proc_creation_win_hh_chm_remote_download_or_execution.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set2/proc_creation_win_net_stop_service.yml",
+   "status": "ok",
+   "main": {
+    "events": 44,
+    "distinct": 44,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\net.exe",
+      "command_line": "net stop \"TeamViewer 10\"",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\net.exe",
+      "command_line": "net stop \"TeamViewer 11\"",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\net.exe",
+      "command_line": "net stop \"TeamViewer 12\"",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\net.exe",
+      "command_line": "net stop \"TeamViewer 13\"",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\net.exe",
+      "command_line": "net stop \"TeamViewer 14\"",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 44,
+    "distinct": 44,
+    "hosts": [
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\net.exe",
+      "command_line": "net stop \"TeamViewer 10\"",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\net.exe",
+      "command_line": "net stop \"TeamViewer 11\"",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\net.exe",
+      "command_line": "net stop \"TeamViewer 12\"",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\net.exe",
+      "command_line": "net stop \"TeamViewer 13\"",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\net.exe",
+      "command_line": "net stop \"TeamViewer 14\"",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "file": "sigmahq_rules_set2/proc_creation_win_net_use_mount_admin_share.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set2/proc_creation_win_netsh_helper_dll_persistence.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set2/proc_creation_win_netsh_port_forwarding_3389.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set2/proc_creation_win_odbcconf_register_dll_regsvr.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set2/proc_creation_win_rar_compression_with_password.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set2/proc_creation_win_takeown_recursive_own.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set3/proc_creation_win_aspnet_compiler_susp_paths.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set3/proc_creation_win_at_interactive_execution.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set3/proc_creation_win_browsers_chromium_load_extension.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set3/proc_creation_win_browsers_remote_debugging.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set3/proc_creation_win_chcp_codepage_switch.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set3/proc_creation_win_dsacls_password_spray.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set3/proc_creation_win_dtrace_kernel_dump.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set3/proc_creation_win_gpresult_execution.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set3/proc_creation_win_hktl_evil_winrm.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set3/proc_creation_win_hktl_pypykatz.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set3/proc_creation_win_lolbin_printbrm.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set3/proc_creation_win_lolbin_runscripthelper.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set3/proc_creation_win_mstsc_rdp_hijack_shadowing.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set3/proc_creation_win_msxsl_remote_execution.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set3/proc_creation_win_psr_capture_screenshots.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set3/proc_creation_win_registry_cimprovider_dll_load.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set3/proc_creation_win_shutdown_execution.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set3/proc_creation_win_soundrecorder_audio_capture.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set3/proc_creation_win_ssh_port_forward.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set3/proc_creation_win_ssm_agent_abuse.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set3/proc_creation_win_susp_network_sniffing.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set3/proc_creation_win_virtualbox_vboxdrvinst_execution.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set4/proc_creation_win_attrib_hiding_files.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set4/proc_creation_win_auditpol_susp_execution.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set4/proc_creation_win_cmdkey_recon.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set4/proc_creation_win_csvde_export.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set4/proc_creation_win_esentutl_webcache.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set4/proc_creation_win_findstr_gpp_passwords.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set4/proc_creation_win_fsutil_usage.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set4/proc_creation_win_logman_disable_eventlog.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set4/proc_creation_win_mpcmdrun_remove_windows_defender_definition.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set4/proc_creation_win_msiexec_install_remote.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set4/proc_creation_win_nltest_recon.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set4/proc_creation_win_ntdsutil_susp_usage.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set4/proc_creation_win_pua_rclone_execution.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set4/proc_creation_win_sc_create_service.yml",
+   "status": "ok",
+   "main": {
+    "events": 6,
+    "distinct": 5,
+    "hosts": [
+     "win10-client",
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\System32\\sc.exe",
+      "command_line": "C:\\Windows\\System32\\sc.exe create DbxSvc binPath=C:\\Windows\\System32\\DbxSvc.exe start=auto",
+      "count": 2
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\sc.exe",
+      "command_line": "\"C:\\Windows\\system32\\sc.exe\" create AviraSecurityUpdater DisplayName= \"Avira Security Updater\" binPath= \"\\\"C:\\Program Files (x86)\\Avira\\Security\\Avira.Spotlight.Common.Updater.exe\\\"\" start= delayed-auto",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\System32\\sc.exe",
+      "command_line": "\"C:\\Windows\\system32\\sc.exe\" create avelam binpath=C:\\Windows\\system32\\drivers\\avelam.sys type=kernel start=boot error=critical group=Early-Launch",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\System32\\sc.exe",
+      "command_line": "\"sc.exe\" create netprotection_network_filter type= kernel start= system error= normal binPath= System32\\drivers\\netprotection_network_filter.sys DisplayName= netprotection_network_filter group= PNP_TDI tag= yes",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\System32\\sc.exe",
+      "command_line": "\"sc.exe\" create netprotection_network_filter2 type= kernel start= demand error= normal binPath= System32\\drivers\\netprotection_network_filter2.sys DisplayName= netprotection_network_filter2 group= PNP_TDI tag= yes",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 6,
+    "distinct": 5,
+    "hosts": [
+     "win10-client",
+     "win11-client-2023"
+    ],
+    "examples": [
+     {
+      "image": "C:\\Windows\\System32\\sc.exe",
+      "command_line": "C:\\Windows\\System32\\sc.exe create DbxSvc binPath=C:\\Windows\\System32\\DbxSvc.exe start=auto",
+      "count": 2
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\sc.exe",
+      "command_line": "\"C:\\Windows\\system32\\sc.exe\" create AviraSecurityUpdater DisplayName= \"Avira Security Updater\" binPath= \"\\\"C:\\Program Files (x86)\\Avira\\Security\\Avira.Spotlight.Common.Updater.exe\\\"\" start= delayed-auto",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\System32\\sc.exe",
+      "command_line": "\"C:\\Windows\\system32\\sc.exe\" create avelam binpath=C:\\Windows\\system32\\drivers\\avelam.sys type=kernel start=boot error=critical group=Early-Launch",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\System32\\sc.exe",
+      "command_line": "\"sc.exe\" create netprotection_network_filter type= kernel start= system error= normal binPath= System32\\drivers\\netprotection_network_filter.sys DisplayName= netprotection_network_filter group= PNP_TDI tag= yes",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\System32\\sc.exe",
+      "command_line": "\"sc.exe\" create netprotection_network_filter2 type= kernel start= demand error= normal binPath= System32\\drivers\\netprotection_network_filter2.sys DisplayName= netprotection_network_filter2 group= PNP_TDI tag= yes",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "file": "sigmahq_rules_set4/proc_creation_win_sdbinst_shim_persistence.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set4/proc_creation_win_setspn_spn_enumeration.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set4/proc_creation_win_susp_eventlog_clear.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set4/proc_creation_win_tar_compression.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set4/proc_creation_win_vaultcmd_list_creds.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_set4/proc_creation_win_w32tm.yml",
+   "status": "ok",
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "hosts": [],
+    "examples": []
+   }
+  }
+ ],
+ "groups": {
+  "main": {
+   "all_model": {
+    "rules": 144,
+    "ran": 144,
+    "fires": 21,
+    "share": 0.1458,
+    "wilson95": [
+     0.0974,
+     0.2127
+    ],
+    "median_events": 0.0,
+    "max_events": 4,
+    "not_process_creation": 0,
+    "syntax_error": 0,
+    "cannot_run": 0
+   },
+   "pass": {
+    "rules": 71,
+    "ran": 71,
+    "fires": 5,
+    "share": 0.0704,
+    "wilson95": [
+     0.0305,
+     0.1545
+    ],
+    "median_events": 0,
+    "max_events": 4,
+    "not_process_creation": 0,
+    "syntax_error": 0,
+    "cannot_run": 0
+   },
+   "rejected": {
+    "rules": 73,
+    "ran": 73,
+    "fires": 16,
+    "share": 0.2192,
+    "wilson95": [
+     0.1397,
+     0.3268
+    ],
+    "median_events": 0,
+    "max_events": 4,
+    "not_process_creation": 0,
+    "syntax_error": 0,
+    "cannot_run": 0
+   },
+   "q2_pass_vs_rejected": {
+    "a": {
+     "rules": 71,
+     "ran": 71,
+     "fires": 5,
+     "share": 0.0704,
+     "wilson95": [
+      0.0305,
+      0.1545
+     ],
+     "median_events": 0,
+     "max_events": 4,
+     "not_process_creation": 0,
+     "syntax_error": 0,
+     "cannot_run": 0
+    },
+    "b": {
+     "rules": 73,
+     "ran": 73,
+     "fires": 16,
+     "share": 0.2192,
+     "wilson95": [
+      0.1397,
+      0.3268
+     ],
+     "median_events": 0,
+     "max_events": 4,
+     "not_process_creation": 0,
+     "syntax_error": 0,
+     "cannot_run": 0
+    },
+    "table": [
+     [
+      5,
+      66
+     ],
+     [
+      16,
+      57
+     ]
+    ],
+    "fisher_p": 0.0169
+   },
+   "q3_noisy_vs_other": {
+    "a": {
+     "rules": 15,
+     "ran": 15,
+     "fires": 10,
+     "share": 0.6667,
+     "wilson95": [
+      0.4171,
+      0.8482
+     ],
+     "median_events": 2,
+     "max_events": 4,
+     "not_process_creation": 0,
+     "syntax_error": 0,
+     "cannot_run": 0
+    },
+    "b": {
+     "rules": 129,
+     "ran": 129,
+     "fires": 11,
+     "share": 0.0853,
+     "wilson95": [
+      0.0483,
+      0.1462
+     ],
+     "median_events": 0,
+     "max_events": 4,
+     "not_process_creation": 0,
+     "syntax_error": 0,
+     "cannot_run": 0
+    },
+    "table": [
+     [
+      10,
+      5
+     ],
+     [
+      11,
+      118
+     ]
+    ],
+    "fisher_p": 0.0
+   },
+   "reference": {
+    "rules": 66,
+    "ran": 66,
+    "fires": 3,
+    "share": 0.0455,
+    "wilson95": [
+     0.0156,
+     0.1253
+    ],
+    "median_events": 0.0,
+    "max_events": 44,
+    "not_process_creation": 0,
+    "syntax_error": 0,
+    "cannot_run": 0
+   },
+   "per_run": {
+    "20261111_1403_set1_v3a qwen2.5-coder:14b v3a": {
+     "all": {
+      "rules": 36,
+      "ran": 36,
+      "fires": 6,
+      "share": 0.1667,
+      "wilson95": [
+       0.0787,
+       0.3189
+      ],
+      "median_events": 0.0,
+      "max_events": 2,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 19,
+      "ran": 19,
+      "fires": 2,
+      "share": 0.1053,
+      "wilson95": [
+       0.0294,
+       0.3139
+      ],
+      "median_events": 0,
+      "max_events": 1,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    },
+    "20261111_1403_set1_v3a qwen2.5-coder:7b v3a": {
+     "all": {
+      "rules": 36,
+      "ran": 36,
+      "fires": 3,
+      "share": 0.0833,
+      "wilson95": [
+       0.0287,
+       0.2183
+      ],
+      "median_events": 0.0,
+      "max_events": 1,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 16,
+      "ran": 16,
+      "fires": 0,
+      "share": 0.0,
+      "wilson95": [
+       0.0,
+       0.1936
+      ],
+      "median_events": 0.0,
+      "max_events": 0,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    },
+    "20261111_1413_set1_v3b qwen2.5-coder:14b v3b": {
+     "all": {
+      "rules": 36,
+      "ran": 36,
+      "fires": 9,
+      "share": 0.25,
+      "wilson95": [
+       0.1375,
+       0.4107
+      ],
+      "median_events": 0.0,
+      "max_events": 4,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 21,
+      "ran": 21,
+      "fires": 3,
+      "share": 0.1429,
+      "wilson95": [
+       0.0498,
+       0.3464
+      ],
+      "median_events": 0,
+      "max_events": 4,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    },
+    "20261111_1413_set1_v3b qwen2.5-coder:7b v3b": {
+     "all": {
+      "rules": 36,
+      "ran": 36,
+      "fires": 3,
+      "share": 0.0833,
+      "wilson95": [
+       0.0287,
+       0.2183
+      ],
+      "median_events": 0.0,
+      "max_events": 4,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 15,
+      "ran": 15,
+      "fires": 0,
+      "share": 0.0,
+      "wilson95": [
+       0.0,
+       0.2039
+      ],
+      "median_events": 0,
+      "max_events": 0,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    }
+   }
+  },
+  "nocase": {
+   "all_model": {
+    "rules": 144,
+    "ran": 144,
+    "fires": 21,
+    "share": 0.1458,
+    "wilson95": [
+     0.0974,
+     0.2127
+    ],
+    "median_events": 0.0,
+    "max_events": 4,
+    "not_process_creation": 0,
+    "syntax_error": 0,
+    "cannot_run": 0
+   },
+   "pass": {
+    "rules": 71,
+    "ran": 71,
+    "fires": 5,
+    "share": 0.0704,
+    "wilson95": [
+     0.0305,
+     0.1545
+    ],
+    "median_events": 0,
+    "max_events": 4,
+    "not_process_creation": 0,
+    "syntax_error": 0,
+    "cannot_run": 0
+   },
+   "rejected": {
+    "rules": 73,
+    "ran": 73,
+    "fires": 16,
+    "share": 0.2192,
+    "wilson95": [
+     0.1397,
+     0.3268
+    ],
+    "median_events": 0,
+    "max_events": 4,
+    "not_process_creation": 0,
+    "syntax_error": 0,
+    "cannot_run": 0
+   },
+   "q2_pass_vs_rejected": {
+    "a": {
+     "rules": 71,
+     "ran": 71,
+     "fires": 5,
+     "share": 0.0704,
+     "wilson95": [
+      0.0305,
+      0.1545
+     ],
+     "median_events": 0,
+     "max_events": 4,
+     "not_process_creation": 0,
+     "syntax_error": 0,
+     "cannot_run": 0
+    },
+    "b": {
+     "rules": 73,
+     "ran": 73,
+     "fires": 16,
+     "share": 0.2192,
+     "wilson95": [
+      0.1397,
+      0.3268
+     ],
+     "median_events": 0,
+     "max_events": 4,
+     "not_process_creation": 0,
+     "syntax_error": 0,
+     "cannot_run": 0
+    },
+    "table": [
+     [
+      5,
+      66
+     ],
+     [
+      16,
+      57
+     ]
+    ],
+    "fisher_p": 0.0169
+   },
+   "q3_noisy_vs_other": {
+    "a": {
+     "rules": 15,
+     "ran": 15,
+     "fires": 10,
+     "share": 0.6667,
+     "wilson95": [
+      0.4171,
+      0.8482
+     ],
+     "median_events": 2,
+     "max_events": 4,
+     "not_process_creation": 0,
+     "syntax_error": 0,
+     "cannot_run": 0
+    },
+    "b": {
+     "rules": 129,
+     "ran": 129,
+     "fires": 11,
+     "share": 0.0853,
+     "wilson95": [
+      0.0483,
+      0.1462
+     ],
+     "median_events": 0,
+     "max_events": 4,
+     "not_process_creation": 0,
+     "syntax_error": 0,
+     "cannot_run": 0
+    },
+    "table": [
+     [
+      10,
+      5
+     ],
+     [
+      11,
+      118
+     ]
+    ],
+    "fisher_p": 0.0
+   },
+   "reference": {
+    "rules": 66,
+    "ran": 66,
+    "fires": 3,
+    "share": 0.0455,
+    "wilson95": [
+     0.0156,
+     0.1253
+    ],
+    "median_events": 0.0,
+    "max_events": 44,
+    "not_process_creation": 0,
+    "syntax_error": 0,
+    "cannot_run": 0
+   },
+   "per_run": {
+    "20261111_1403_set1_v3a qwen2.5-coder:14b v3a": {
+     "all": {
+      "rules": 36,
+      "ran": 36,
+      "fires": 6,
+      "share": 0.1667,
+      "wilson95": [
+       0.0787,
+       0.3189
+      ],
+      "median_events": 0.0,
+      "max_events": 2,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 19,
+      "ran": 19,
+      "fires": 2,
+      "share": 0.1053,
+      "wilson95": [
+       0.0294,
+       0.3139
+      ],
+      "median_events": 0,
+      "max_events": 1,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    },
+    "20261111_1403_set1_v3a qwen2.5-coder:7b v3a": {
+     "all": {
+      "rules": 36,
+      "ran": 36,
+      "fires": 3,
+      "share": 0.0833,
+      "wilson95": [
+       0.0287,
+       0.2183
+      ],
+      "median_events": 0.0,
+      "max_events": 1,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 16,
+      "ran": 16,
+      "fires": 0,
+      "share": 0.0,
+      "wilson95": [
+       0.0,
+       0.1936
+      ],
+      "median_events": 0.0,
+      "max_events": 0,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    },
+    "20261111_1413_set1_v3b qwen2.5-coder:14b v3b": {
+     "all": {
+      "rules": 36,
+      "ran": 36,
+      "fires": 9,
+      "share": 0.25,
+      "wilson95": [
+       0.1375,
+       0.4107
+      ],
+      "median_events": 0.0,
+      "max_events": 4,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 21,
+      "ran": 21,
+      "fires": 3,
+      "share": 0.1429,
+      "wilson95": [
+       0.0498,
+       0.3464
+      ],
+      "median_events": 0,
+      "max_events": 4,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    },
+    "20261111_1413_set1_v3b qwen2.5-coder:7b v3b": {
+     "all": {
+      "rules": 36,
+      "ran": 36,
+      "fires": 3,
+      "share": 0.0833,
+      "wilson95": [
+       0.0287,
+       0.2183
+      ],
+      "median_events": 0.0,
+      "max_events": 4,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 15,
+      "ran": 15,
+      "fires": 0,
+      "share": 0.0,
+      "wilson95": [
+       0.0,
+       0.2039
+      ],
+      "median_events": 0,
+      "max_events": 0,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    }
+   }
+  }
+ },
+ "set": 1,
+ "runs": [
+  "20261111_1403_set1_v3a",
+  "20261111_1413_set1_v3b"
+ ],
+ "exposure": {
+  "T1003.001": {
+   "program": "procdump.exe",
+   "baseline_events": 0,
+   "rules": 12,
+   "fire": 0,
+   "pass_rules": 0,
+   "pass_fire": 0
+  },
+  "T1033": {
+   "program": "whoami.exe",
+   "baseline_events": 1,
+   "rules": 12,
+   "fire": 0,
+   "pass_rules": 12,
+   "pass_fire": 0
+  },
+  "T1047": {
+   "program": "wmic.exe",
+   "baseline_events": 0,
+   "rules": 12,
+   "fire": 0,
+   "pass_rules": 9,
+   "pass_fire": 0
+  },
+  "T1053.005": {
+   "program": "schtasks.exe",
+   "baseline_events": 48,
+   "rules": 12,
+   "fire": 6,
+   "pass_rules": 3,
+   "pass_fire": 2
+  },
+  "T1059.001": {
+   "program": "powershell.exe",
+   "baseline_events": 12,
+   "rules": 12,
+   "fire": 0,
+   "pass_rules": 0,
+   "pass_fire": 0
+  },
+  "T1105": {
+   "program": "certutil.exe",
+   "baseline_events": 0,
+   "rules": 12,
+   "fire": 0,
+   "pass_rules": 12,
+   "pass_fire": 0
+  },
+  "T1136.001": {
+   "program": "net.exe",
+   "baseline_events": 22,
+   "rules": 12,
+   "fire": 0,
+   "pass_rules": 0,
+   "pass_fire": 0
+  },
+  "T1197": {
+   "program": "bitsadmin.exe",
+   "baseline_events": 0,
+   "rules": 12,
+   "fire": 0,
+   "pass_rules": 5,
+   "pass_fire": 0
+  },
+  "T1218.005": {
+   "program": "mshta.exe",
+   "baseline_events": 0,
+   "rules": 12,
+   "fire": 0,
+   "pass_rules": 12,
+   "pass_fire": 0
+  },
+  "T1218.010": {
+   "program": "regsvr32.exe",
+   "baseline_events": 93,
+   "rules": 12,
+   "fire": 0,
+   "pass_rules": 12,
+   "pass_fire": 0
+  },
+  "T1218.011": {
+   "program": "rundll32.exe",
+   "baseline_events": 74,
+   "rules": 12,
+   "fire": 3,
+   "pass_rules": 6,
+   "pass_fire": 3
+  },
+  "T1547.001": {
+   "program": "reg.exe",
+   "baseline_events": 53,
+   "rules": 12,
+   "fire": 12,
+   "pass_rules": 0,
+   "pass_fire": 0
+  }
+ }
+}

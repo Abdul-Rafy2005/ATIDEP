@@ -1201,3 +1201,48 @@ Source: https://github.com/avast/avast-ctu-cape-dataset (MIT licence, paper arXi
   - Many Emotet, Ursnif and Qakbot strings are dropped file names. They worked across the test period of this dataset only.
   - The LSTM sees only the order of events kept in the reduced report, not real timing.
   - One development run. The plan's "yes" is for this dataset only.
+
+### 2026-12-13: Task 62 - False positives on real benign Windows logs (evtx-baseline)
+- Status: DONE
+- Data (download approved in chat): NextronSystems/evtx-baseline v0.8.5 (Apache 2.0), win10-client.tgz (70,844,052 bytes) and win11-client-2023.tgz (169,460,461 bytes), SHA-256 in data/external/evtx_baseline/SHA256.txt (git-ignored). Clean Windows VMs with Sysmon and normal software installs and use.
+- Conversion: 4,538 Sysmon process starts (win10 2,215 over about 1 hour, win11 2,323 over about 3 hours; about 3,000 distinct command lines). Both Sysmon logs had stale file headers (copied before Windows last wrote them), so Windows returned no events. The converter fixes the header on a temporary copy only (records untouched, refuses any gap) and writes what it changed to data/benign_fp/events.json.
+- Plans frozen and committed before each run: data/benign_fp/PLAN.md (run 1, commit 4c64608), data/benign_fp/PLAN_run2.md (run 2, commit 24ea4b2).
+- Files created: tools/download_evtx_baseline.py, tools/convert_evtx_baseline.py, tools/eval_benign_fp.py, tests/test_benign_fp.py (12 tests), data/benign_fp/ (PLAN.md, PLAN_run2.md, events.json), results/benign_fp/run1/ (results.json, rules.csv, summary.md, exposure.json added after the run), results/benign_fp/run2/
+
+Run 1, Set 3 model rules (5 runs, 360 rules; qwen2.5-coder 7b and 14b, Q4_K_M, prompts v1, v3a, v3b, temperature 0.2, 3 repeats, 2026-11-11):
+- 0 of 358 runnable rules fire (Wilson 95% 0 to 1.1%); gate PASS 0 of 306.
+- Low power, found after the run: only 2 of 20 Set 3 programs run in the baseline (chrome.exe 304, firefox.exe 32) and every model rule names its program. The 36 browser rules (all PASS) stayed quiet; the other 322 were quiet because their program never ran.
+
+Run 2, Set 1 round 3 model rules (prompts v3a and v3b, both models, 144 rules; development-set rules, never tuned on this baseline). 7 of 12 programs run in the baseline (schtasks 48, regsvr32 93, rundll32 74, reg 53, net 22, powershell 12, whoami 1):
+
+| Group | Rules | Fire on benign | Share (Wilson 95%) |
+|---|---|---|---|
+| Gate PASS | 71 | 5 | 0.070 (0.030 to 0.154) |
+| Gate rejected (MISSED_SHOWN, NOISY, TOO_NARROW) | 73 | 16 | 0.219 (0.140 to 0.327) |
+| Gate NOISY only | 15 | 10 | 0.667 |
+| SigmaHQ reference (tuned on this data by SigmaHQ CI) | 66 | 3 | 0.045 (0.016 to 0.125) |
+
+- Q2: PASS fires less often than rejected, Fisher two-sided p = 0.017. Q3: NOISY on the one synthetic near-miss line goes with firing on real benign events (10 of 15 vs 11 of 129), p = 9.3e-7.
+- Per run (rules fire / PASS fire): 14b v3a 6 / 2, 7b v3a 3 / 0, 14b v3b 9 / 3, 7b v3b 3 / 0.
+- Of the 33 PASS rules whose program runs in the baseline, 5 fire. All 12 reg.exe (T1547.001) rules fire, none of them PASS.
+- Hand check of the 5 PASS rules that fire: 2 (schtasks /create /tr Temp\) matched TeamViewer's installer creating a SYSTEM logon task under RollbackTemp\: true behaviour, benign intent, but "Temp\" matched by accident. 3 (rundll32 with ".sys" and "Run") matched Avira MSI custom actions: unrelated process, accidental substrings ("Run" is inside "rundll32", ".Sys" inside "SystrayCustomActions").
+- SigmaHQ rules that fire: reg add Run key for Discord (1), net stop TeamViewer (44), sc create Dropbox service (6). All true behaviour, benign intent.
+
+| Check | EXPECTED | ACTUAL | Result |
+|---|---|---|---|
+| Downloads have the expected byte sizes | 70,844,052 and 169,460,461 | same | PASS |
+| Bulk matcher equals the gate's rule_matches per event | equal | equal (test, Set 3 reference rules) | PASS |
+| Recomputed gate verdicts equal the runs' own results.csv | 0 differ | 0 of 360 (run 1), 0 of 144 (run 2) | PASS |
+| Plan committed before each run | yes | 4c64608, 24ea4b2 | PASS |
+| Event file hash checked before scoring | refused if changed | yes (test) | PASS |
+| Header repair only on a copy, refuses gaps | yes | yes (tests) | PASS |
+| Full test suite | all pass | 855 passed | PASS |
+
+- WARN lines:
+  - Run 1 says little about Set 3 rules: 18 of 20 programs never run in the baseline. Run 2 was added after seeing this; it had its own plan written before scoring, but the choice to run it was made after run 1.
+  - Run 2 rules are development-set rules (prompts chosen on Set 1). The FP rate is new evidence, not a final-test number.
+  - Two VMs, about 4 hours of activity, mostly software installs. Not a workplace network; the rates are for this data only.
+  - SigmaHQ CI checks its rules against these same baselines, so the reference rate is biased low. Even so 3 of 66 fire, maybe because our pinned rule versions are older than the CI checks.
+  - Q2 compares rules for the same techniques, but rejected rules include NOISY ones, which fired on a near-miss by definition; Q2 and Q3 overlap.
+  - The pySigma SQLite backend already ignores ASCII case for plain values, so the NOCASE count equals the main count in both runs.
+  - The plan's first draft said 300 Set 3 rules; the real count is 360 (the v1 run has both models). Fixed in the plan before scoring.
