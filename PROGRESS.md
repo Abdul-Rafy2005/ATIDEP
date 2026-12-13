@@ -1246,3 +1246,41 @@ Run 2, Set 1 round 3 model rules (prompts v3a and v3b, both models, 144 rules; d
   - Q2 compares rules for the same techniques, but rejected rules include NOISY ones, which fired on a near-miss by definition; Q2 and Q3 overlap.
   - The pySigma SQLite backend already ignores ASCII case for plain values, so the NOCASE count equals the main count in both runs.
   - The plan's first draft said 300 Set 3 rules; the real count is 360 (the v1 run has both models). Fixed in the plan before scoring.
+
+### 2026-12-13: Task 63 - False positives of registry, file and network rules on real benign logs
+- Status: DONE
+- Data: the same evtx-baseline downloads as Task 62 (no new download). tools/convert_evtx_baseline_events.py converts Sysmon ids 3, 11, 12, 13, 14 (header repaired on a temporary copy, as in Task 62): 965,512 registry, 232,824 file, 7,271 network events. SHA-256 in data/benign_fp/events_e.json.
+- Plan frozen and committed before scoring: data/benign_fp/PLAN_run3.md (commit c2b38d6). Each rule runs on the events its logsource category names (registry_set id 13: 391,500; registry_add id 12 CreateKey: 562,341; registry_event: 965,512; file_event: 232,824; network_connection: 7,271).
+- Rules: rules_final of the four 2026-11-26 event-type runs (qwen2.5-coder 14b and 7b, Q4_K_M, prompts registry_v1, registry_v2, file_v1, network_v1, one repeat, 8 techniques each; 64 rules, 62 runnable, 2 syntax errors) and the 14 E1 SigmaHQ rules.
+- Files created: tools/convert_evtx_baseline_events.py, tools/eval_benign_fp_events.py, tests/test_benign_fp_events.py (7 tests), data/benign_fp/PLAN_run3.md, data/benign_fp/events_e.json, results/benign_fp/run3/ (results.json, rules.csv, summary.md)
+
+| Group | Rules | Fire on benign | Share (Wilson 95%) |
+|---|---|---|---|
+| Gate PASS | 17 | 3 | 0.176 (0.062 to 0.410) |
+| Gate rejected (MISSED_SHOWN, NOISY, TOO_NARROW) | 45 | 15 | 0.333 (0.214 to 0.479) |
+| Gate NOISY only | 11 | 7 | 0.636 |
+| SigmaHQ E1 reference (tuned on this data) | 14 | 0 | 0.000 (0 to 0.215) |
+
+- Per type (fire / run): registry 9 / 32 (PASS 3 / 15), file 6 / 14 (no PASS rules), network 3 / 16 (PASS 0 / 2).
+- Q2: PASS 3 of 17 vs rejected 15 of 45, Fisher p = 0.35. Not enough rules to tell; the plan said so before the run. Q3: NOISY 7 of 11 vs other 11 of 51, p = 0.0097, the same direction as Task 62.
+- Hand check of all 18 rules that fire:
+  - Unrelated, 7: four NOISY rules "TargetObject contains 'Run'" (76,417 events each: W32Time ...\RunTime, LastRunVersion); three PASS rules for T1562.004 that only ask for DWORD 0 under the firewall policy key and match the firewall service writing its normal settings (DisableNotifications = 0 does not turn the firewall off).
+  - True behaviour, benign intent, 11: COM InprocServer32 registration by installers (Dropbox, Office, Avira), PowerShell's own __PSScriptPolicyTest_*.ps1 in Temp, updaters dropping .exe or .zip in Temp, installers running from Temp making DNS and TCP connections.
+- First attempt crashed after scoring and before writing anything (a category with 0 events, registry_rename, made an empty table). No numbers were seen. Fixed, test added, run again.
+
+| Check | EXPECTED | ACTUAL | Result |
+|---|---|---|---|
+| Bulk count equals the E1 gate path (event_match) on all 14 reference rules | equal | equal (test) | PASS |
+| Bulk count equals the FYP-I gate path (runner) where it can run | equal | equal (test; it has no REGEXP) | PASS |
+| Rules routed by logsource category | as planned | as planned (test) | PASS |
+| Recomputed verdicts equal the runs' results.csv | 0 differ | 0 of 64 | PASS |
+| Plan committed before scoring | yes | c2b38d6 | PASS |
+| Full test suite | all pass | 862 passed | PASS |
+
+- WARN lines:
+  - 17 PASS rules, none for file events, one repeat per run: Q2 cannot separate PASS from rejected here.
+  - The three PASS rules that fire are the same T1562.004 idea in three runs, so they are not three independent mistakes.
+  - The registry and file event rules come from early prompts (registry_v1, registry_v2, file_v1, network_v1), never tuned or frozen like the process prompts.
+  - The E1 SigmaHQ rules fire 0 times, but SigmaHQ CI checks rules against these baselines, so this says little.
+  - Event counts are dominated by software installs on two VMs; registry volume (965,512 events in about 4 hours) is far higher than on a normal workstation.
+  - validator/runner.py (the FYP-I gate, used for these runs) has no REGEXP function, so a model rule with |re would crash its gate. None of these 64 rules uses one.

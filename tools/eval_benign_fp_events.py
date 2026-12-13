@@ -94,8 +94,18 @@ class Tables:
         if key not in self.cache:
             kind, keep = CATEGORIES[cat]
             evs = [e for e in self.events[kind] if keep(e)]
-            self.cache[key] = (B.build_table(evs, nocase=(count == "nocase")), kind, len(evs))
+            if evs:
+                con = B.build_table(evs, nocase=(count == "nocase"))
+            else:  # no events of this category: same columns, no rows, so rules still run
+                cols = {k for e in self.events[kind] for k in e} or {"Image", "host"}
+                con = B.build_table([{c: "" for c in cols}], nocase=(count == "nocase"))
+                con.execute("DELETE FROM logs")
+            self.cache[key] = (con, kind, len(evs))
         return self.cache[key]
+
+    def count(self, cat):
+        kind, keep = CATEGORIES[cat]
+        return sum(1 for e in self.events[kind] if keep(e))
 
 
 def run_rule(rule_text, tables):
@@ -258,7 +268,7 @@ def main(argv=None):
     events = {k: load_kind(k) for k in ("process", "registry", "file", "network")}
     tables = Tables(events)
     res = evaluate(tables, model_rules(), reference_rules(), lambda s, t, x: score_rule(s, t, x).verdict)
-    res["events_per_category"] = {c: tables.get(c, "main")[2] for c in CATEGORIES}
+    res["events_per_category"] = {c: tables.count(c) for c in CATEGORIES}
     write(res, args.out)
     for count in ("main", "nocase"):
         g = res["groups"][count]

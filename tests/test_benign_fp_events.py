@@ -65,6 +65,15 @@ def test_routing_by_category():
     assert E.run_rule("title: x\nnot a rule", t)["status"] == "syntax_error"
 
 
+def test_category_with_no_events_runs_and_counts_zero():
+    evs = {"process": [], "file": [], "network": [], "registry": [
+        {"EventID": 13, "EventType": "SetValue", "TargetObject": "HKLM\\X\\Run", "Image": "a.exe", "host": "h"}]}
+    t = E.Tables(evs)
+    r = E.run_rule(_rule("registry_rename", "  selection:\n    TargetObject|endswith: '\\Run'"), t)
+    assert r["status"] == "ok" and r["main"]["events"] == 0 and r["events_in_category"] == 0
+    assert t.count("registry_rename") == 0 and t.count("registry_set") == 1
+
+
 def test_network_port_compares_as_text():
     evs = {"process": [], "file": [], "registry": [], "network": [
         {"EventID": 3, "Image": "C:\\a.exe", "DestinationPort": "443", "DestinationHostname": "x", "Initiated": "true", "host": "h"}]}

@@ -1,0 +1,3522 @@
+{
+ "model_rules": [
+  {
+   "run": "20261126_1153_registry_v1",
+   "set": "registry",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "registry_v1",
+   "technique": "T1037.001-reg",
+   "file": "results\\runs\\20261126_1153_registry_v1\\rules_final\\qwen2.5-coder_14b\\T1037.001-reg.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1153_registry_v1",
+   "set": "registry",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "registry_v1",
+   "technique": "T1112-reg",
+   "file": "results\\runs\\20261126_1153_registry_v1\\rules_final\\qwen2.5-coder_14b\\T1112-reg.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1153_registry_v1",
+   "set": "registry",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "registry_v1",
+   "technique": "T1546.001-reg",
+   "file": "results\\runs\\20261126_1153_registry_v1\\rules_final\\qwen2.5-coder_14b\\T1546.001-reg.yml",
+   "verdict": "NOISY",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1153_registry_v1",
+   "set": "registry",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "registry_v1",
+   "technique": "T1546.015-reg",
+   "file": "results\\runs\\20261126_1153_registry_v1\\rules_final\\qwen2.5-coder_14b\\T1546.015-reg.yml",
+   "verdict": "MISSED_SHOWN",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1153_registry_v1",
+   "set": "registry",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "registry_v1",
+   "technique": "T1547.001-reg",
+   "file": "results\\runs\\20261126_1153_registry_v1\\rules_final\\qwen2.5-coder_14b\\T1547.001-reg.yml",
+   "verdict": "NOISY",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 76417,
+    "distinct": 69963,
+    "examples": [
+     {
+      "image": "C:\\Windows\\system32\\lsass.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\RunTime\\SecureTimeConfidence",
+      "count": 104
+     },
+     {
+      "image": "C:\\Windows\\system32\\lsass.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\RunTime\\SecureTimeTickCount",
+      "count": 104
+     },
+     {
+      "image": "C:\\Windows\\uus\\AMD64\\MoUsoCoreWorker.exe",
+      "target": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\LastRunVersion",
+      "count": 20
+     },
+     {
+      "image": "C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe",
+      "target": "HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\\Common\\ClientTelemetry\\RulesMetadata\\officeclicktorun.exe\\ULSMonitor\\ULSCategoriesSeverities",
+      "count": 18
+     },
+     {
+      "image": "C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe",
+      "target": "HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\\Common\\ClientTelemetry\\RulesMetadata\\officeclicktorun.exe\\ULSMonitor\\ULSTagIds0",
+      "count": 18
+     }
+    ]
+   },
+   "nocase": {
+    "events": 76417,
+    "distinct": 69963,
+    "examples": [
+     {
+      "image": "C:\\Windows\\system32\\lsass.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\RunTime\\SecureTimeConfidence",
+      "count": 104
+     },
+     {
+      "image": "C:\\Windows\\system32\\lsass.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\RunTime\\SecureTimeTickCount",
+      "count": 104
+     },
+     {
+      "image": "C:\\Windows\\uus\\AMD64\\MoUsoCoreWorker.exe",
+      "target": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\LastRunVersion",
+      "count": 20
+     },
+     {
+      "image": "C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe",
+      "target": "HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\\Common\\ClientTelemetry\\RulesMetadata\\officeclicktorun.exe\\ULSMonitor\\ULSCategoriesSeverities",
+      "count": 18
+     },
+     {
+      "image": "C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe",
+      "target": "HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\\Common\\ClientTelemetry\\RulesMetadata\\officeclicktorun.exe\\ULSMonitor\\ULSTagIds0",
+      "count": 18
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261126_1153_registry_v1",
+   "set": "registry",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "registry_v1",
+   "technique": "T1562.001-reg",
+   "file": "results\\runs\\20261126_1153_registry_v1\\rules_final\\qwen2.5-coder_14b\\T1562.001-reg.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1153_registry_v1",
+   "set": "registry",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "registry_v1",
+   "technique": "T1562.004-reg",
+   "file": "results\\runs\\20261126_1153_registry_v1\\rules_final\\qwen2.5-coder_14b\\T1562.004-reg.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 12,
+    "distinct": 6,
+    "examples": [
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\DomainProfile\\DisableNotifications",
+      "count": 2
+     },
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\DomainProfile\\DoNotAllowExceptions",
+      "count": 2
+     },
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\PublicProfile\\DisableNotifications",
+      "count": 2
+     },
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\PublicProfile\\DoNotAllowExceptions",
+      "count": 2
+     },
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\StandardProfile\\DisableNotifications",
+      "count": 2
+     }
+    ]
+   },
+   "nocase": {
+    "events": 12,
+    "distinct": 6,
+    "examples": [
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\DomainProfile\\DisableNotifications",
+      "count": 2
+     },
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\DomainProfile\\DoNotAllowExceptions",
+      "count": 2
+     },
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\PublicProfile\\DisableNotifications",
+      "count": 2
+     },
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\PublicProfile\\DoNotAllowExceptions",
+      "count": 2
+     },
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\StandardProfile\\DisableNotifications",
+      "count": 2
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261126_1153_registry_v1",
+   "set": "registry",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "registry_v1",
+   "technique": "T1574.011-reg",
+   "file": "results\\runs\\20261126_1153_registry_v1\\rules_final\\qwen2.5-coder_14b\\T1574.011-reg.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1153_registry_v1",
+   "set": "registry",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "registry_v1",
+   "technique": "T1037.001-reg",
+   "file": "results\\runs\\20261126_1153_registry_v1\\rules_final\\qwen2.5-coder_7b\\T1037.001-reg.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1153_registry_v1",
+   "set": "registry",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "registry_v1",
+   "technique": "T1112-reg",
+   "file": "results\\runs\\20261126_1153_registry_v1\\rules_final\\qwen2.5-coder_7b\\T1112-reg.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1153_registry_v1",
+   "set": "registry",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "registry_v1",
+   "technique": "T1546.001-reg",
+   "file": "results\\runs\\20261126_1153_registry_v1\\rules_final\\qwen2.5-coder_7b\\T1546.001-reg.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1153_registry_v1",
+   "set": "registry",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "registry_v1",
+   "technique": "T1546.015-reg",
+   "file": "results\\runs\\20261126_1153_registry_v1\\rules_final\\qwen2.5-coder_7b\\T1546.015-reg.yml",
+   "verdict": "NOISY",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1153_registry_v1",
+   "set": "registry",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "registry_v1",
+   "technique": "T1547.001-reg",
+   "file": "results\\runs\\20261126_1153_registry_v1\\rules_final\\qwen2.5-coder_7b\\T1547.001-reg.yml",
+   "verdict": "NOISY",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 76417,
+    "distinct": 69963,
+    "examples": [
+     {
+      "image": "C:\\Windows\\system32\\lsass.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\RunTime\\SecureTimeConfidence",
+      "count": 104
+     },
+     {
+      "image": "C:\\Windows\\system32\\lsass.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\RunTime\\SecureTimeTickCount",
+      "count": 104
+     },
+     {
+      "image": "C:\\Windows\\uus\\AMD64\\MoUsoCoreWorker.exe",
+      "target": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\LastRunVersion",
+      "count": 20
+     },
+     {
+      "image": "C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe",
+      "target": "HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\\Common\\ClientTelemetry\\RulesMetadata\\officeclicktorun.exe\\ULSMonitor\\ULSCategoriesSeverities",
+      "count": 18
+     },
+     {
+      "image": "C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe",
+      "target": "HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\\Common\\ClientTelemetry\\RulesMetadata\\officeclicktorun.exe\\ULSMonitor\\ULSTagIds0",
+      "count": 18
+     }
+    ]
+   },
+   "nocase": {
+    "events": 76417,
+    "distinct": 69963,
+    "examples": [
+     {
+      "image": "C:\\Windows\\system32\\lsass.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\RunTime\\SecureTimeConfidence",
+      "count": 104
+     },
+     {
+      "image": "C:\\Windows\\system32\\lsass.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\RunTime\\SecureTimeTickCount",
+      "count": 104
+     },
+     {
+      "image": "C:\\Windows\\uus\\AMD64\\MoUsoCoreWorker.exe",
+      "target": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\LastRunVersion",
+      "count": 20
+     },
+     {
+      "image": "C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe",
+      "target": "HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\\Common\\ClientTelemetry\\RulesMetadata\\officeclicktorun.exe\\ULSMonitor\\ULSCategoriesSeverities",
+      "count": 18
+     },
+     {
+      "image": "C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe",
+      "target": "HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\\Common\\ClientTelemetry\\RulesMetadata\\officeclicktorun.exe\\ULSMonitor\\ULSTagIds0",
+      "count": 18
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261126_1153_registry_v1",
+   "set": "registry",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "registry_v1",
+   "technique": "T1562.001-reg",
+   "file": "results\\runs\\20261126_1153_registry_v1\\rules_final\\qwen2.5-coder_7b\\T1562.001-reg.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1153_registry_v1",
+   "set": "registry",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "registry_v1",
+   "technique": "T1562.004-reg",
+   "file": "results\\runs\\20261126_1153_registry_v1\\rules_final\\qwen2.5-coder_7b\\T1562.004-reg.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1153_registry_v1",
+   "set": "registry",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "registry_v1",
+   "technique": "T1574.011-reg",
+   "file": "results\\runs\\20261126_1153_registry_v1\\rules_final\\qwen2.5-coder_7b\\T1574.011-reg.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1159_registry_registry_v2",
+   "set": "registry",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "registry_v2",
+   "technique": "T1037.001-reg",
+   "file": "results\\runs\\20261126_1159_registry_registry_v2\\rules_final\\qwen2.5-coder_14b\\T1037.001-reg.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1159_registry_registry_v2",
+   "set": "registry",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "registry_v2",
+   "technique": "T1112-reg",
+   "file": "results\\runs\\20261126_1159_registry_registry_v2\\rules_final\\qwen2.5-coder_14b\\T1112-reg.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1159_registry_registry_v2",
+   "set": "registry",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "registry_v2",
+   "technique": "T1546.001-reg",
+   "file": "results\\runs\\20261126_1159_registry_registry_v2\\rules_final\\qwen2.5-coder_14b\\T1546.001-reg.yml",
+   "verdict": "NOISY",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1159_registry_registry_v2",
+   "set": "registry",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "registry_v2",
+   "technique": "T1546.015-reg",
+   "file": "results\\runs\\20261126_1159_registry_registry_v2\\rules_final\\qwen2.5-coder_14b\\T1546.015-reg.yml",
+   "verdict": "NOISY",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 1338,
+    "distinct": 1338,
+    "examples": [
+     {
+      "image": "C:\\Program Files (x86)\\Avira\\Antivirus\\avguard.exe",
+      "target": "HKLM\\SOFTWARE\\WOW6432Node\\Avira\\Antivirus\\Overwrite_Keys\\HKEY_LOCAL_MACHINE\\Software\\Classes\\CLSID\\{42aedc87-2188-41fd-b9a3-0c966feabec1}\\InProcServer32\\(Default)\\UseAsDefault",
+      "count": 1
+     },
+     {
+      "image": "C:\\Program Files (x86)\\Avira\\Antivirus\\avguard.exe",
+      "target": "HKLM\\SOFTWARE\\WOW6432Node\\Avira\\Antivirus\\Overwrite_Keys\\HKEY_LOCAL_MACHINE\\Software\\Classes\\CLSID\\{F3130CDB-AA52-4C3A-AB32-85FFC23AF9C1}\\InProcServer32\\(Default)\\UseAsDefault",
+      "count": 1
+     },
+     {
+      "image": "C:\\Program Files (x86)\\Avira\\Antivirus\\avguard.exe",
+      "target": "HKLM\\SOFTWARE\\WOW6432Node\\Avira\\Antivirus\\Overwrite_Keys\\HKEY_USERS\\S-1-5-18\\SOFTWARE\\Classes\\CLSID\\{42aedc87-2188-41fd-b9a3-0c966feabec1}\\InProcServer32\\(Default)\\NotExists",
+      "count": 1
+     },
+     {
+      "image": "C:\\Program Files (x86)\\Avira\\Antivirus\\avguard.exe",
+      "target": "HKLM\\SOFTWARE\\WOW6432Node\\Avira\\Antivirus\\Overwrite_Keys\\HKEY_USERS\\S-1-5-18\\SOFTWARE\\Classes\\CLSID\\{F3130CDB-AA52-4C3A-AB32-85FFC23AF9C1}\\InProcServer32\\(Default)\\NotExists",
+      "count": 1
+     },
+     {
+      "image": "C:\\Program Files (x86)\\Avira\\Antivirus\\avguard.exe",
+      "target": "HKLM\\SOFTWARE\\WOW6432Node\\Avira\\Antivirus\\Overwrite_Keys\\HKEY_USERS\\S-1-5-19\\SOFTWARE\\Classes\\CLSID\\{42aedc87-2188-41fd-b9a3-0c966feabec1}\\InProcServer32\\(Default)\\NotExists",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 1338,
+    "distinct": 1338,
+    "examples": [
+     {
+      "image": "C:\\Program Files (x86)\\Avira\\Antivirus\\avguard.exe",
+      "target": "HKLM\\SOFTWARE\\WOW6432Node\\Avira\\Antivirus\\Overwrite_Keys\\HKEY_LOCAL_MACHINE\\Software\\Classes\\CLSID\\{42aedc87-2188-41fd-b9a3-0c966feabec1}\\InProcServer32\\(Default)\\UseAsDefault",
+      "count": 1
+     },
+     {
+      "image": "C:\\Program Files (x86)\\Avira\\Antivirus\\avguard.exe",
+      "target": "HKLM\\SOFTWARE\\WOW6432Node\\Avira\\Antivirus\\Overwrite_Keys\\HKEY_LOCAL_MACHINE\\Software\\Classes\\CLSID\\{F3130CDB-AA52-4C3A-AB32-85FFC23AF9C1}\\InProcServer32\\(Default)\\UseAsDefault",
+      "count": 1
+     },
+     {
+      "image": "C:\\Program Files (x86)\\Avira\\Antivirus\\avguard.exe",
+      "target": "HKLM\\SOFTWARE\\WOW6432Node\\Avira\\Antivirus\\Overwrite_Keys\\HKEY_USERS\\S-1-5-18\\SOFTWARE\\Classes\\CLSID\\{42aedc87-2188-41fd-b9a3-0c966feabec1}\\InProcServer32\\(Default)\\NotExists",
+      "count": 1
+     },
+     {
+      "image": "C:\\Program Files (x86)\\Avira\\Antivirus\\avguard.exe",
+      "target": "HKLM\\SOFTWARE\\WOW6432Node\\Avira\\Antivirus\\Overwrite_Keys\\HKEY_USERS\\S-1-5-18\\SOFTWARE\\Classes\\CLSID\\{F3130CDB-AA52-4C3A-AB32-85FFC23AF9C1}\\InProcServer32\\(Default)\\NotExists",
+      "count": 1
+     },
+     {
+      "image": "C:\\Program Files (x86)\\Avira\\Antivirus\\avguard.exe",
+      "target": "HKLM\\SOFTWARE\\WOW6432Node\\Avira\\Antivirus\\Overwrite_Keys\\HKEY_USERS\\S-1-5-19\\SOFTWARE\\Classes\\CLSID\\{42aedc87-2188-41fd-b9a3-0c966feabec1}\\InProcServer32\\(Default)\\NotExists",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261126_1159_registry_registry_v2",
+   "set": "registry",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "registry_v2",
+   "technique": "T1547.001-reg",
+   "file": "results\\runs\\20261126_1159_registry_registry_v2\\rules_final\\qwen2.5-coder_14b\\T1547.001-reg.yml",
+   "verdict": "NOISY",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 76417,
+    "distinct": 69963,
+    "examples": [
+     {
+      "image": "C:\\Windows\\system32\\lsass.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\RunTime\\SecureTimeConfidence",
+      "count": 104
+     },
+     {
+      "image": "C:\\Windows\\system32\\lsass.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\RunTime\\SecureTimeTickCount",
+      "count": 104
+     },
+     {
+      "image": "C:\\Windows\\uus\\AMD64\\MoUsoCoreWorker.exe",
+      "target": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\LastRunVersion",
+      "count": 20
+     },
+     {
+      "image": "C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe",
+      "target": "HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\\Common\\ClientTelemetry\\RulesMetadata\\officeclicktorun.exe\\ULSMonitor\\ULSCategoriesSeverities",
+      "count": 18
+     },
+     {
+      "image": "C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe",
+      "target": "HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\\Common\\ClientTelemetry\\RulesMetadata\\officeclicktorun.exe\\ULSMonitor\\ULSTagIds0",
+      "count": 18
+     }
+    ]
+   },
+   "nocase": {
+    "events": 76417,
+    "distinct": 69963,
+    "examples": [
+     {
+      "image": "C:\\Windows\\system32\\lsass.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\RunTime\\SecureTimeConfidence",
+      "count": 104
+     },
+     {
+      "image": "C:\\Windows\\system32\\lsass.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\RunTime\\SecureTimeTickCount",
+      "count": 104
+     },
+     {
+      "image": "C:\\Windows\\uus\\AMD64\\MoUsoCoreWorker.exe",
+      "target": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\LastRunVersion",
+      "count": 20
+     },
+     {
+      "image": "C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe",
+      "target": "HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\\Common\\ClientTelemetry\\RulesMetadata\\officeclicktorun.exe\\ULSMonitor\\ULSCategoriesSeverities",
+      "count": 18
+     },
+     {
+      "image": "C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe",
+      "target": "HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\\Common\\ClientTelemetry\\RulesMetadata\\officeclicktorun.exe\\ULSMonitor\\ULSTagIds0",
+      "count": 18
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261126_1159_registry_registry_v2",
+   "set": "registry",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "registry_v2",
+   "technique": "T1562.001-reg",
+   "file": "results\\runs\\20261126_1159_registry_registry_v2\\rules_final\\qwen2.5-coder_14b\\T1562.001-reg.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1159_registry_registry_v2",
+   "set": "registry",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "registry_v2",
+   "technique": "T1562.004-reg",
+   "file": "results\\runs\\20261126_1159_registry_registry_v2\\rules_final\\qwen2.5-coder_14b\\T1562.004-reg.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 12,
+    "distinct": 6,
+    "examples": [
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\DomainProfile\\DisableNotifications",
+      "count": 2
+     },
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\DomainProfile\\DoNotAllowExceptions",
+      "count": 2
+     },
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\PublicProfile\\DisableNotifications",
+      "count": 2
+     },
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\PublicProfile\\DoNotAllowExceptions",
+      "count": 2
+     },
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\StandardProfile\\DisableNotifications",
+      "count": 2
+     }
+    ]
+   },
+   "nocase": {
+    "events": 12,
+    "distinct": 6,
+    "examples": [
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\DomainProfile\\DisableNotifications",
+      "count": 2
+     },
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\DomainProfile\\DoNotAllowExceptions",
+      "count": 2
+     },
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\PublicProfile\\DisableNotifications",
+      "count": 2
+     },
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\PublicProfile\\DoNotAllowExceptions",
+      "count": 2
+     },
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\StandardProfile\\DisableNotifications",
+      "count": 2
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261126_1159_registry_registry_v2",
+   "set": "registry",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "registry_v2",
+   "technique": "T1574.011-reg",
+   "file": "results\\runs\\20261126_1159_registry_registry_v2\\rules_final\\qwen2.5-coder_14b\\T1574.011-reg.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1159_registry_registry_v2",
+   "set": "registry",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "registry_v2",
+   "technique": "T1037.001-reg",
+   "file": "results\\runs\\20261126_1159_registry_registry_v2\\rules_final\\qwen2.5-coder_7b\\T1037.001-reg.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1159_registry_registry_v2",
+   "set": "registry",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "registry_v2",
+   "technique": "T1112-reg",
+   "file": "results\\runs\\20261126_1159_registry_registry_v2\\rules_final\\qwen2.5-coder_7b\\T1112-reg.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1159_registry_registry_v2",
+   "set": "registry",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "registry_v2",
+   "technique": "T1546.001-reg",
+   "file": "results\\runs\\20261126_1159_registry_registry_v2\\rules_final\\qwen2.5-coder_7b\\T1546.001-reg.yml",
+   "verdict": "NOISY",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1159_registry_registry_v2",
+   "set": "registry",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "registry_v2",
+   "technique": "T1546.015-reg",
+   "file": "results\\runs\\20261126_1159_registry_registry_v2\\rules_final\\qwen2.5-coder_7b\\T1546.015-reg.yml",
+   "verdict": "NOISY",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 6467,
+    "distinct": 5908,
+    "examples": [
+     {
+      "image": "C:\\Program Files (x86)\\Dropbox\\Update\\DropboxUpdate.exe",
+      "target": "HKCR\\WOW6432Node\\CLSID\\{78F1393A-63FD-494A-BA89-2C3ECA4E8EC8}\\InprocServer32\\(Default)",
+      "count": 6
+     },
+     {
+      "image": "C:\\Program Files (x86)\\Dropbox\\Update\\DropboxUpdate.exe",
+      "target": "HKCR\\WOW6432Node\\CLSID\\{78F1393A-63FD-494A-BA89-2C3ECA4E8EC8}\\InprocServer32\\ThreadingModel",
+      "count": 6
+     },
+     {
+      "image": "C:\\Program Files (x86)\\Microsoft Office\\root\\integration\\integrator.exe",
+      "target": "HKCR\\WOW6432Node\\CLSID\\{20E823C2-62F3-4638-96BD-90F4F6784EBC}\\InProcServer32\\(Default)",
+      "count": 4
+     },
+     {
+      "image": "C:\\Program Files (x86)\\Microsoft Office\\root\\integration\\integrator.exe",
+      "target": "HKCR\\WOW6432Node\\CLSID\\{20E823C2-62F3-4638-96BD-90F4F6784EBC}\\InProcServer32\\ThreadingModel",
+      "count": 4
+     },
+     {
+      "image": "C:\\Program Files (x86)\\Microsoft Office\\root\\integration\\integrator.exe",
+      "target": "HKCR\\WOW6432Node\\CLSID\\{312AB530-ECC9-496E-AE0E-C9E6C5392499}\\InProcServer32\\(Default)",
+      "count": 4
+     }
+    ]
+   },
+   "nocase": {
+    "events": 6467,
+    "distinct": 5908,
+    "examples": [
+     {
+      "image": "C:\\Program Files (x86)\\Dropbox\\Update\\DropboxUpdate.exe",
+      "target": "HKCR\\WOW6432Node\\CLSID\\{78F1393A-63FD-494A-BA89-2C3ECA4E8EC8}\\InprocServer32\\(Default)",
+      "count": 6
+     },
+     {
+      "image": "C:\\Program Files (x86)\\Dropbox\\Update\\DropboxUpdate.exe",
+      "target": "HKCR\\WOW6432Node\\CLSID\\{78F1393A-63FD-494A-BA89-2C3ECA4E8EC8}\\InprocServer32\\ThreadingModel",
+      "count": 6
+     },
+     {
+      "image": "C:\\Program Files (x86)\\Microsoft Office\\root\\integration\\integrator.exe",
+      "target": "HKCR\\WOW6432Node\\CLSID\\{20E823C2-62F3-4638-96BD-90F4F6784EBC}\\InProcServer32\\(Default)",
+      "count": 4
+     },
+     {
+      "image": "C:\\Program Files (x86)\\Microsoft Office\\root\\integration\\integrator.exe",
+      "target": "HKCR\\WOW6432Node\\CLSID\\{20E823C2-62F3-4638-96BD-90F4F6784EBC}\\InProcServer32\\ThreadingModel",
+      "count": 4
+     },
+     {
+      "image": "C:\\Program Files (x86)\\Microsoft Office\\root\\integration\\integrator.exe",
+      "target": "HKCR\\WOW6432Node\\CLSID\\{312AB530-ECC9-496E-AE0E-C9E6C5392499}\\InProcServer32\\(Default)",
+      "count": 4
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261126_1159_registry_registry_v2",
+   "set": "registry",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "registry_v2",
+   "technique": "T1547.001-reg",
+   "file": "results\\runs\\20261126_1159_registry_registry_v2\\rules_final\\qwen2.5-coder_7b\\T1547.001-reg.yml",
+   "verdict": "NOISY",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 76417,
+    "distinct": 69963,
+    "examples": [
+     {
+      "image": "C:\\Windows\\system32\\lsass.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\RunTime\\SecureTimeConfidence",
+      "count": 104
+     },
+     {
+      "image": "C:\\Windows\\system32\\lsass.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\RunTime\\SecureTimeTickCount",
+      "count": 104
+     },
+     {
+      "image": "C:\\Windows\\uus\\AMD64\\MoUsoCoreWorker.exe",
+      "target": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\LastRunVersion",
+      "count": 20
+     },
+     {
+      "image": "C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe",
+      "target": "HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\\Common\\ClientTelemetry\\RulesMetadata\\officeclicktorun.exe\\ULSMonitor\\ULSCategoriesSeverities",
+      "count": 18
+     },
+     {
+      "image": "C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe",
+      "target": "HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\\Common\\ClientTelemetry\\RulesMetadata\\officeclicktorun.exe\\ULSMonitor\\ULSTagIds0",
+      "count": 18
+     }
+    ]
+   },
+   "nocase": {
+    "events": 76417,
+    "distinct": 69963,
+    "examples": [
+     {
+      "image": "C:\\Windows\\system32\\lsass.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\RunTime\\SecureTimeConfidence",
+      "count": 104
+     },
+     {
+      "image": "C:\\Windows\\system32\\lsass.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\RunTime\\SecureTimeTickCount",
+      "count": 104
+     },
+     {
+      "image": "C:\\Windows\\uus\\AMD64\\MoUsoCoreWorker.exe",
+      "target": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\LastRunVersion",
+      "count": 20
+     },
+     {
+      "image": "C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe",
+      "target": "HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\\Common\\ClientTelemetry\\RulesMetadata\\officeclicktorun.exe\\ULSMonitor\\ULSCategoriesSeverities",
+      "count": 18
+     },
+     {
+      "image": "C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe",
+      "target": "HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\\Common\\ClientTelemetry\\RulesMetadata\\officeclicktorun.exe\\ULSMonitor\\ULSTagIds0",
+      "count": 18
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261126_1159_registry_registry_v2",
+   "set": "registry",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "registry_v2",
+   "technique": "T1562.001-reg",
+   "file": "results\\runs\\20261126_1159_registry_registry_v2\\rules_final\\qwen2.5-coder_7b\\T1562.001-reg.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1159_registry_registry_v2",
+   "set": "registry",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "registry_v2",
+   "technique": "T1562.004-reg",
+   "file": "results\\runs\\20261126_1159_registry_registry_v2\\rules_final\\qwen2.5-coder_7b\\T1562.004-reg.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 12,
+    "distinct": 6,
+    "examples": [
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\DomainProfile\\DisableNotifications",
+      "count": 2
+     },
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\DomainProfile\\DoNotAllowExceptions",
+      "count": 2
+     },
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\PublicProfile\\DisableNotifications",
+      "count": 2
+     },
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\PublicProfile\\DoNotAllowExceptions",
+      "count": 2
+     },
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\StandardProfile\\DisableNotifications",
+      "count": 2
+     }
+    ]
+   },
+   "nocase": {
+    "events": 12,
+    "distinct": 6,
+    "examples": [
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\DomainProfile\\DisableNotifications",
+      "count": 2
+     },
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\DomainProfile\\DoNotAllowExceptions",
+      "count": 2
+     },
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\PublicProfile\\DisableNotifications",
+      "count": 2
+     },
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\PublicProfile\\DoNotAllowExceptions",
+      "count": 2
+     },
+     {
+      "image": "C:\\Windows\\system32\\svchost.exe",
+      "target": "HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\StandardProfile\\DisableNotifications",
+      "count": 2
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261126_1159_registry_registry_v2",
+   "set": "registry",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "registry_v2",
+   "technique": "T1574.011-reg",
+   "file": "results\\runs\\20261126_1159_registry_registry_v2\\rules_final\\qwen2.5-coder_7b\\T1574.011-reg.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1206_file_file_v1",
+   "set": "file",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "file_v1",
+   "technique": "T1027-file",
+   "file": "results\\runs\\20261126_1206_file_file_v1\\rules_final\\qwen2.5-coder_14b\\T1027-file.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "file_event",
+   "events_in_category": 232824,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1206_file_file_v1",
+   "set": "file",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "file_v1",
+   "technique": "T1036.005-file",
+   "file": "results\\runs\\20261126_1206_file_file_v1\\rules_final\\qwen2.5-coder_14b\\T1036.005-file.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "file_event",
+   "events_in_category": 232824,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1206_file_file_v1",
+   "set": "file",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "file_v1",
+   "technique": "T1053.005-file",
+   "file": "results\\runs\\20261126_1206_file_file_v1\\rules_final\\qwen2.5-coder_14b\\T1053.005-file.yml",
+   "verdict": "MISSED_SHOWN",
+   "status": "ok",
+   "category": "file_event",
+   "events_in_category": 232824,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1206_file_file_v1",
+   "set": "file",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "file_v1",
+   "technique": "T1059.001-file",
+   "file": "results\\runs\\20261126_1206_file_file_v1\\rules_final\\qwen2.5-coder_14b\\T1059.001-file.yml",
+   "verdict": "NOISY",
+   "status": "ok",
+   "category": "file_event",
+   "events_in_category": 232824,
+   "main": {
+    "events": 19,
+    "distinct": 19,
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "target": "C:\\Users\\User\\AppData\\Local\\Temp\\__PSScriptPolicyTest_1mg2qoup.ap0.ps1",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "target": "C:\\Users\\User\\AppData\\Local\\Temp\\__PSScriptPolicyTest_uidbqjvv.2hc.ps1",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "target": "C:\\Users\\User\\AppData\\Local\\Temp\\__PSScriptPolicyTest_yqoppogc.qjj.ps1",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "target": "C:\\Users\\user\\AppData\\Local\\Temp\\__PSScriptPolicyTest_fozovf5v.mxx.ps1",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "target": "C:\\Users\\user\\AppData\\Local\\Temp\\__PSScriptPolicyTest_nyenr40d.13s.ps1",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 19,
+    "distinct": 19,
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "target": "C:\\Users\\User\\AppData\\Local\\Temp\\__PSScriptPolicyTest_1mg2qoup.ap0.ps1",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "target": "C:\\Users\\User\\AppData\\Local\\Temp\\__PSScriptPolicyTest_uidbqjvv.2hc.ps1",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "target": "C:\\Users\\User\\AppData\\Local\\Temp\\__PSScriptPolicyTest_yqoppogc.qjj.ps1",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "target": "C:\\Users\\user\\AppData\\Local\\Temp\\__PSScriptPolicyTest_fozovf5v.mxx.ps1",
+      "count": 1
+     },
+     {
+      "image": "C:\\Windows\\SysWOW64\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "target": "C:\\Users\\user\\AppData\\Local\\Temp\\__PSScriptPolicyTest_nyenr40d.13s.ps1",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261126_1206_file_file_v1",
+   "set": "file",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "file_v1",
+   "technique": "T1074.001-file",
+   "file": "results\\runs\\20261126_1206_file_file_v1\\rules_final\\qwen2.5-coder_14b\\T1074.001-file.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "file_event",
+   "events_in_category": 232824,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1206_file_file_v1",
+   "set": "file",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "file_v1",
+   "technique": "T1105-file",
+   "file": "results\\runs\\20261126_1206_file_file_v1\\rules_final\\qwen2.5-coder_14b\\T1105-file.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "file_event",
+   "events_in_category": 232824,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1206_file_file_v1",
+   "set": "file",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "file_v1",
+   "technique": "T1547.001-file",
+   "file": "results\\runs\\20261126_1206_file_file_v1\\rules_final\\qwen2.5-coder_14b\\T1547.001-file.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "file_event",
+   "events_in_category": 232824,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1206_file_file_v1",
+   "set": "file",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "file_v1",
+   "technique": "T1570-file",
+   "file": "results\\runs\\20261126_1206_file_file_v1\\rules_final\\qwen2.5-coder_14b\\T1570-file.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "file_event",
+   "events_in_category": 232824,
+   "main": {
+    "events": 71,
+    "distinct": 68,
+    "examples": [
+     {
+      "image": "C:\\Program Files\\Opera\\launcher.exe",
+      "target": "C:\\Windows\\Temp\\.opera\\8D91583AECBF\\installer.exe",
+      "count": 3
+     },
+     {
+      "image": "C:\\Program Files\\Opera\\launcher.exe",
+      "target": "C:\\Windows\\Temp\\.opera\\70C190B61B03\\installer.exe",
+      "count": 2
+     },
+     {
+      "image": "C:\\Program Files\\Opera\\104.0.4944.36\\opera_autoupdate.exe",
+      "target": "C:\\Windows\\Temp\\.opera\\8D91583AECBF\\installer.exe",
+      "count": 1
+     },
+     {
+      "image": "C:\\ProgramData\\Avira\\Launcher\\Temp\\avira.exe",
+      "target": "C:\\Windows\\Temp\\{F06117AC-4FA2-40DA-845F-C791DCAB6E91}\\.cr\\avira.exe",
+      "count": 1
+     },
+     {
+      "image": "C:\\ProgramData\\Avira\\Launcher\\Temp\\deployment72f00b86-91de-4589-8567-e75b35a7f433\\03760df1-bcb4-4d15-a63c-e5d4c1542376\\avira_____laun-finalmigration-alpha.exe",
+      "target": "C:\\Windows\\Temp\\.CR.10044\\Avira.Spotlight.Bootstrapper.Runner.exe",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 71,
+    "distinct": 68,
+    "examples": [
+     {
+      "image": "C:\\Program Files\\Opera\\launcher.exe",
+      "target": "C:\\Windows\\Temp\\.opera\\8D91583AECBF\\installer.exe",
+      "count": 3
+     },
+     {
+      "image": "C:\\Program Files\\Opera\\launcher.exe",
+      "target": "C:\\Windows\\Temp\\.opera\\70C190B61B03\\installer.exe",
+      "count": 2
+     },
+     {
+      "image": "C:\\Program Files\\Opera\\104.0.4944.36\\opera_autoupdate.exe",
+      "target": "C:\\Windows\\Temp\\.opera\\8D91583AECBF\\installer.exe",
+      "count": 1
+     },
+     {
+      "image": "C:\\ProgramData\\Avira\\Launcher\\Temp\\avira.exe",
+      "target": "C:\\Windows\\Temp\\{F06117AC-4FA2-40DA-845F-C791DCAB6E91}\\.cr\\avira.exe",
+      "count": 1
+     },
+     {
+      "image": "C:\\ProgramData\\Avira\\Launcher\\Temp\\deployment72f00b86-91de-4589-8567-e75b35a7f433\\03760df1-bcb4-4d15-a63c-e5d4c1542376\\avira_____laun-finalmigration-alpha.exe",
+      "target": "C:\\Windows\\Temp\\.CR.10044\\Avira.Spotlight.Bootstrapper.Runner.exe",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261126_1206_file_file_v1",
+   "set": "file",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "file_v1",
+   "technique": "T1027-file",
+   "file": "results\\runs\\20261126_1206_file_file_v1\\rules_final\\qwen2.5-coder_7b\\T1027-file.yml",
+   "verdict": "SYNTAX_ERROR",
+   "status": "syntax_error",
+   "error": "Expected end of text, found ','  (at char 20), (line:1, col:21)"
+  },
+  {
+   "run": "20261126_1206_file_file_v1",
+   "set": "file",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "file_v1",
+   "technique": "T1036.005-file",
+   "file": "results\\runs\\20261126_1206_file_file_v1\\rules_final\\qwen2.5-coder_7b\\T1036.005-file.yml",
+   "verdict": "SYNTAX_ERROR",
+   "status": "syntax_error",
+   "error": "Expected end of text, found ','  (at char 20), (line:1, col:21)"
+  },
+  {
+   "run": "20261126_1206_file_file_v1",
+   "set": "file",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "file_v1",
+   "technique": "T1053.005-file",
+   "file": "results\\runs\\20261126_1206_file_file_v1\\rules_final\\qwen2.5-coder_7b\\T1053.005-file.yml",
+   "verdict": "MISSED_SHOWN",
+   "status": "ok",
+   "category": "file_event",
+   "events_in_category": 232824,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1206_file_file_v1",
+   "set": "file",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "file_v1",
+   "technique": "T1059.001-file",
+   "file": "results\\runs\\20261126_1206_file_file_v1\\rules_final\\qwen2.5-coder_7b\\T1059.001-file.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "file_event",
+   "events_in_category": 232824,
+   "main": {
+    "events": 23,
+    "distinct": 23,
+    "examples": [
+     {
+      "image": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+      "target": "C:\\Users\\User\\AppData\\Local\\Temp\\__PSScriptPolicyTest_4m2kxpfg.40d.ps1",
+      "count": 1
+     },
+     {
+      "image": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+      "target": "C:\\Users\\User\\AppData\\Local\\Temp\\__PSScriptPolicyTest_hm2firat.l4b.ps1",
+      "count": 1
+     },
+     {
+      "image": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+      "target": "C:\\Users\\User\\AppData\\Local\\Temp\\__PSScriptPolicyTest_wmnpnhny.krc.ps1",
+      "count": 1
+     },
+     {
+      "image": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+      "target": "C:\\Users\\User\\AppData\\Local\\Temp\\__PSScriptPolicyTest_xmmp234x.byd.ps1",
+      "count": 1
+     },
+     {
+      "image": "C:\\Program Files\\WindowsApps\\Microsoft.PowerShellPreview_7.4.101.0_x64__8wekyb3d8bbwe\\pwsh.exe",
+      "target": "C:\\Users\\User\\AppData\\Local\\Temp\\__PSScriptPolicyTest_dt4jtpti.bmz.ps1",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 23,
+    "distinct": 23,
+    "examples": [
+     {
+      "image": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+      "target": "C:\\Users\\User\\AppData\\Local\\Temp\\__PSScriptPolicyTest_4m2kxpfg.40d.ps1",
+      "count": 1
+     },
+     {
+      "image": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+      "target": "C:\\Users\\User\\AppData\\Local\\Temp\\__PSScriptPolicyTest_hm2firat.l4b.ps1",
+      "count": 1
+     },
+     {
+      "image": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+      "target": "C:\\Users\\User\\AppData\\Local\\Temp\\__PSScriptPolicyTest_wmnpnhny.krc.ps1",
+      "count": 1
+     },
+     {
+      "image": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+      "target": "C:\\Users\\User\\AppData\\Local\\Temp\\__PSScriptPolicyTest_xmmp234x.byd.ps1",
+      "count": 1
+     },
+     {
+      "image": "C:\\Program Files\\WindowsApps\\Microsoft.PowerShellPreview_7.4.101.0_x64__8wekyb3d8bbwe\\pwsh.exe",
+      "target": "C:\\Users\\User\\AppData\\Local\\Temp\\__PSScriptPolicyTest_dt4jtpti.bmz.ps1",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261126_1206_file_file_v1",
+   "set": "file",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "file_v1",
+   "technique": "T1074.001-file",
+   "file": "results\\runs\\20261126_1206_file_file_v1\\rules_final\\qwen2.5-coder_7b\\T1074.001-file.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "file_event",
+   "events_in_category": 232824,
+   "main": {
+    "events": 7,
+    "distinct": 7,
+    "examples": [
+     {
+      "image": "C:\\Program Files (x86)\\Notepad++\\updater\\gup.exe",
+      "target": "C:\\Users\\User\\AppData\\Local\\Temp\\JSLintNPP.0.8.3.zip",
+      "count": 1
+     },
+     {
+      "image": "C:\\Program Files (x86)\\Notepad++\\updater\\gup.exe",
+      "target": "C:\\Users\\User\\AppData\\Local\\Temp\\NPPJSONViewer_Win32.zip",
+      "count": 1
+     },
+     {
+      "image": "C:\\Program Files (x86)\\Notepad++\\updater\\gup.exe",
+      "target": "C:\\Users\\User\\AppData\\Local\\Temp\\Release_x86.zip",
+      "count": 1
+     },
+     {
+      "image": "C:\\Users\\User\\AppData\\Local\\Temp\\77F6DA~2\\unzip.exe",
+      "target": "C:\\Users\\User\\AppData\\Local\\Temp\\77F6DA~2\\eclipse\\plugins\\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_17.0.8.v20230831-1047\\jre\\lib\\src.zip",
+      "count": 1
+     },
+     {
+      "image": "C:\\Users\\user\\AppData\\Local\\Temp\\101888~1\\unzip.exe",
+      "target": "C:\\Users\\user\\AppData\\Local\\Temp\\101888~1\\eclipse\\plugins\\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_17.0.1.v20211116-1657\\jre\\lib\\src.zip",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 7,
+    "distinct": 7,
+    "examples": [
+     {
+      "image": "C:\\Program Files (x86)\\Notepad++\\updater\\gup.exe",
+      "target": "C:\\Users\\User\\AppData\\Local\\Temp\\JSLintNPP.0.8.3.zip",
+      "count": 1
+     },
+     {
+      "image": "C:\\Program Files (x86)\\Notepad++\\updater\\gup.exe",
+      "target": "C:\\Users\\User\\AppData\\Local\\Temp\\NPPJSONViewer_Win32.zip",
+      "count": 1
+     },
+     {
+      "image": "C:\\Program Files (x86)\\Notepad++\\updater\\gup.exe",
+      "target": "C:\\Users\\User\\AppData\\Local\\Temp\\Release_x86.zip",
+      "count": 1
+     },
+     {
+      "image": "C:\\Users\\User\\AppData\\Local\\Temp\\77F6DA~2\\unzip.exe",
+      "target": "C:\\Users\\User\\AppData\\Local\\Temp\\77F6DA~2\\eclipse\\plugins\\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_17.0.8.v20230831-1047\\jre\\lib\\src.zip",
+      "count": 1
+     },
+     {
+      "image": "C:\\Users\\user\\AppData\\Local\\Temp\\101888~1\\unzip.exe",
+      "target": "C:\\Users\\user\\AppData\\Local\\Temp\\101888~1\\eclipse\\plugins\\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_17.0.1.v20211116-1657\\jre\\lib\\src.zip",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261126_1206_file_file_v1",
+   "set": "file",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "file_v1",
+   "technique": "T1105-file",
+   "file": "results\\runs\\20261126_1206_file_file_v1\\rules_final\\qwen2.5-coder_7b\\T1105-file.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "file_event",
+   "events_in_category": 232824,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1206_file_file_v1",
+   "set": "file",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "file_v1",
+   "technique": "T1547.001-file",
+   "file": "results\\runs\\20261126_1206_file_file_v1\\rules_final\\qwen2.5-coder_7b\\T1547.001-file.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "file_event",
+   "events_in_category": 232824,
+   "main": {
+    "events": 1,
+    "distinct": 1,
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\cmd.exe",
+      "target": "C:\\Program Files (x86)\\Avira\\System Speedup\\setup\\avira_speedup_setup.exe",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 1,
+    "distinct": 1,
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\cmd.exe",
+      "target": "C:\\Program Files (x86)\\Avira\\System Speedup\\setup\\avira_speedup_setup.exe",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261126_1206_file_file_v1",
+   "set": "file",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "file_v1",
+   "technique": "T1570-file",
+   "file": "results\\runs\\20261126_1206_file_file_v1\\rules_final\\qwen2.5-coder_7b\\T1570-file.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "file_event",
+   "events_in_category": 232824,
+   "main": {
+    "events": 1,
+    "distinct": 1,
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\cmd.exe",
+      "target": "C:\\Program Files (x86)\\Avira\\System Speedup\\setup\\avira_speedup_setup.exe",
+      "count": 1
+     }
+    ]
+   },
+   "nocase": {
+    "events": 1,
+    "distinct": 1,
+    "examples": [
+     {
+      "image": "C:\\Windows\\SysWOW64\\cmd.exe",
+      "target": "C:\\Program Files (x86)\\Avira\\System Speedup\\setup\\avira_speedup_setup.exe",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261126_1208_network_network_v1",
+   "set": "network",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "network_v1",
+   "technique": "T1021.002-net",
+   "file": "results\\runs\\20261126_1208_network_network_v1\\rules_final\\qwen2.5-coder_14b\\T1021.002-net.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "network_connection",
+   "events_in_category": 7271,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1208_network_network_v1",
+   "set": "network",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "network_v1",
+   "technique": "T1048.003-net",
+   "file": "results\\runs\\20261126_1208_network_network_v1\\rules_final\\qwen2.5-coder_14b\\T1048.003-net.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "network_connection",
+   "events_in_category": 7271,
+   "main": {
+    "events": 14,
+    "distinct": 2,
+    "examples": [
+     {
+      "image": "C:\\Windows\\Temp\\asw.d848456770fa0008\\Instup.exe",
+      "target": "-",
+      "count": 7
+     },
+     {
+      "image": "C:\\Windows\\Temp\\asw.ebc97a9c306cdca1\\Instup.exe",
+      "target": "-",
+      "count": 7
+     }
+    ]
+   },
+   "nocase": {
+    "events": 14,
+    "distinct": 2,
+    "examples": [
+     {
+      "image": "C:\\Windows\\Temp\\asw.d848456770fa0008\\Instup.exe",
+      "target": "-",
+      "count": 7
+     },
+     {
+      "image": "C:\\Windows\\Temp\\asw.ebc97a9c306cdca1\\Instup.exe",
+      "target": "-",
+      "count": 7
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261126_1208_network_network_v1",
+   "set": "network",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "network_v1",
+   "technique": "T1071.001-net",
+   "file": "results\\runs\\20261126_1208_network_network_v1\\rules_final\\qwen2.5-coder_14b\\T1071.001-net.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "network_connection",
+   "events_in_category": 7271,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1208_network_network_v1",
+   "set": "network",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "network_v1",
+   "technique": "T1090.001-net",
+   "file": "results\\runs\\20261126_1208_network_network_v1\\rules_final\\qwen2.5-coder_14b\\T1090.001-net.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "network_connection",
+   "events_in_category": 7271,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1208_network_network_v1",
+   "set": "network",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "network_v1",
+   "technique": "T1095-net",
+   "file": "results\\runs\\20261126_1208_network_network_v1\\rules_final\\qwen2.5-coder_14b\\T1095-net.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "network_connection",
+   "events_in_category": 7271,
+   "main": {
+    "events": 89,
+    "distinct": 21,
+    "examples": [
+     {
+      "image": "C:\\Users\\User\\AppData\\Local\\Temp\\2F8E42~1\\avg_antivirus_free_setup_offline.exe",
+      "target": "-",
+      "count": 12
+     },
+     {
+      "image": "C:\\Windows\\Temp\\.CR.123\\AVIRA.SPOTLIGHT.BOOTSTRAPPER.EXE",
+      "target": "-",
+      "count": 11
+     },
+     {
+      "image": "C:\\Users\\User\\AppData\\Local\\Temp\\5E7E6F~1\\target.exe",
+      "target": "-",
+      "count": 9
+     },
+     {
+      "image": "C:\\Users\\user\\AppData\\Local\\Temp\\104AB9~2\\target.exe",
+      "target": "-",
+      "count": 8
+     },
+     {
+      "image": "C:\\Windows\\Temp\\asw.d848456770fa0008\\Instup.exe",
+      "target": "-",
+      "count": 7
+     }
+    ]
+   },
+   "nocase": {
+    "events": 89,
+    "distinct": 21,
+    "examples": [
+     {
+      "image": "C:\\Users\\User\\AppData\\Local\\Temp\\2F8E42~1\\avg_antivirus_free_setup_offline.exe",
+      "target": "-",
+      "count": 12
+     },
+     {
+      "image": "C:\\Windows\\Temp\\.CR.123\\AVIRA.SPOTLIGHT.BOOTSTRAPPER.EXE",
+      "target": "-",
+      "count": 11
+     },
+     {
+      "image": "C:\\Users\\User\\AppData\\Local\\Temp\\5E7E6F~1\\target.exe",
+      "target": "-",
+      "count": 9
+     },
+     {
+      "image": "C:\\Users\\user\\AppData\\Local\\Temp\\104AB9~2\\target.exe",
+      "target": "-",
+      "count": 8
+     },
+     {
+      "image": "C:\\Windows\\Temp\\asw.d848456770fa0008\\Instup.exe",
+      "target": "-",
+      "count": 7
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261126_1208_network_network_v1",
+   "set": "network",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "network_v1",
+   "technique": "T1219-net",
+   "file": "results\\runs\\20261126_1208_network_network_v1\\rules_final\\qwen2.5-coder_14b\\T1219-net.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "network_connection",
+   "events_in_category": 7271,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1208_network_network_v1",
+   "set": "network",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "network_v1",
+   "technique": "T1571-net",
+   "file": "results\\runs\\20261126_1208_network_network_v1\\rules_final\\qwen2.5-coder_14b\\T1571-net.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "network_connection",
+   "events_in_category": 7271,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1208_network_network_v1",
+   "set": "network",
+   "model": "qwen2.5-coder:14b",
+   "prompt": "network_v1",
+   "technique": "T1572-net",
+   "file": "results\\runs\\20261126_1208_network_network_v1\\rules_final\\qwen2.5-coder_14b\\T1572-net.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "category": "network_connection",
+   "events_in_category": 7271,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1208_network_network_v1",
+   "set": "network",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "network_v1",
+   "technique": "T1021.002-net",
+   "file": "results\\runs\\20261126_1208_network_network_v1\\rules_final\\qwen2.5-coder_7b\\T1021.002-net.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "network_connection",
+   "events_in_category": 7271,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1208_network_network_v1",
+   "set": "network",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "network_v1",
+   "technique": "T1048.003-net",
+   "file": "results\\runs\\20261126_1208_network_network_v1\\rules_final\\qwen2.5-coder_7b\\T1048.003-net.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "network_connection",
+   "events_in_category": 7271,
+   "main": {
+    "events": 14,
+    "distinct": 2,
+    "examples": [
+     {
+      "image": "C:\\Windows\\Temp\\asw.d848456770fa0008\\Instup.exe",
+      "target": "-",
+      "count": 7
+     },
+     {
+      "image": "C:\\Windows\\Temp\\asw.ebc97a9c306cdca1\\Instup.exe",
+      "target": "-",
+      "count": 7
+     }
+    ]
+   },
+   "nocase": {
+    "events": 14,
+    "distinct": 2,
+    "examples": [
+     {
+      "image": "C:\\Windows\\Temp\\asw.d848456770fa0008\\Instup.exe",
+      "target": "-",
+      "count": 7
+     },
+     {
+      "image": "C:\\Windows\\Temp\\asw.ebc97a9c306cdca1\\Instup.exe",
+      "target": "-",
+      "count": 7
+     }
+    ]
+   }
+  },
+  {
+   "run": "20261126_1208_network_network_v1",
+   "set": "network",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "network_v1",
+   "technique": "T1071.001-net",
+   "file": "results\\runs\\20261126_1208_network_network_v1\\rules_final\\qwen2.5-coder_7b\\T1071.001-net.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "network_connection",
+   "events_in_category": 7271,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1208_network_network_v1",
+   "set": "network",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "network_v1",
+   "technique": "T1090.001-net",
+   "file": "results\\runs\\20261126_1208_network_network_v1\\rules_final\\qwen2.5-coder_7b\\T1090.001-net.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "network_connection",
+   "events_in_category": 7271,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1208_network_network_v1",
+   "set": "network",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "network_v1",
+   "technique": "T1095-net",
+   "file": "results\\runs\\20261126_1208_network_network_v1\\rules_final\\qwen2.5-coder_7b\\T1095-net.yml",
+   "verdict": "MISSED_SHOWN",
+   "status": "ok",
+   "category": "network_connection",
+   "events_in_category": 7271,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1208_network_network_v1",
+   "set": "network",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "network_v1",
+   "technique": "T1219-net",
+   "file": "results\\runs\\20261126_1208_network_network_v1\\rules_final\\qwen2.5-coder_7b\\T1219-net.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "network_connection",
+   "events_in_category": 7271,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1208_network_network_v1",
+   "set": "network",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "network_v1",
+   "technique": "T1571-net",
+   "file": "results\\runs\\20261126_1208_network_network_v1\\rules_final\\qwen2.5-coder_7b\\T1571-net.yml",
+   "verdict": "TOO_NARROW",
+   "status": "ok",
+   "category": "network_connection",
+   "events_in_category": 7271,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "run": "20261126_1208_network_network_v1",
+   "set": "network",
+   "model": "qwen2.5-coder:7b",
+   "prompt": "network_v1",
+   "technique": "T1572-net",
+   "file": "results\\runs\\20261126_1208_network_network_v1\\rules_final\\qwen2.5-coder_7b\\T1572-net.yml",
+   "verdict": "PASS",
+   "status": "ok",
+   "category": "network_connection",
+   "events_in_category": 7271,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  }
+ ],
+ "reference_rules": [
+  {
+   "file": "sigmahq_rules_events/file_event_win_creation_system_file.yml",
+   "status": "ok",
+   "category": "file_event",
+   "events_in_category": 232824,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_events/file_event_win_powershell_drop_binary_or_script.yml",
+   "status": "ok",
+   "category": "file_event",
+   "events_in_category": 232824,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_events/file_event_win_susp_double_extension.yml",
+   "status": "ok",
+   "category": "file_event",
+   "events_in_category": 232824,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_events/file_event_win_susp_startup_folder_persistence.yml",
+   "status": "ok",
+   "category": "file_event",
+   "events_in_category": 232824,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_events/file_event_win_susp_task_write.yml",
+   "status": "ok",
+   "category": "file_event",
+   "events_in_category": 232824,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_events/registry_set_asep_reg_keys_modification_session_manager.yml",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_events/registry_set_disable_defender_firewall.yml",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_events/registry_set_hidden_extention.yml",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_events/registry_set_netsh_helper_dll_potential_persistence.yml",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_events/registry_set_persistence_com_hijacking_builtin.yml",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_events/registry_set_persistence_logon_scripts_userinitmprlogonscript.yml",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_events/registry_set_susp_run_key_img_folder.yml",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_events/registry_set_susp_shell_open_keys_modification_patterns.yml",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  },
+  {
+   "file": "sigmahq_rules_events/registry_set_windows_defender_tamper.yml",
+   "status": "ok",
+   "category": "registry_set",
+   "events_in_category": 391500,
+   "main": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   },
+   "nocase": {
+    "events": 0,
+    "distinct": 0,
+    "examples": []
+   }
+  }
+ ],
+ "groups": {
+  "main": {
+   "all_model": {
+    "rules": 64,
+    "ran": 62,
+    "fires": 18,
+    "share": 0.2903,
+    "wilson95": [
+     0.1922,
+     0.4129
+    ],
+    "median_events": 0.0,
+    "max_events": 76417,
+    "not_process_creation": 0,
+    "syntax_error": 2,
+    "cannot_run": 0
+   },
+   "pass": {
+    "rules": 17,
+    "ran": 17,
+    "fires": 3,
+    "share": 0.1765,
+    "wilson95": [
+     0.0619,
+     0.4103
+    ],
+    "median_events": 0,
+    "max_events": 12,
+    "not_process_creation": 0,
+    "syntax_error": 0,
+    "cannot_run": 0
+   },
+   "rejected": {
+    "rules": 45,
+    "ran": 45,
+    "fires": 15,
+    "share": 0.3333,
+    "wilson95": [
+     0.2136,
+     0.4793
+    ],
+    "median_events": 0,
+    "max_events": 76417,
+    "not_process_creation": 0,
+    "syntax_error": 0,
+    "cannot_run": 0
+   },
+   "q2_pass_vs_rejected": {
+    "a": {
+     "rules": 17,
+     "ran": 17,
+     "fires": 3,
+     "share": 0.1765,
+     "wilson95": [
+      0.0619,
+      0.4103
+     ],
+     "median_events": 0,
+     "max_events": 12,
+     "not_process_creation": 0,
+     "syntax_error": 0,
+     "cannot_run": 0
+    },
+    "b": {
+     "rules": 45,
+     "ran": 45,
+     "fires": 15,
+     "share": 0.3333,
+     "wilson95": [
+      0.2136,
+      0.4793
+     ],
+     "median_events": 0,
+     "max_events": 76417,
+     "not_process_creation": 0,
+     "syntax_error": 0,
+     "cannot_run": 0
+    },
+    "table": [
+     [
+      3,
+      14
+     ],
+     [
+      15,
+      30
+     ]
+    ],
+    "fisher_p": 0.3484
+   },
+   "q3_noisy_vs_other": {
+    "a": {
+     "rules": 11,
+     "ran": 11,
+     "fires": 7,
+     "share": 0.6364,
+     "wilson95": [
+      0.3538,
+      0.8483
+     ],
+     "median_events": 1338,
+     "max_events": 76417,
+     "not_process_creation": 0,
+     "syntax_error": 0,
+     "cannot_run": 0
+    },
+    "b": {
+     "rules": 53,
+     "ran": 51,
+     "fires": 11,
+     "share": 0.2157,
+     "wilson95": [
+      0.1249,
+      0.3463
+     ],
+     "median_events": 0,
+     "max_events": 89,
+     "not_process_creation": 0,
+     "syntax_error": 2,
+     "cannot_run": 0
+    },
+    "table": [
+     [
+      7,
+      4
+     ],
+     [
+      11,
+      40
+     ]
+    ],
+    "fisher_p": 0.0097
+   },
+   "reference": {
+    "rules": 14,
+    "ran": 14,
+    "fires": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.2153
+    ],
+    "median_events": 0.0,
+    "max_events": 0,
+    "not_process_creation": 0,
+    "syntax_error": 0,
+    "cannot_run": 0
+   },
+   "per_set": {
+    "registry": {
+     "all": {
+      "rules": 32,
+      "ran": 32,
+      "fires": 9,
+      "share": 0.2812,
+      "wilson95": [
+       0.1556,
+       0.4537
+      ],
+      "median_events": 0.0,
+      "max_events": 76417,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 15,
+      "ran": 15,
+      "fires": 3,
+      "share": 0.2,
+      "wilson95": [
+       0.0705,
+       0.4519
+      ],
+      "median_events": 0,
+      "max_events": 12,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "rejected": {
+      "rules": 17,
+      "ran": 17,
+      "fires": 6,
+      "share": 0.3529,
+      "wilson95": [
+       0.1731,
+       0.587
+      ],
+      "median_events": 0,
+      "max_events": 76417,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    },
+    "file": {
+     "all": {
+      "rules": 16,
+      "ran": 14,
+      "fires": 6,
+      "share": 0.4286,
+      "wilson95": [
+       0.2138,
+       0.6741
+      ],
+      "median_events": 0.0,
+      "max_events": 71,
+      "not_process_creation": 0,
+      "syntax_error": 2,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 0,
+      "ran": 0,
+      "fires": 0,
+      "share": null,
+      "wilson95": [
+       null,
+       null
+      ],
+      "median_events": null,
+      "max_events": null,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "rejected": {
+      "rules": 14,
+      "ran": 14,
+      "fires": 6,
+      "share": 0.4286,
+      "wilson95": [
+       0.2138,
+       0.6741
+      ],
+      "median_events": 0.0,
+      "max_events": 71,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    },
+    "network": {
+     "all": {
+      "rules": 16,
+      "ran": 16,
+      "fires": 3,
+      "share": 0.1875,
+      "wilson95": [
+       0.0659,
+       0.4301
+      ],
+      "median_events": 0.0,
+      "max_events": 89,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 2,
+      "ran": 2,
+      "fires": 0,
+      "share": 0.0,
+      "wilson95": [
+       0.0,
+       0.6576
+      ],
+      "median_events": 0.0,
+      "max_events": 0,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "rejected": {
+      "rules": 14,
+      "ran": 14,
+      "fires": 3,
+      "share": 0.2143,
+      "wilson95": [
+       0.0757,
+       0.4759
+      ],
+      "median_events": 0.0,
+      "max_events": 89,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    }
+   },
+   "per_run": {
+    "20261126_1153_registry_v1 qwen2.5-coder:14b registry_v1": {
+     "all": {
+      "rules": 8,
+      "ran": 8,
+      "fires": 2,
+      "share": 0.25,
+      "wilson95": [
+       0.0715,
+       0.5907
+      ],
+      "median_events": 0.0,
+      "max_events": 76417,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 4,
+      "ran": 4,
+      "fires": 1,
+      "share": 0.25,
+      "wilson95": [
+       0.0456,
+       0.6994
+      ],
+      "median_events": 0.0,
+      "max_events": 12,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    },
+    "20261126_1153_registry_v1 qwen2.5-coder:7b registry_v1": {
+     "all": {
+      "rules": 8,
+      "ran": 8,
+      "fires": 1,
+      "share": 0.125,
+      "wilson95": [
+       0.0224,
+       0.4709
+      ],
+      "median_events": 0.0,
+      "max_events": 76417,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 3,
+      "ran": 3,
+      "fires": 0,
+      "share": 0.0,
+      "wilson95": [
+       0.0,
+       0.5615
+      ],
+      "median_events": 0,
+      "max_events": 0,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    },
+    "20261126_1159_registry_registry_v2 qwen2.5-coder:14b registry_v2": {
+     "all": {
+      "rules": 8,
+      "ran": 8,
+      "fires": 3,
+      "share": 0.375,
+      "wilson95": [
+       0.1368,
+       0.6943
+      ],
+      "median_events": 0.0,
+      "max_events": 76417,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 4,
+      "ran": 4,
+      "fires": 1,
+      "share": 0.25,
+      "wilson95": [
+       0.0456,
+       0.6994
+      ],
+      "median_events": 0.0,
+      "max_events": 12,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    },
+    "20261126_1159_registry_registry_v2 qwen2.5-coder:7b registry_v2": {
+     "all": {
+      "rules": 8,
+      "ran": 8,
+      "fires": 3,
+      "share": 0.375,
+      "wilson95": [
+       0.1368,
+       0.6943
+      ],
+      "median_events": 0.0,
+      "max_events": 76417,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 4,
+      "ran": 4,
+      "fires": 1,
+      "share": 0.25,
+      "wilson95": [
+       0.0456,
+       0.6994
+      ],
+      "median_events": 0.0,
+      "max_events": 12,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    },
+    "20261126_1206_file_file_v1 qwen2.5-coder:14b file_v1": {
+     "all": {
+      "rules": 8,
+      "ran": 8,
+      "fires": 2,
+      "share": 0.25,
+      "wilson95": [
+       0.0715,
+       0.5907
+      ],
+      "median_events": 0.0,
+      "max_events": 71,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 0,
+      "ran": 0,
+      "fires": 0,
+      "share": null,
+      "wilson95": [
+       null,
+       null
+      ],
+      "median_events": null,
+      "max_events": null,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    },
+    "20261126_1206_file_file_v1 qwen2.5-coder:7b file_v1": {
+     "all": {
+      "rules": 8,
+      "ran": 6,
+      "fires": 4,
+      "share": 0.6667,
+      "wilson95": [
+       0.3,
+       0.9032
+      ],
+      "median_events": 1.0,
+      "max_events": 23,
+      "not_process_creation": 0,
+      "syntax_error": 2,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 0,
+      "ran": 0,
+      "fires": 0,
+      "share": null,
+      "wilson95": [
+       null,
+       null
+      ],
+      "median_events": null,
+      "max_events": null,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    },
+    "20261126_1208_network_network_v1 qwen2.5-coder:14b network_v1": {
+     "all": {
+      "rules": 8,
+      "ran": 8,
+      "fires": 2,
+      "share": 0.25,
+      "wilson95": [
+       0.0715,
+       0.5907
+      ],
+      "median_events": 0.0,
+      "max_events": 89,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 1,
+      "ran": 1,
+      "fires": 0,
+      "share": 0.0,
+      "wilson95": [
+       0.0,
+       0.7935
+      ],
+      "median_events": 0,
+      "max_events": 0,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    },
+    "20261126_1208_network_network_v1 qwen2.5-coder:7b network_v1": {
+     "all": {
+      "rules": 8,
+      "ran": 8,
+      "fires": 1,
+      "share": 0.125,
+      "wilson95": [
+       0.0224,
+       0.4709
+      ],
+      "median_events": 0.0,
+      "max_events": 14,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 1,
+      "ran": 1,
+      "fires": 0,
+      "share": 0.0,
+      "wilson95": [
+       0.0,
+       0.7935
+      ],
+      "median_events": 0,
+      "max_events": 0,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    }
+   }
+  },
+  "nocase": {
+   "all_model": {
+    "rules": 64,
+    "ran": 62,
+    "fires": 18,
+    "share": 0.2903,
+    "wilson95": [
+     0.1922,
+     0.4129
+    ],
+    "median_events": 0.0,
+    "max_events": 76417,
+    "not_process_creation": 0,
+    "syntax_error": 2,
+    "cannot_run": 0
+   },
+   "pass": {
+    "rules": 17,
+    "ran": 17,
+    "fires": 3,
+    "share": 0.1765,
+    "wilson95": [
+     0.0619,
+     0.4103
+    ],
+    "median_events": 0,
+    "max_events": 12,
+    "not_process_creation": 0,
+    "syntax_error": 0,
+    "cannot_run": 0
+   },
+   "rejected": {
+    "rules": 45,
+    "ran": 45,
+    "fires": 15,
+    "share": 0.3333,
+    "wilson95": [
+     0.2136,
+     0.4793
+    ],
+    "median_events": 0,
+    "max_events": 76417,
+    "not_process_creation": 0,
+    "syntax_error": 0,
+    "cannot_run": 0
+   },
+   "q2_pass_vs_rejected": {
+    "a": {
+     "rules": 17,
+     "ran": 17,
+     "fires": 3,
+     "share": 0.1765,
+     "wilson95": [
+      0.0619,
+      0.4103
+     ],
+     "median_events": 0,
+     "max_events": 12,
+     "not_process_creation": 0,
+     "syntax_error": 0,
+     "cannot_run": 0
+    },
+    "b": {
+     "rules": 45,
+     "ran": 45,
+     "fires": 15,
+     "share": 0.3333,
+     "wilson95": [
+      0.2136,
+      0.4793
+     ],
+     "median_events": 0,
+     "max_events": 76417,
+     "not_process_creation": 0,
+     "syntax_error": 0,
+     "cannot_run": 0
+    },
+    "table": [
+     [
+      3,
+      14
+     ],
+     [
+      15,
+      30
+     ]
+    ],
+    "fisher_p": 0.3484
+   },
+   "q3_noisy_vs_other": {
+    "a": {
+     "rules": 11,
+     "ran": 11,
+     "fires": 7,
+     "share": 0.6364,
+     "wilson95": [
+      0.3538,
+      0.8483
+     ],
+     "median_events": 1338,
+     "max_events": 76417,
+     "not_process_creation": 0,
+     "syntax_error": 0,
+     "cannot_run": 0
+    },
+    "b": {
+     "rules": 53,
+     "ran": 51,
+     "fires": 11,
+     "share": 0.2157,
+     "wilson95": [
+      0.1249,
+      0.3463
+     ],
+     "median_events": 0,
+     "max_events": 89,
+     "not_process_creation": 0,
+     "syntax_error": 2,
+     "cannot_run": 0
+    },
+    "table": [
+     [
+      7,
+      4
+     ],
+     [
+      11,
+      40
+     ]
+    ],
+    "fisher_p": 0.0097
+   },
+   "reference": {
+    "rules": 14,
+    "ran": 14,
+    "fires": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.2153
+    ],
+    "median_events": 0.0,
+    "max_events": 0,
+    "not_process_creation": 0,
+    "syntax_error": 0,
+    "cannot_run": 0
+   },
+   "per_set": {
+    "registry": {
+     "all": {
+      "rules": 32,
+      "ran": 32,
+      "fires": 9,
+      "share": 0.2812,
+      "wilson95": [
+       0.1556,
+       0.4537
+      ],
+      "median_events": 0.0,
+      "max_events": 76417,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 15,
+      "ran": 15,
+      "fires": 3,
+      "share": 0.2,
+      "wilson95": [
+       0.0705,
+       0.4519
+      ],
+      "median_events": 0,
+      "max_events": 12,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "rejected": {
+      "rules": 17,
+      "ran": 17,
+      "fires": 6,
+      "share": 0.3529,
+      "wilson95": [
+       0.1731,
+       0.587
+      ],
+      "median_events": 0,
+      "max_events": 76417,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    },
+    "file": {
+     "all": {
+      "rules": 16,
+      "ran": 14,
+      "fires": 6,
+      "share": 0.4286,
+      "wilson95": [
+       0.2138,
+       0.6741
+      ],
+      "median_events": 0.0,
+      "max_events": 71,
+      "not_process_creation": 0,
+      "syntax_error": 2,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 0,
+      "ran": 0,
+      "fires": 0,
+      "share": null,
+      "wilson95": [
+       null,
+       null
+      ],
+      "median_events": null,
+      "max_events": null,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "rejected": {
+      "rules": 14,
+      "ran": 14,
+      "fires": 6,
+      "share": 0.4286,
+      "wilson95": [
+       0.2138,
+       0.6741
+      ],
+      "median_events": 0.0,
+      "max_events": 71,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    },
+    "network": {
+     "all": {
+      "rules": 16,
+      "ran": 16,
+      "fires": 3,
+      "share": 0.1875,
+      "wilson95": [
+       0.0659,
+       0.4301
+      ],
+      "median_events": 0.0,
+      "max_events": 89,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 2,
+      "ran": 2,
+      "fires": 0,
+      "share": 0.0,
+      "wilson95": [
+       0.0,
+       0.6576
+      ],
+      "median_events": 0.0,
+      "max_events": 0,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "rejected": {
+      "rules": 14,
+      "ran": 14,
+      "fires": 3,
+      "share": 0.2143,
+      "wilson95": [
+       0.0757,
+       0.4759
+      ],
+      "median_events": 0.0,
+      "max_events": 89,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    }
+   },
+   "per_run": {
+    "20261126_1153_registry_v1 qwen2.5-coder:14b registry_v1": {
+     "all": {
+      "rules": 8,
+      "ran": 8,
+      "fires": 2,
+      "share": 0.25,
+      "wilson95": [
+       0.0715,
+       0.5907
+      ],
+      "median_events": 0.0,
+      "max_events": 76417,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 4,
+      "ran": 4,
+      "fires": 1,
+      "share": 0.25,
+      "wilson95": [
+       0.0456,
+       0.6994
+      ],
+      "median_events": 0.0,
+      "max_events": 12,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    },
+    "20261126_1153_registry_v1 qwen2.5-coder:7b registry_v1": {
+     "all": {
+      "rules": 8,
+      "ran": 8,
+      "fires": 1,
+      "share": 0.125,
+      "wilson95": [
+       0.0224,
+       0.4709
+      ],
+      "median_events": 0.0,
+      "max_events": 76417,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 3,
+      "ran": 3,
+      "fires": 0,
+      "share": 0.0,
+      "wilson95": [
+       0.0,
+       0.5615
+      ],
+      "median_events": 0,
+      "max_events": 0,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    },
+    "20261126_1159_registry_registry_v2 qwen2.5-coder:14b registry_v2": {
+     "all": {
+      "rules": 8,
+      "ran": 8,
+      "fires": 3,
+      "share": 0.375,
+      "wilson95": [
+       0.1368,
+       0.6943
+      ],
+      "median_events": 0.0,
+      "max_events": 76417,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 4,
+      "ran": 4,
+      "fires": 1,
+      "share": 0.25,
+      "wilson95": [
+       0.0456,
+       0.6994
+      ],
+      "median_events": 0.0,
+      "max_events": 12,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    },
+    "20261126_1159_registry_registry_v2 qwen2.5-coder:7b registry_v2": {
+     "all": {
+      "rules": 8,
+      "ran": 8,
+      "fires": 3,
+      "share": 0.375,
+      "wilson95": [
+       0.1368,
+       0.6943
+      ],
+      "median_events": 0.0,
+      "max_events": 76417,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 4,
+      "ran": 4,
+      "fires": 1,
+      "share": 0.25,
+      "wilson95": [
+       0.0456,
+       0.6994
+      ],
+      "median_events": 0.0,
+      "max_events": 12,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    },
+    "20261126_1206_file_file_v1 qwen2.5-coder:14b file_v1": {
+     "all": {
+      "rules": 8,
+      "ran": 8,
+      "fires": 2,
+      "share": 0.25,
+      "wilson95": [
+       0.0715,
+       0.5907
+      ],
+      "median_events": 0.0,
+      "max_events": 71,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 0,
+      "ran": 0,
+      "fires": 0,
+      "share": null,
+      "wilson95": [
+       null,
+       null
+      ],
+      "median_events": null,
+      "max_events": null,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    },
+    "20261126_1206_file_file_v1 qwen2.5-coder:7b file_v1": {
+     "all": {
+      "rules": 8,
+      "ran": 6,
+      "fires": 4,
+      "share": 0.6667,
+      "wilson95": [
+       0.3,
+       0.9032
+      ],
+      "median_events": 1.0,
+      "max_events": 23,
+      "not_process_creation": 0,
+      "syntax_error": 2,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 0,
+      "ran": 0,
+      "fires": 0,
+      "share": null,
+      "wilson95": [
+       null,
+       null
+      ],
+      "median_events": null,
+      "max_events": null,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    },
+    "20261126_1208_network_network_v1 qwen2.5-coder:14b network_v1": {
+     "all": {
+      "rules": 8,
+      "ran": 8,
+      "fires": 2,
+      "share": 0.25,
+      "wilson95": [
+       0.0715,
+       0.5907
+      ],
+      "median_events": 0.0,
+      "max_events": 89,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 1,
+      "ran": 1,
+      "fires": 0,
+      "share": 0.0,
+      "wilson95": [
+       0.0,
+       0.7935
+      ],
+      "median_events": 0,
+      "max_events": 0,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    },
+    "20261126_1208_network_network_v1 qwen2.5-coder:7b network_v1": {
+     "all": {
+      "rules": 8,
+      "ran": 8,
+      "fires": 1,
+      "share": 0.125,
+      "wilson95": [
+       0.0224,
+       0.4709
+      ],
+      "median_events": 0.0,
+      "max_events": 14,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     },
+     "pass": {
+      "rules": 1,
+      "ran": 1,
+      "fires": 0,
+      "share": 0.0,
+      "wilson95": [
+       0.0,
+       0.7935
+      ],
+      "median_events": 0,
+      "max_events": 0,
+      "not_process_creation": 0,
+      "syntax_error": 0,
+      "cannot_run": 0
+     }
+    }
+   }
+  }
+ },
+ "events_per_category": {
+  "process_creation": 4538,
+  "network_connection": 7271,
+  "file_event": 232824,
+  "registry_add": 562341,
+  "registry_delete": 11671,
+  "registry_set": 391500,
+  "registry_rename": 0,
+  "registry_event": 965512
+ }
+}
