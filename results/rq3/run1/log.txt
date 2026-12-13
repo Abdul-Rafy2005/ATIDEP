@@ -1,0 +1,130 @@
+[      4s] pass 1: candidates and token counts
+[    453s]   48976 reports, 820651 candidate strings
+[    453s]   vocab fit 13030, train 13646
+[    453s] pass 2: documents, sequences, occlusion pools
+[    550s]   done
+[    550s] LSTM on fit period
+[   2408s]   lstm epoch 1/6 loss 0.5009
+[   4239s]   lstm epoch 2/6 loss 0.1011
+[   6135s]   lstm epoch 3/6 loss 0.0667
+[   8030s]   lstm epoch 4/6 loss 0.0452
+[  10067s]   lstm epoch 5/6 loss 0.0379
+[  11908s]   lstm epoch 6/6 loss 0.0300
+[  11934s]   occlusion Adload: 139 candidates scored
+[  11956s]   occlusion Emotet: 94 candidates scored
+[  11962s]   occlusion HarHar: 112 candidates scored
+[  11989s]   occlusion Lokibot: 164 candidates scored
+[  12021s]   occlusion Qakbot: 118 candidates scored
+[  12043s]   occlusion Swisyn: 150 candidates scored
+[  12078s]   occlusion Trickbot: 133 candidates scored
+[  12108s]   occlusion Ursnif: 183 candidates scored
+[  12143s]   occlusion Zeus: 159 candidates scored
+[  12201s]   occlusion njRAT: 190 candidates scored
+[  12203s] val contrast Adload tau=0.001: rules=1 recall=1.000 fp=0.0003
+[  12205s] val contrast Adload tau=0.005: rules=1 recall=1.000 fp=0.0000
+[  12207s] val contrast Adload tau=0.02: rules=1 recall=1.000 fp=0.0000
+[  12213s] val contrast Emotet tau=0.001: rules=4 recall=0.844 fp=0.0000
+[  12214s] val contrast Emotet tau=0.005: rules=0 recall=0.000 fp=0.0000
+[  12215s] val contrast Emotet tau=0.02: rules=0 recall=0.000 fp=0.0000
+[  12217s] val contrast HarHar tau=0.001: rules=2 recall=0.481 fp=0.0000
+[  12219s] val contrast HarHar tau=0.005: rules=1 recall=0.963 fp=0.0014
+[  12220s] val contrast HarHar tau=0.02: rules=0 recall=0.000 fp=0.0000
+[  12222s] val contrast Lokibot tau=0.001: rules=1 recall=0.836 fp=0.1204
+[  12225s] val contrast Lokibot tau=0.005: rules=2 recall=0.839 fp=0.1234
+[  12227s] val contrast Lokibot tau=0.02: rules=1 recall=0.836 fp=0.1204
+[  12229s] val contrast Qakbot tau=0.001: rules=1 recall=0.995 fp=0.0000
+[  12232s] val contrast Qakbot tau=0.005: rules=1 recall=0.995 fp=0.0000
+[  12234s] val contrast Qakbot tau=0.02: rules=1 recall=0.995 fp=0.0000
+[  12236s] val contrast Swisyn tau=0.001: rules=1 recall=0.997 fp=0.0000
+[  12237s] val contrast Swisyn tau=0.005: rules=0 recall=0.000 fp=0.0000
+[  12238s] val contrast Swisyn tau=0.02: rules=0 recall=0.000 fp=0.0000
+[  12244s] val contrast Trickbot tau=0.001: rules=5 recall=0.762 fp=0.0007
+[  12249s] val contrast Trickbot tau=0.005: rules=4 recall=0.762 fp=0.0000
+[  12255s] val contrast Trickbot tau=0.02: rules=4 recall=0.978 fp=0.0010
+[  12257s] val contrast Ursnif tau=0.001: rules=1 recall=1.000 fp=0.0011
+[  12259s] val contrast Ursnif tau=0.005: rules=1 recall=1.000 fp=0.0003
+[  12261s] val contrast Ursnif tau=0.02: rules=1 recall=1.000 fp=0.0028
+[  12266s] val contrast Zeus tau=0.001: rules=4 recall=0.657 fp=0.1517
+[  12270s] val contrast Zeus tau=0.005: rules=3 recall=0.629 fp=0.0014
+[  12274s] val contrast Zeus tau=0.02: rules=3 recall=0.629 fp=0.0006
+[  12280s] val contrast njRAT tau=0.001: rules=5 recall=0.768 fp=0.0141
+[  12283s] val contrast njRAT tau=0.005: rules=3 recall=0.684 fp=0.0067
+[  12284s] val contrast njRAT tau=0.02: rules=0 recall=0.000 fp=0.0000
+[  12287s] val lstm Adload tau=0.001: rules=2 recall=1.000 fp=0.0003
+[  12291s] val lstm Adload tau=0.005: rules=3 recall=1.000 fp=0.0003
+[  12293s] val lstm Adload tau=0.02: rules=1 recall=0.098 fp=0.0000
+[  12300s] val lstm Emotet tau=0.001: rules=6 recall=0.844 fp=0.0000
+[  12304s] val lstm Emotet tau=0.005: rules=2 recall=0.556 fp=0.0000
+[  12305s] val lstm Emotet tau=0.02: rules=0 recall=0.000 fp=0.0000
+[  12307s] val lstm HarHar tau=0.001: rules=1 recall=0.000 fp=0.0000
+[  12309s] val lstm HarHar tau=0.005: rules=1 recall=0.000 fp=0.0000
+[  12311s] val lstm HarHar tau=0.02: rules=1 recall=0.000 fp=0.0000
+[  12314s] val lstm Lokibot tau=0.001: rules=2 recall=0.839 fp=0.1231
+[  12318s] val lstm Lokibot tau=0.005: rules=2 recall=0.822 fp=0.0052
+[  12321s] val lstm Lokibot tau=0.02: rules=2 recall=0.822 fp=0.0052
+[  12324s] val lstm Qakbot tau=0.001: rules=1 recall=0.990 fp=0.0000
+[  12326s] val lstm Qakbot tau=0.005: rules=1 recall=0.985 fp=0.0000
+[  12328s] val lstm Qakbot tau=0.02: rules=1 recall=0.985 fp=0.0000
+[  12333s] val lstm Swisyn tau=0.001: rules=3 recall=0.997 fp=0.0012
+[  12338s] val lstm Swisyn tau=0.005: rules=3 recall=0.997 fp=0.0012
+[  12343s] val lstm Swisyn tau=0.02: rules=3 recall=0.997 fp=0.0012
+[  12349s] val lstm Trickbot tau=0.001: rules=5 recall=0.754 fp=0.0007
+[  12354s] val lstm Trickbot tau=0.005: rules=4 recall=0.754 fp=0.0003
+[  12357s] val lstm Trickbot tau=0.02: rules=2 recall=0.274 fp=0.0000
+[  12363s] val lstm Ursnif tau=0.001: rules=4 recall=0.818 fp=0.0006
+[  12366s] val lstm Ursnif tau=0.005: rules=1 recall=0.000 fp=0.0000
+[  12368s] val lstm Ursnif tau=0.02: rules=1 recall=0.000 fp=0.0000
+[  12371s] val lstm Zeus tau=0.001: rules=1 recall=0.229 fp=0.0003
+[  12376s] val lstm Zeus tau=0.005: rules=3 recall=0.286 fp=0.0003
+[  12380s] val lstm Zeus tau=0.02: rules=2 recall=0.229 fp=0.0003
+[  12386s] val lstm njRAT tau=0.001: rules=5 recall=0.768 fp=0.0113
+[  12394s] val lstm njRAT tau=0.005: rules=6 recall=0.787 fp=0.0055
+[  12397s] val lstm njRAT tau=0.02: rules=1 recall=0.455 fp=0.0006
+[  12397s] LSTM on whole train period
+[  13797s]   lstm epoch 1/6 loss 0.4907
+[  15123s]   lstm epoch 2/6 loss 0.1246
+[  16439s]   lstm epoch 3/6 loss 0.0750
+[  17749s]   lstm epoch 4/6 loss 0.0531
+[  19063s]   lstm epoch 5/6 loss 0.0420
+[  20373s]   lstm epoch 6/6 loss 0.0337
+[  20394s]   occlusion Adload: 139 candidates scored
+[  20419s]   occlusion Emotet: 91 candidates scored
+[  20427s]   occlusion HarHar: 114 candidates scored
+[  20459s]   occlusion Lokibot: 162 candidates scored
+[  20494s]   occlusion Qakbot: 117 candidates scored
+[  20521s]   occlusion Swisyn: 139 candidates scored
+[  20563s]   occlusion Trickbot: 137 candidates scored
+[  20599s]   occlusion Ursnif: 182 candidates scored
+[  20639s]   occlusion Zeus: 160 candidates scored
+[  20698s]   occlusion njRAT: 184 candidates scored
+[  20702s] test contrast Adload: {'recall': 1.0, 'fp': 0.00087, 'rules': 1, 'strings': 6, 'test_reports': 5}
+[  20710s] test contrast Emotet: {'recall': 0.8351, 'fp': 0.00076, 'rules': 4, 'strings': 24, 'test_reports': 3529}
+[  20713s] test contrast HarHar: {'recall': 0.6377, 'fp': 0.00026, 'rules': 1, 'strings': 6, 'test_reports': 69}
+[  20718s] test contrast Lokibot: {'recall': 0.8672, 'fp': 0.0025, 'rules': 2, 'strings': 12, 'test_reports': 685}
+[  20721s] test contrast Qakbot: {'recall': 0.9924, 'fp': 9e-05, 'rules': 1, 'strings': 6, 'test_reports': 393}
+[  20724s] test contrast Swisyn: {'recall': 0.9984, 'fp': 0.00014, 'rules': 1, 'strings': 6, 'test_reports': 4258}
+[  20732s] test contrast Trickbot: {'recall': 0.9633, 'fp': 0.00039, 'rules': 4, 'strings': 24, 'test_reports': 1336}
+[  20735s] test contrast Ursnif: {'recall': 0.9721, 'fp': 0.00109, 'rules': 1, 'strings': 6, 'test_reports': 502}
+[  20741s] test contrast Zeus: {'recall': 0.7083, 'fp': 0.00097, 'rules': 3, 'strings': 18, 'test_reports': 144}
+[  20743s] test contrast njRAT: {'recall': 0.0, 'fp': 0.0, 'rules': 0, 'strings': 0, 'test_reports': 543}
+[  20746s] test lstm Adload: {'recall': 1.0, 'fp': 0.0007, 'rules': 1, 'strings': 6, 'test_reports': 5}
+[  20757s] test lstm Emotet: {'recall': 0.8351, 'fp': 0.00088, 'rules': 6, 'strings': 36, 'test_reports': 3529}
+[  20762s] test lstm HarHar: {'recall': 0.9855, 'fp': 0.00158, 'rules': 3, 'strings': 13, 'test_reports': 69}
+[  20765s] test lstm Lokibot: {'recall': 0.8642, 'fp': 0.00046, 'rules': 1, 'strings': 6, 'test_reports': 685}
+[  20769s] test lstm Qakbot: {'recall': 0.9924, 'fp': 0.0, 'rules': 1, 'strings': 6, 'test_reports': 393}
+[  20774s] test lstm Swisyn: {'recall': 0.988, 'fp': 0.0, 'rules': 2, 'strings': 12, 'test_reports': 4258}
+[  20779s] test lstm Trickbot: {'recall': 0.604, 'fp': 0.0001, 'rules': 2, 'strings': 12, 'test_reports': 1336}
+[  20787s] test lstm Ursnif: {'recall': 0.7968, 'fp': 0.00046, 'rules': 4, 'strings': 24, 'test_reports': 502}
+[  20795s] test lstm Zeus: {'recall': 0.2361, 'fp': 0.0008, 'rules': 3, 'strings': 18, 'test_reports': 144}
+[  20798s] test lstm njRAT: {'recall': 0.418, 'fp': 0.00046, 'rules': 1, 'strings': 6, 'test_reports': 543}
+[  20799s] test copy Adload: {'recall': 0.0, 'fp': 0.0, 'rules': 1, 'strings': 3, 'test_reports': 5}
+[  20803s] test copy Emotet: {'recall': 0.0, 'fp': 0.0, 'rules': 1, 'strings': 15, 'test_reports': 3529}
+[  20805s] test copy HarHar: {'recall': 0.0, 'fp': 0.0, 'rules': 1, 'strings': 4, 'test_reports': 69}
+[  20809s] test copy Lokibot: {'recall': 0.619, 'fp': 0.0, 'rules': 1, 'strings': 20, 'test_reports': 685}
+[  20813s] test copy Qakbot: {'recall': 0.0127, 'fp': 0.0, 'rules': 1, 'strings': 20, 'test_reports': 393}
+[  20815s] test copy Swisyn: {'recall': 0.1465, 'fp': 0.0, 'rules': 1, 'strings': 3, 'test_reports': 4258}
+[  20816s] test copy Trickbot: {'recall': 0.0, 'fp': 0.0, 'rules': 1, 'strings': 3, 'test_reports': 1336}
+[  20821s] test copy Ursnif: {'recall': 0.0, 'fp': 0.0, 'rules': 1, 'strings': 20, 'test_reports': 502}
+[  20825s] test copy Zeus: {'recall': 0.0139, 'fp': 0.0, 'rules': 1, 'strings': 20, 'test_reports': 144}
+[  20830s] test copy njRAT: {'recall': 0.0, 'fp': 0.0, 'rules': 1, 'strings': 20, 'test_reports': 543}
+[  20830s] saved results/rq3/run1

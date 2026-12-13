@@ -1,0 +1,26 @@
+{
+ "contrast": {
+  "rules": 18,
+  "documents": 11464,
+  "fired_ours": 10120,
+  "fired_yara_x": 10120,
+  "documents_that_differ": 0,
+  "examples": []
+ },
+ "copy": {
+  "rules": 10,
+  "documents": 11464,
+  "fired_ours": 1055,
+  "fired_yara_x": 1055,
+  "documents_that_differ": 0,
+  "examples": []
+ },
+ "lstm": {
+  "rules": 24,
+  "documents": 11464,
+  "fired_ours": 9692,
+  "fired_yara_x": 9692,
+  "documents_that_differ": 0,
+  "examples": []
+ }
+}

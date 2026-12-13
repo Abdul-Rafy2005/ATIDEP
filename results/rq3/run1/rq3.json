@@ -1,0 +1,269 @@
+{
+ "plan": "data/rq3/PLAN.md",
+ "date": "2026-12-12T23:29:22",
+ "counts": {
+  "train": 37512,
+  "fit": 33937,
+  "val": 3575,
+  "test": 11464
+ },
+ "families": {
+  "contrast": {
+   "Adload": {
+    "recall": 1.0,
+    "fp": 0.00087,
+    "rules": 1,
+    "strings": 6,
+    "test_reports": 5
+   },
+   "Emotet": {
+    "recall": 0.8351,
+    "fp": 0.00076,
+    "rules": 4,
+    "strings": 24,
+    "test_reports": 3529
+   },
+   "HarHar": {
+    "recall": 0.6377,
+    "fp": 0.00026,
+    "rules": 1,
+    "strings": 6,
+    "test_reports": 69
+   },
+   "Lokibot": {
+    "recall": 0.8672,
+    "fp": 0.0025,
+    "rules": 2,
+    "strings": 12,
+    "test_reports": 685
+   },
+   "Qakbot": {
+    "recall": 0.9924,
+    "fp": 9e-05,
+    "rules": 1,
+    "strings": 6,
+    "test_reports": 393
+   },
+   "Swisyn": {
+    "recall": 0.9984,
+    "fp": 0.00014,
+    "rules": 1,
+    "strings": 6,
+    "test_reports": 4258
+   },
+   "Trickbot": {
+    "recall": 0.9633,
+    "fp": 0.00039,
+    "rules": 4,
+    "strings": 24,
+    "test_reports": 1336
+   },
+   "Ursnif": {
+    "recall": 0.9721,
+    "fp": 0.00109,
+    "rules": 1,
+    "strings": 6,
+    "test_reports": 502
+   },
+   "Zeus": {
+    "recall": 0.7083,
+    "fp": 0.00097,
+    "rules": 3,
+    "strings": 18,
+    "test_reports": 144
+   },
+   "njRAT": {
+    "recall": 0.0,
+    "fp": 0.0,
+    "rules": 0,
+    "strings": 0,
+    "test_reports": 543
+   }
+  },
+  "lstm": {
+   "Adload": {
+    "recall": 1.0,
+    "fp": 0.0007,
+    "rules": 1,
+    "strings": 6,
+    "test_reports": 5
+   },
+   "Emotet": {
+    "recall": 0.8351,
+    "fp": 0.00088,
+    "rules": 6,
+    "strings": 36,
+    "test_reports": 3529
+   },
+   "HarHar": {
+    "recall": 0.9855,
+    "fp": 0.00158,
+    "rules": 3,
+    "strings": 13,
+    "test_reports": 69
+   },
+   "Lokibot": {
+    "recall": 0.8642,
+    "fp": 0.00046,
+    "rules": 1,
+    "strings": 6,
+    "test_reports": 685
+   },
+   "Qakbot": {
+    "recall": 0.9924,
+    "fp": 0.0,
+    "rules": 1,
+    "strings": 6,
+    "test_reports": 393
+   },
+   "Swisyn": {
+    "recall": 0.988,
+    "fp": 0.0,
+    "rules": 2,
+    "strings": 12,
+    "test_reports": 4258
+   },
+   "Trickbot": {
+    "recall": 0.604,
+    "fp": 0.0001,
+    "rules": 2,
+    "strings": 12,
+    "test_reports": 1336
+   },
+   "Ursnif": {
+    "recall": 0.7968,
+    "fp": 0.00046,
+    "rules": 4,
+    "strings": 24,
+    "test_reports": 502
+   },
+   "Zeus": {
+    "recall": 0.2361,
+    "fp": 0.0008,
+    "rules": 3,
+    "strings": 18,
+    "test_reports": 144
+   },
+   "njRAT": {
+    "recall": 0.418,
+    "fp": 0.00046,
+    "rules": 1,
+    "strings": 6,
+    "test_reports": 543
+   }
+  },
+  "copy": {
+   "Adload": {
+    "recall": 0.0,
+    "fp": 0.0,
+    "rules": 1,
+    "strings": 3,
+    "test_reports": 5
+   },
+   "Emotet": {
+    "recall": 0.0,
+    "fp": 0.0,
+    "rules": 1,
+    "strings": 15,
+    "test_reports": 3529
+   },
+   "HarHar": {
+    "recall": 0.0,
+    "fp": 0.0,
+    "rules": 1,
+    "strings": 4,
+    "test_reports": 69
+   },
+   "Lokibot": {
+    "recall": 0.619,
+    "fp": 0.0,
+    "rules": 1,
+    "strings": 20,
+    "test_reports": 685
+   },
+   "Qakbot": {
+    "recall": 0.0127,
+    "fp": 0.0,
+    "rules": 1,
+    "strings": 20,
+    "test_reports": 393
+   },
+   "Swisyn": {
+    "recall": 0.1465,
+    "fp": 0.0,
+    "rules": 1,
+    "strings": 3,
+    "test_reports": 4258
+   },
+   "Trickbot": {
+    "recall": 0.0,
+    "fp": 0.0,
+    "rules": 1,
+    "strings": 3,
+    "test_reports": 1336
+   },
+   "Ursnif": {
+    "recall": 0.0,
+    "fp": 0.0,
+    "rules": 1,
+    "strings": 20,
+    "test_reports": 502
+   },
+   "Zeus": {
+    "recall": 0.0139,
+    "fp": 0.0,
+    "rules": 1,
+    "strings": 20,
+    "test_reports": 144
+   },
+   "njRAT": {
+    "recall": 0.0,
+    "fp": 0.0,
+    "rules": 1,
+    "strings": 20,
+    "test_reports": 543
+   }
+  }
+ },
+ "tau": {
+  "contrast/Adload": 0.001,
+  "contrast/Emotet": 0.001,
+  "contrast/HarHar": 0.005,
+  "contrast/Lokibot": 0.001,
+  "contrast/Qakbot": 0.001,
+  "contrast/Swisyn": 0.001,
+  "contrast/Trickbot": 0.02,
+  "contrast/Ursnif": 0.001,
+  "contrast/Zeus": 0.005,
+  "contrast/njRAT": 0.02,
+  "lstm/Adload": 0.001,
+  "lstm/Emotet": 0.001,
+  "lstm/HarHar": 0.001,
+  "lstm/Lokibot": 0.001,
+  "lstm/Qakbot": 0.001,
+  "lstm/Swisyn": 0.001,
+  "lstm/Trickbot": 0.001,
+  "lstm/Ursnif": 0.001,
+  "lstm/Zeus": 0.005,
+  "lstm/njRAT": 0.02
+ },
+ "macro": {
+  "contrast": {
+   "recall": 0.7974,
+   "fp": 0.00071
+  },
+  "lstm": {
+   "recall": 0.772,
+   "fp": 0.00054
+  },
+  "copy": {
+   "recall": 0.0792,
+   "fp": 0.0
+  }
+ },
+ "decision": {
+  "contrast": "yes",
+  "lstm": "yes",
+  "lstm_better_than_contrast": "no"
+ }
+}

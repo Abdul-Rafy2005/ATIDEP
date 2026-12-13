@@ -23,7 +23,9 @@ def compare(sources, docs):
     """sources: {generator: yar text}; docs: [str]. Returns {generator: result}."""
     out = {}
     for gen, text in sources.items():
-        parsed = Y.parse_yara(text) if text.strip() else []
+        # eval_rq3.py starts each file with a // comment line; our parser reads only rules.
+        body = "\n".join(ln for ln in text.splitlines() if not ln.lstrip().startswith("//"))
+        parsed = Y.parse_yara(body) if body.strip() else []
         scanner = yara_x.Scanner(yara_x.compile(text)) if parsed else None
         diff, fired_ours, fired_yx, examples = 0, 0, 0, []
         for k, d in enumerate(docs):

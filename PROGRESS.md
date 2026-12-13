@@ -1168,3 +1168,36 @@ Source: https://github.com/avast/avast-ctu-cape-dataset (MIT licence, paper arXi
   - CISA's key is incomplete (an advisory can describe a technique without tagging it), so some false positives may be right; the plan asks for a separate hand check of 30.
   - Public models may have read these advisories in training.
   - Condition B also masks plain words that are technique names ("scheduled task").
+
+### 2026-12-13: Task 61 - RQ3 development round on Avast-CTU CAPE (YARA rules from behaviour profiles)
+- Status: DONE
+- Run: python tools/eval_rq3.py --out results/rq3/run1 (laptop, CPU only, 20,830 s, exit 0). Plan data/rq3/PLAN.md was frozen before the run. Reports: train 37,512 (fit 33,937, val 3,575), test 11,464 (later period).
+- Result (test period, 10 families, macro over families):
+
+| Generator | Macro recall | Macro FP share (other malware families) |
+|---|---|---|
+| contrast | 0.7974 | 0.00071 |
+| lstm (occlusion) | 0.7720 | 0.00054 |
+| copy (sanity) | 0.0792 | 0.00000 |
+
+- Decision by the frozen rule: contrast yes, lstm yes, lstm better than contrast: no (lower macro recall).
+- Per family: contrast made no rule for njRAT (recall 0) and the LSTM rule got 0.418 there; the LSTM was weaker on Trickbot (0.604 vs 0.963) and Zeus (0.236 vs 0.708) and stronger on HarHar (0.986 vs 0.638). Highest FP share: contrast Lokibot 0.25%.
+- Files created: results/rq3/run1/ (rq3.md, rq3.json, log.txt, rules_contrast.yar, rules_lstm.yar, rules_copy.yar, yara_x_check.json)
+- Files changed: tools/check_rq3_yarax.py (skip // comment lines before our parser; eval_rq3.py writes one at the top of each file), tests/test_check_rq3_yarax.py (one test added, 3 tests)
+
+| Check | EXPECTED | ACTUAL | Result |
+|---|---|---|---|
+| yara-x and our matcher fire the same rules on every test document | 0 documents differ | 0 of 11,464 for contrast, lstm and copy | PASS |
+| Per-family recall and FP share recomputed with yara-x alone | same as rq3.json | largest difference 0.00005 (rounding) | PASS |
+| Copy baseline stays below 0.2 recall | < 0.2 | 0.0792 | PASS |
+| Decision in rq3.json follows the PLAN.md rule | yes | yes (checked by hand) | PASS |
+| Lokibot strings are stealer behaviour, not sandbox noise | yes | Login Data, FileZilla recentservers.xml, Pidgin accounts.xml, Opera wand.dat, vaultsvc, CredEnumerateW; MachineGuid is generic | PASS |
+| Full test suite | all pass | 843 passed | PASS |
+
+- WARN lines:
+  - Rules match CAPE behaviour report text, not files or memory. They are not drop-in YARA rules for binaries.
+  - False positives are measured only against other malware families in this dataset. There is no benign data, so this is not an FP rate on clean machines.
+  - Some strings are sandbox environment details, not malware behaviour: "\\comp\\application data\\*" (Emotet; "comp" looks like the sandbox user name), "\\python\\python37-32\\sbiedll.dll" (Zeus LSTM), "smss.exem_228_" (Swisyn LSTM). They still held up on the later test period, but they would not carry to another sandbox.
+  - Many Emotet, Ursnif and Qakbot strings are dropped file names. They worked across the test period of this dataset only.
+  - The LSTM sees only the order of events kept in the reduced report, not real timing.
+  - One development run. The plan's "yes" is for this dataset only.
